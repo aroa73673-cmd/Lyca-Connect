@@ -112,71 +112,71 @@
 				8E4C5E95152A4150EE7B1B8E,
 				5F98570D98921273079938BF,
 				D57FDE78BDA983AEB6D351A6
-			); path = LycaConnect/App; sourceTree = "<group>"; };
+			); path = App; sourceTree = "<group>"; };
 		A35E1C2466FD1A73617D0DE8 /* Networking */ = {isa = PBXGroup; children = (
 				692AA95290E83C7054D05BBE,
 				E3CA54CC673238A0F0CA2CFF,
 				5FD799113073BAE44A83C05D,
 				6E2119D8F904467BCF833DD7
-			); path = LycaConnect/Core/Networking; sourceTree = "<group>"; };
+			); path = Networking; sourceTree = "<group>"; };
 		8995FF247CB84268EC1BCD2D /* Security */ = {isa = PBXGroup; children = (
 				D51844A2EAC8980EA0D2818C
-			); path = LycaConnect/Core/Security; sourceTree = "<group>"; };
+			); path = Security; sourceTree = "<group>"; };
 		DAFAD18BB8B74F6C18A06985 /* Persistence */ = {isa = PBXGroup; children = (
 				0164618CD7C34927BE87C369,
 				0A4AF52BDA766EECBC738D91,
 				5712B73EA58048C790F6AB5D
-			); path = LycaConnect/Core/Persistence; sourceTree = "<group>"; };
+			); path = Persistence; sourceTree = "<group>"; };
 		47C79BB51D6DD8B14339CC8E /* Diagnostics */ = {isa = PBXGroup; children = (
 				B72867E7DFA8FA7CB0FB28C4
-			); path = LycaConnect/Core/Diagnostics; sourceTree = "<group>"; };
+			); path = Diagnostics; sourceTree = "<group>"; };
 		AF24EBFC395C29DA55C1294B /* Utilities */ = {isa = PBXGroup; children = (
 				FFE258C38AE22BE3BE59FC90
-			); path = LycaConnect/Core/Utilities; sourceTree = "<group>"; };
+			); path = Utilities; sourceTree = "<group>"; };
 		3F46CD7ED70962964B3B6CAF /* Core */ = {isa = PBXGroup; children = (
 				A35E1C2466FD1A73617D0DE8,
 				8995FF247CB84268EC1BCD2D,
 				DAFAD18BB8B74F6C18A06985,
 				47C79BB51D6DD8B14339CC8E,
 				AF24EBFC395C29DA55C1294B
-			); path = LycaConnect/Core; sourceTree = "<group>"; };
+			); path = Core; sourceTree = "<group>"; };
 		1E2A4EB43549FAC17371D8EA /* DesignSystem */ = {isa = PBXGroup; children = (
 				6788BE3358D3DC5050826C84,
 				86CE138B24BD4C7316E48DD0,
 				4BF272BEDC7BAE4E0CE976AF
-			); path = LycaConnect/DesignSystem; sourceTree = "<group>"; };
+			); path = DesignSystem; sourceTree = "<group>"; };
 		FB38A676087A6DABFF7E8640 /* Dashboard */ = {isa = PBXGroup; children = (
 				7EA8ED301DD3CF7C7B10DF95,
 				07CC9BE18AB784995BE8563E
-			); path = LycaConnect/Features/Dashboard; sourceTree = "<group>"; };
+			); path = Dashboard; sourceTree = "<group>"; };
 		B7AC07CEE2992DEA5B26E323 /* SIMProfile */ = {isa = PBXGroup; children = (
 				93CC34EFB4EBB04C8152BEA4,
 				2187686B16F181CB428C4F32
-			); path = LycaConnect/Features/SIMProfile; sourceTree = "<group>"; };
+			); path = SIMProfile; sourceTree = "<group>"; };
 		35E71FECEE8B6072B3E9F208 /* Hotspot */ = {isa = PBXGroup; children = (
 				F6870E2D3A2AFEA4AED099BE,
 				D3BC38F02D1F09AB172C6866
-			); path = LycaConnect/Features/Hotspot; sourceTree = "<group>"; };
+			); path = Hotspot; sourceTree = "<group>"; };
 		E33492CD1E9D7896F6D8664B /* NetworkLab */ = {isa = PBXGroup; children = (
 				0757CC74C322DC6732C512F2,
 				5C04D599518AAE4CD85EDB76
-			); path = LycaConnect/Features/NetworkLab; sourceTree = "<group>"; };
+			); path = NetworkLab; sourceTree = "<group>"; };
 		DBD563D7A720FA4DE2998536 /* Analytics */ = {isa = PBXGroup; children = (
 				1BE9E927B50C3AF9206B4FD2,
 				C41AC060AA5124256EF3B13F
-			); path = LycaConnect/Features/Analytics; sourceTree = "<group>"; };
+			); path = Analytics; sourceTree = "<group>"; };
 		2513EE42AE67988BB6E1B17F /* Security */ = {isa = PBXGroup; children = (
 				7A607CDFEB78130D8AF1E275
-			); path = LycaConnect/Features/Security; sourceTree = "<group>"; };
+			); path = Security; sourceTree = "<group>"; };
 		54A56B59B04750F986CED8C8 /* Settings */ = {isa = PBXGroup; children = (
 				271AF4CA8E3D88793D1F08C3,
 				5C6312B44FBD534DCDB58A72,
 				5515A04EC97820D3921B8F3D,
 				EB0EB8F68FB2BE7D11AFE36E
-			); path = LycaConnect/Features/Settings; sourceTree = "<group>"; };
+			); path = Settings; sourceTree = "<group>"; };
 		705E05FD240BB262B74BD253 /* Onboarding */ = {isa = PBXGroup; children = (
 				0E464D53BF8CF2EA3F744A97
-			); path = LycaConnect/Features/Onboarding; sourceTree = "<group>"; };
+			); path = Onboarding; sourceTree = "<group>"; };
 		EAA7048A34F58684267C1DD0 /* Features */ = {isa = PBXGroup; children = (
 				FB38A676087A6DABFF7E8640,
 				B7AC07CEE2992DEA5B26E323,
@@ -186,10 +186,10 @@
 				2513EE42AE67988BB6E1B17F,
 				54A56B59B04750F986CED8C8,
 				705E05FD240BB262B74BD253
-			); path = LycaConnect/Features; sourceTree = "<group>"; };
+			); path = Features; sourceTree = "<group>"; };
 		DCDD74D26B84EF1020AD9EEB /* Resources */ = {isa = PBXGroup; children = (
 				E3F22044F2B3D8F0B5EE59AE
-			); path = LycaConnect/Resources; sourceTree = "<group>"; };
+			); path = Resources; sourceTree = "<group>"; };
 		1D7D072604D353B62A74D276 /* LycaConnect */ = {isa = PBXGroup; children = (
 				3F7D7711C9DEDAD7946A8E3B,
 				3F46CD7ED70962964B3B6CAF,
