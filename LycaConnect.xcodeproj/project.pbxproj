@@ -293,7 +293,7 @@
 			); path = MultiDevice; sourceTree = "<group>"; };
 		FCFC00000000000000000008 /* AutomationCenter */ = {isa = PBXGroup; children = (
 				FAFA00000000000000000012
-			); path = AutomationCenter; sourceTree = "<group>"; };
+			); name = AutomationCenter; path = Automation; sourceTree = "<group>"; };
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
