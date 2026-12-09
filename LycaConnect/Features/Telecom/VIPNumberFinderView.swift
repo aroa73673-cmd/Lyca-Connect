@@ -36,7 +36,7 @@ struct VIPNumberFinderView: View {
         researchProviders.map { provider in
             VIPNumberCandidate(id: UUID(), pattern: provider.name, status: provider.zeroCost ? .potentialCandidate : .paid,
                                providerId: provider.id, zeroCost: provider.zeroCost, privateDedicated: provider.privateDedicated,
-                               eSIMCompatible: provider.eSIMSupport, smsSupport: provider.smsSupport, otpSupport: provider.otpSupport == true,
+                               eSIMCompatible: provider.eSIMSupport, smsSupport: provider.smsSupport, otpSupport: provider.smsSupport,
                                sourceUrl: provider.sourceUrl, lastCheckedDate: provider.lastCheckedDate, note: provider.validityNote)
         }
     }
