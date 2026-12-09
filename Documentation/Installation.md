@@ -2,16 +2,29 @@
 
 The CI build produces an **unsigned** IPA
 (`LycaConnect-unsigned.ipa`). It is not signed and not tested on a real
-device by the build pipeline — you sign it yourself.
+device by the build pipeline — you sign it yourself. The IPA contains the
+app and the embedded `LycaWidgets.appex` extension.
 
 ## Install with ESign / Klyra
 
 1. Download `LycaConnect-unsigned.ipa` from the GitHub Actions run
    (artifact `LycaConnect-unsigned-ipa`).
 2. Open ESign (Klyra) on your iPhone.
-3. Import the IPA and sign it with your own certificate.
+3. Import the IPA and sign both the app and its embedded widget extension
+   with your own certificate.
 4. Install and open the app.
-5. On first launch, complete (or skip) the 5-page onboarding.
+5. On first launch, complete (or skip) the 8-page onboarding.
+6. Optional: touch and hold the Home Screen, choose Add Widget, search for
+   Lyca Connect, and add "Connectivity Snapshot" or "Last Speed Test".
+
+## Signing note (app group)
+
+The app and widget share the last recorded snapshot through the
+`group.com.private.lycaconnect` app group. If your signing profile includes
+that group, widgets show the app's latest snapshot. If the profile does not
+include it, the app still runs and widgets fall back to an honest "Open
+Lyca Connect" state. For a locally signed/development build, enable the App
+Groups capability for both bundle identifiers in Xcode.
 
 ## Build locally (Mac with Xcode 26+)
 

@@ -25,9 +25,9 @@ final class LycaConnectUITests: XCTestCase {
     }
 
     @MainActor
-    private func scrollToHittable(_ element: XCUIElement) {
+    private func reveal(_ element: XCUIElement, maxSwipes: Int = 10) {
         var swipes = 0
-        while !element.isHittable && swipes < 6 {
+        while !(element.exists && element.isHittable) && swipes < maxSwipes {
             app.swipeUp()
             swipes += 1
         }
@@ -83,8 +83,8 @@ final class LycaConnectUITests: XCTestCase {
         skipOnboarding()
         app.tabBars.buttons["More"].tap()
         let tools = app.descendants(matching: .any)["settings.tools"].firstMatch
-        XCTAssertTrue(tools.waitForExistence(timeout: 30))
-        scrollToHittable(tools)
+        reveal(tools)
+        XCTAssertTrue(tools.exists, "Smart Tools row was not found")
         XCTAssertTrue(tools.isHittable, "Smart Tools row was not reachable")
         tools.tap()
         XCTAssertTrue(app.staticTexts["Understand your network"].waitForExistence(timeout: 30),
@@ -96,8 +96,8 @@ final class LycaConnectUITests: XCTestCase {
         skipOnboarding()
         app.tabBars.buttons["More"].tap()
         let about = app.descendants(matching: .any)["settings.about"].firstMatch
-        XCTAssertTrue(about.waitForExistence(timeout: 30))
-        scrollToHittable(about)
+        reveal(about)
+        XCTAssertTrue(about.exists, "About row was not found")
         XCTAssertTrue(about.isHittable, "About row was not reachable")
         about.tap()
         let disclaimer = "Lyca Connect is an independent private network utility. It is not affiliated with or endorsed by Lyca Mobile."

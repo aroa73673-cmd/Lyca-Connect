@@ -1,8 +1,9 @@
 # Lyca Connect — Ultimate Edition
 
 A native SwiftUI iOS app (iOS 17+, iPhone + iPad) that helps a Lyca Mobile UK
-customer understand their cellular connection, run real speed tests, and share
-their iPhone's internet with a Mac and iPad over Personal Hotspot.
+customer understand their cellular connection, run real speed tests, plan
+their data use, and share their iPhone's internet with a Mac and iPad over
+Personal Hotspot.
 
 **Lyca Connect is an independent private network utility. It is not affiliated
 with or endorsed by Lyca Mobile.**
@@ -12,30 +13,44 @@ with or endorsed by Lyca Mobile.**
 This app never invents a number. iOS does not expose signal strength, hotspot
 on/off state, connected hotspot clients, or total cellular usage to
 third-party apps — so this app shows an honest **"Not available on iOS"**
-state for all of those instead of a fabricated value. Speed results come only
-from tests you run yourself. Usage totals come only from those tests or from
-figures you type in manually. The app cannot switch Personal Hotspot on or
-off and never claims to; it guides you through Settings instead.
+state for all of those instead of a fabricated value. Hotspot checklists are
+local reminders confirmed by you, not a live hotspot status. Speed results
+come only from tests you run yourself. Usage totals come only from those
+tests or from figures you type in manually. Widgets show only the last
+snapshot the app recorded on this device while it was running. The app cannot
+switch Personal Hotspot on or off and never claims to; it guides you through
+Settings instead.
 
 ## What it does
 
 - **Home** — connection status (NWPathMonitor), carrier name and radio
-  technology (CoreTelephony), last real speed-test result.
-- **Hotspot** — step-by-step Personal Hotspot setup, "Open Settings" button
-  (public API only), Mac/iPad connection guides, troubleshooting.
+  technology (CoreTelephony), last real speed-test result, and shortcuts to
+  Network Intelligence and Connection Advisor.
+- **Hotspot** — guided Personal Hotspot setup with a local checklist,
+  method-specific steps, security notes, Mac/iPad tethering guides,
+  troubleshooting, and an "Open Settings" button (public API only).
 - **Analytics** — Swift Charts of app-measured test traffic and
   manually-entered usage, labelled by source, with CSV export and an alert
   threshold.
-- **Lab** — real download (25 MB), upload (10 MB), TCP-connect latency,
-  DNS and HTTPS checks, with local history, share and delete.
-- **More** — SIM profile (Keychain phone number), Security Center, Settings
-  (Dark/Light/System, notifications, data retention), About, Help.
+- **Lab** — approved-size download/upload tests against Cloudflare (or an
+  OVH download-only proof), TCP-connect latency, DNS and HTTPS checks, data
+  estimates, local history with charts and CSV export.
+- **More** — a smart tools hub: Network Intelligence (connectivity history,
+  diagnostics, radio info), Connection Advisor (evidence-based suggestions),
+  Plan Assistant (plan dates, cycle accounting, billing reminders),
+  Multi-Device Setup, Automation & Shortcuts (App Intents and deep links),
+  Security Center, SIM profile, Settings, About and Help.
+- **Widgets** — Home Screen "Connectivity Snapshot" and "Last Speed Test"
+  widgets fed only by the app's last on-device snapshot via an app group.
+- **Localization** — English and Sorani Kurdish (`ckb`), with an in-app
+  language choice; right-to-left layout is supported.
 
 ## Build
 
 Requires Xcode 26+ on a Mac. The CI build is unsigned
 (`CODE_SIGNING_ALLOWED=NO`); the IPA is signed by the user in ESign/Klyra
-with their own certificate.
+with their own certificate. The app group and widget work best when the
+signing profile includes the `group.com.private.lycaconnect` capability.
 
 ```sh
 xcodebuild -project LycaConnect.xcodeproj -scheme LycaConnect \
@@ -48,14 +63,17 @@ See `Documentation/Installation.md` and `Documentation/Testing.md`.
 ## Privacy
 
 No trackers, no analytics SDKs, no third-party dependencies, no accounts.
-No data leaves the device except the speed-test endpoints
-(speed.cloudflare.com, www.cloudflare.com, 1.1.1.1). See
+No data leaves the device except the speed-test and diagnostic endpoints
+you explicitly trigger (speed.cloudflare.com, www.cloudflare.com, 1.1.1.1,
+proof.ovh.net). Widget snapshots stay in the local app group container. See
 `Documentation/Privacy.md`.
 
 ## Repo layout
 
 - `LycaConnect/` — app source (SwiftUI + MVVM, Swift 6)
+- `LycaWidgets/` — WidgetKit extension (Connectivity Snapshot, Last Speed Test)
 - `LycaConnectTests/` — XCTest unit tests
 - `LycaConnectUITests/` — XCUITest smoke tests
-- `Documentation/` — architecture, privacy, installation, testing, limitations
-- `.github/workflows/build.yml` — CI on the Bitrise Boone-Mac runner
+- `Documentation/` — architecture, privacy, installation, testing, limitations,
+  feature verification
+- `.github/workflows/build.yml` — CI: builds, unit tests, UI tests, unsigned IPA

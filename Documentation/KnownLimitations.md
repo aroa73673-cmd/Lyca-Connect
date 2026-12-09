@@ -10,8 +10,9 @@ each of them in the UI.
    public `openSettingsURLString` API only. There is no deep link to the
    Personal Hotspot page.
 3. **No hotspot state or clients.** iOS does not expose whether the
-   hotspot is on, or how many devices are connected. The app never shows
-   a connected-devices count.
+   hotspot is on, or how many devices are connected. The Hotspot checklist
+   is stored locally and confirmed by you; it is not live hotspot status.
+   The app never shows a connected-devices count.
 4. **No total data usage.** iOS does not share total cellular usage with
    apps. Analytics shows only (a) bytes from speed tests the app itself
    ran, and (b) usage figures you enter manually — each labelled by source.
@@ -19,7 +20,8 @@ each of them in the UI.
    measured as TCP connect time and labelled as such.
 6. **No Lyca account access.** The app does not log into any Lyca account
    and cannot read your plan allowance, balance or contract from the
-   carrier. Plan details are entered by you.
+   carrier. Plan details, cycle dates and usage allowances are entered by
+   you.
 7. **Tethering terms.** Whether Personal Hotspot use is included in your
    plan is governed by your Lyca plan terms. The app does not know your
    contract terms — check your plan or contact Lyca support via
@@ -27,9 +29,21 @@ each of them in the UI.
 8. **Carrier info on simulator.** Carrier name and radio technology come
    from CoreTelephony and are empty on the simulator; they appear on a
    real device with a SIM.
-9. **Kurdish language.** Listed as "Coming soon" in Settings. Only
-   English is implemented; the `Localizable.xcstrings` file is structured
-   for future Kurdish strings.
-10. **App icon / launch logo.** Icon PNGs and `LaunchLogo.png` are
+9. **Widgets are snapshots.** A WidgetKit widget cannot run network tests or
+   monitor connectivity in the background. The widgets show only the last
+   snapshot the app recorded while it was running; when iOS has not provided
+   a fresh snapshot they show an honest fallback. Widget refresh timing is
+   controlled by iOS.
+10. **Widget app group.** The app and widget share data through the
+    `group.com.private.lycaconnect` app group. When signing with your own
+    certificate, the provisioning profile must allow that app group;
+    otherwise the widget still opens but cannot show the app's snapshot.
+11. **Automation limits.** App Intents and Shortcuts can open screens and
+    run non-data diagnostics. They cannot run a speed test without your
+    approval, switch Personal Hotspot, or read carrier-exposed signal or
+    usage values because iOS does not provide them.
+12. **Background monitoring.** Connectivity history is recorded only while
+    the app is running. iOS suspends background continuous monitoring.
+13. **App icon / launch logo.** Icon PNGs and `LaunchLogo.png` are
     supplied separately by the project coordinator and are not in this
     repo yet.
