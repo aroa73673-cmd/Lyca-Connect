@@ -387,3 +387,34 @@ final class WidgetSnapshotTests: XCTestCase {
         XCTAssertEqual(SharedSnapshotStore.appGroupIdentifier, "group.com.private.lycaconnect")
     }
 }
+
+final class TelecomCatalogTests: XCTestCase {
+    func testZeroCostOffersAreFreeOrFreeWithConditions() {
+        let offers = TelecomCatalog.zeroCostOffers
+        XCTAssertFalse(offers.isEmpty)
+        for offer in offers {
+            XCTAssertTrue(offer.kind == .free || offer.kind == .freeWithConditions)
+        }
+        XCTAssertTrue(offers.contains { $0.id == "fuse-free-trial" })
+        XCTAssertTrue(offers.contains { $0.id == "vodafone-uk-trial" })
+    }
+
+    func testNoPaidOfferIsSurfacedAsZeroCost() {
+        for offer in TelecomCatalog.eSIMOffers where offer.kind == .paid {
+            XCTFail("Paid offer surfaced in zero-cost list: \(offer.id)")
+        }
+    }
+
+    func testSMSProviderIsFreePublicUk() {
+        let provider = TelecomCatalog.smsProviders[0]
+        XCTAssertEqual(provider.category, .publicShared)
+        XCTAssertTrue(provider.zeroCost)
+        XCTAssertTrue(provider.supportsPublic)
+        XCTAssertFalse(provider.supportsPrivate)
+        XCTAssertEqual(provider.category.rawValue, "Public / Shared")
+    }
+
+    func testUKCountryCodeIsBritish() {
+        XCTAssertEqual(TelecomCatalog.ukCountryCode, "+44")
+    }
+}
