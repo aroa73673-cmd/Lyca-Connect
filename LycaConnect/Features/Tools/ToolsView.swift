@@ -75,6 +75,11 @@ struct ToolsView: View {
                            systemImage: "link") {
                     TelecomConnectView()
                 }
+                LCToolCard(title: "VIP Number Finder",
+                               subtitle: "Research-driven UK +44 VIP number discovery, patterns, free-only and eSIM compatibility.",
+                               systemImage: "at") {
+                    VIPNumberFinderView()
+                }
 
                 LCCard {
                     Text("Lyca Connect cannot control Personal Hotspot, read your Lyca bill, or see devices connected to your hotspot. Tools that rely on those are guides, not measurements.")

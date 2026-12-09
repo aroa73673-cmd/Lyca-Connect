@@ -418,3 +418,64 @@ final class TelecomCatalogTests: XCTestCase {
         XCTAssertEqual(TelecomCatalog.ukCountryCode, "+44")
     }
 }
+
+final class NumberFormatterTests: XCTestCase {
+    func testValidUKMobileNumberAccepted() {
+        XCTAssertTrue(NumberFormatter.isValidUKMobileNumber("+447912345678"))
+        XCTAssertTrue(NumberFormatter.isValidUKMobileNumber("00447912345678"))
+        XCTAssertTrue(NumberFormatter.isValidUKMobileNumber("+447700000000"))
+    }
+
+    func testInvalidUKMobileNumberRejected() {
+        XCTAssertFalse(NumberFormatter.isValidUKMobileNumber("447912345678"))
+        XCTAssertFalse(NumberFormatter.isValidUKMobileNumber("+44791234567"))
+        XCTAssertFalse(NumberFormatter.isValidUKMobileNumber("+4479123456789"))
+        XCTAssertFalse(NumberFormatter.isValidUKMobileNumber("1234567890"))
+    }
+
+    func testFormatNormalizesUKMobileNumber() {
+        XCTAssertEqual(NumberFormatter.formatUKMobileNumber("+44 79 1234 5678"), "+447912345678")
+    }
+}
+
+final class VIPPatternGeneratorTests: XCTestCase {
+    func testPatternTemplatesContainMemorableShapes() {
+        let patterns = VIPPatternGenerator.patterns()
+        XCTAssertFalse(patterns.isEmpty)
+        XCTAssertTrue(patterns.contains("XXXX7777"))
+        XCTAssertTrue(patterns.contains("ABCABC"))
+    }
+}
+
+final class VIPResearchFilterTests: XCTestCase {
+    func testFreeOnlyFilterExcludesPaidAndTemporary() {
+        let candidates = [
+            VIPNumberCandidate(id: UUID(), pattern: "Vodafone UK Network Trial", status: .potentialCandidate,
+                               providerId: "vodafone-uk-trial", zeroCost: true, privateDedicated: true, eSIMCompatible: true,
+                               smsSupport: true, otpSupport: true, sourceUrl: "https://www.vodafone.co.uk/sim-only/esim",
+                               lastCheckedDate: Date(), note: "trial"),
+            VIPNumberCandidate(id: UUID(), pattern: "ASMS Private UK Number", status: .paid,
+                               providerId: "asms-private-uk", zeroCost: false, privateDedicated: true, eSIMCompatible: false,
+                               smsSupport: true, otpSupport: true, sourceUrl: "https://asms.ai/united-kingdom",
+                               lastCheckedDate: Date(), note: "private paid")
+        ]
+        let freeOnly = candidates.filter { candidate in
+            guard candidate.status != .paid, candidate.status != .temporary, candidate.status != .sharedPublic else { return false }
+            return candidate.zeroCost
+        }
+        XCTAssertEqual(freeOnly.count, 1)
+        XCTAssertEqual(freeOnly.first?.pattern, "Vodafone UK Network Trial")
+    }
+
+    func testFreeOnlyFilterExcludesSharedPublic() {
+        let candidate = VIPNumberCandidate(id: UUID(), pattern: "ASMS Free UK Numbers", status: .sharedPublic,
+                                           providerId: "asms-free-uk", zeroCost: true, privateDedicated: false, eSIMCompatible: false,
+                                           smsSupport: true, otpSupport: true, sourceUrl: "https://asms.ai/united-kingdom",
+                                           lastCheckedDate: Date(), note: "public")
+        let freeOnly = [candidate].filter { candidate in
+            guard candidate.status != .paid, candidate.status != .temporary, candidate.status != .sharedPublic else { return false }
+            return candidate.zeroCost
+        }
+        XCTAssertTrue(freeOnly.isEmpty)
+    }
+}
