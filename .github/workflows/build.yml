@@ -1,0 +1,57 @@
+name: Build LycaConnect
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: bitrise-runner-Boone-Mac
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s /Applications/Xcode.app || sudo xcode-select -s /Applications/Xcode-26.6.app || true
+          xcodebuild -version
+
+      - name: Pick an available iPhone simulator
+        id: simulator
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(dev["udid"] for devs in d["devices"].values() for dev in devs if dev.get("isAvailable") and "iPhone" in dev.get("name","")))' )
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          echo "Simulator UDID: $UDID"
+
+      - name: Build (Simulator, Release)
+        run: |
+          xcodebuild -project LycaConnect.xcodeproj -scheme LycaConnect -configuration Release -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}" -derivedDataPath build/derived CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build/build.log
+
+      - name: Test unit tests
+        run: |
+          xcodebuild test -project LycaConnect.xcodeproj -scheme LycaConnect -configuration Debug -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}" -derivedDataPath build/derived CODE_SIGNING_ALLOWED=NO -only-testing:LycaConnectTests 2>&1 | tee build/test-unit.log
+
+      - name: Test UI tests
+        run: |
+          xcodebuild test -project LycaConnect.xcodeproj -scheme LycaConnect -configuration Debug -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}" -derivedDataPath build/derived CODE_SIGNING_ALLOWED=NO -only-testing:LycaConnectUITests 2>&1 | tee build/test-ui.log
+
+      - name: Build for device (unsigned IPA)
+        run: |
+          xcodebuild -project LycaConnect.xcodeproj -scheme LycaConnect -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build/derived CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build/build-device.log
+          mkdir -p build/Payload
+          cp -R "build/derived/Build/Products/Release-iphoneos/LycaConnect.app" build/Payload/
+          cd build && zip -r LycaConnect-unsigned.ipa Payload
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: LycaConnect-unsigned-ipa
+          path: build/LycaConnect-unsigned.ipa
+
+      - name: Upload build logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: build/*.log

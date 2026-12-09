@@ -1,0 +1,23 @@
+# Xcode
+build/
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+DerivedData/
+*.moved-aside
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.xccheckout
+*.xcscmblueprint
+
+# Signing secrets — never commit
+*.p12
+*.mobileprovision
+*.provisionprofile
+
+# macOS / misc
+.DS_Store
+*.swp

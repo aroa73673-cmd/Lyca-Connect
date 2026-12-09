@@ -1,0 +1,856 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		521B0F48AECF425337674243 /* LycaConnectApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E4C5E95152A4150EE7B1B8E /* LycaConnectApp.swift */; };
+		74E84A82C2D06BFADF19896A /* AppConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F98570D98921273079938BF /* AppConfiguration.swift */; };
+		5E4A9DB34E049368A2CF5A1C /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = D57FDE78BDA983AEB6D351A6 /* AppState.swift */; };
+		815773D58517E73296F2C98E /* ReachabilityMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 692AA95290E83C7054D05BBE /* ReachabilityMonitor.swift */; };
+		99833DCB3A9C6D7EBDD79B37 /* SpeedTestService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3CA54CC673238A0F0CA2CFF /* SpeedTestService.swift */; };
+		5C2EF6D94F828B6791656B02 /* PingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FD799113073BAE44A83C05D /* PingService.swift */; };
+		7D544483FC9F24157539FF75 /* DNSCheckService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E2119D8F904467BCF833DD7 /* DNSCheckService.swift */; };
+		2D43895A470DF4E5F1BBAE21 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = D51844A2EAC8980EA0D2818C /* KeychainHelper.swift */; };
+		88B266B24D1BEEAA2ADF12F3 /* UsageStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0164618CD7C34927BE87C369 /* UsageStore.swift */; };
+		BBBB12A9A1B558BAE357FF5F /* TestHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A4AF52BDA766EECBC738D91 /* TestHistoryStore.swift */; };
+		FC03880EB49658D2AB6C7730 /* ProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5712B73EA58048C790F6AB5D /* ProfileStore.swift */; };
+		70E25F818BD4FE928D2DC57A /* CarrierInfoProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B72867E7DFA8FA7CB0FB28C4 /* CarrierInfoProvider.swift */; };
+		13A4E666279C5AB79AF0656C /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFE258C38AE22BE3BE59FC90 /* Formatters.swift */; };
+		1ED19AA96C1AD2A814E226C2 /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6788BE3358D3DC5050826C84 /* Colors.swift */; };
+		123EA691346F937963B9BCC3 /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86CE138B24BD4C7316E48DD0 /* Typography.swift */; };
+		CE319F8BB2745E0B014E61CF /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BF272BEDC7BAE4E0CE976AF /* Components.swift */; };
+		70E78091C2E3883BD3FEAA27 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EA8ED301DD3CF7C7B10DF95 /* DashboardView.swift */; };
+		8BB0C5418785F8D2714E06DA /* DashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07CC9BE18AB784995BE8563E /* DashboardViewModel.swift */; };
+		31F88718299A47AC8D198E7B /* SIMProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93CC34EFB4EBB04C8152BEA4 /* SIMProfileView.swift */; };
+		82AAEA68B2AC4FA3E55285CA /* SIMProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2187686B16F181CB428C4F32 /* SIMProfileViewModel.swift */; };
+		E22B2C7E16B8EBD4A746AD6E /* HotspotView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6870E2D3A2AFEA4AED099BE /* HotspotView.swift */; };
+		7635E694B8DFB6DB73895D53 /* HotspotViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3BC38F02D1F09AB172C6866 /* HotspotViewModel.swift */; };
+		D6BCAF1DAC83E40606F1AB12 /* NetworkLabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0757CC74C322DC6732C512F2 /* NetworkLabView.swift */; };
+		D228F840BF14FB2151A6C817 /* NetworkLabViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C04D599518AAE4CD85EDB76 /* NetworkLabViewModel.swift */; };
+		91BEB22E4BAA3537484C1730 /* AnalyticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BE9E927B50C3AF9206B4FD2 /* AnalyticsView.swift */; };
+		D4A293E8B7316F097C293F26 /* AnalyticsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C41AC060AA5124256EF3B13F /* AnalyticsViewModel.swift */; };
+		51CCF2FB0FA2B030C39F2AF3 /* SecurityCenterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A607CDFEB78130D8AF1E275 /* SecurityCenterView.swift */; };
+		59D3842059E4016D9F393926 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 271AF4CA8E3D88793D1F08C3 /* SettingsView.swift */; };
+		3BCDABA20246E701FDE850F1 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C6312B44FBD534DCDB58A72 /* AboutView.swift */; };
+		52A84EF5FC94BE45FD178C67 /* HelpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5515A04EC97820D3921B8F3D /* HelpView.swift */; };
+		1FB5AABBB6A2F55084DC83EC /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB0EB8F68FB2BE7D11AFE36E /* NotificationManager.swift */; };
+		F77AFD82025839CCE32EF77B /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E464D53BF8CF2EA3F744A97 /* OnboardingView.swift */; };
+		E5A9084D9AB20B46BFE27546 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E3F22044F2B3D8F0B5EE59AE /* Assets.xcassets */; };
+		F795547746978D9258D467EB /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = D2E646E49A6473024B450FA4 /* Localizable.xcstrings */; };
+		850A3EAF3365826CF93AF84C /* LycaConnectTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9ED349442B0158260BB2077 /* LycaConnectTests.swift */; };
+		F0FE53B727ED6C212CD077FA /* LycaConnectUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BE8B8D05AA203BD61A74EAD /* LycaConnectUITests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		93C20525ABCB22E9F8D33EFE /* PBXContainerItemProxy */ = {isa = PBXContainerItemProxy; containerPortal = C225CAC1749B7872C6FD6210 /* Project object */; proxyType = 1; remoteGlobalIDString = 2B5B95F408F91B514AE67B6B; remoteInfo = LycaConnect; };
+		60BD2D706AECDB37DF2940BE /* PBXContainerItemProxy */ = {isa = PBXContainerItemProxy; containerPortal = C225CAC1749B7872C6FD6210 /* Project object */; proxyType = 1; remoteGlobalIDString = 2B5B95F408F91B514AE67B6B; remoteInfo = LycaConnect; };
+/* End PBXContainerItemProxy section */
+
+
+
+/* Begin PBXFileReference section */
+		E3F22044F2B3D8F0B5EE59AE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D2E646E49A6473024B450FA4 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		8E4C5E95152A4150EE7B1B8E /* LycaConnectApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LycaConnectApp.swift; sourceTree = "<group>"; };
+		5F98570D98921273079938BF /* AppConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfiguration.swift; sourceTree = "<group>"; };
+		D57FDE78BDA983AEB6D351A6 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		692AA95290E83C7054D05BBE /* ReachabilityMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReachabilityMonitor.swift; sourceTree = "<group>"; };
+		E3CA54CC673238A0F0CA2CFF /* SpeedTestService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTestService.swift; sourceTree = "<group>"; };
+		5FD799113073BAE44A83C05D /* PingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PingService.swift; sourceTree = "<group>"; };
+		6E2119D8F904467BCF833DD7 /* DNSCheckService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DNSCheckService.swift; sourceTree = "<group>"; };
+		D51844A2EAC8980EA0D2818C /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
+		0164618CD7C34927BE87C369 /* UsageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageStore.swift; sourceTree = "<group>"; };
+		0A4AF52BDA766EECBC738D91 /* TestHistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestHistoryStore.swift; sourceTree = "<group>"; };
+		5712B73EA58048C790F6AB5D /* ProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileStore.swift; sourceTree = "<group>"; };
+		B72867E7DFA8FA7CB0FB28C4 /* CarrierInfoProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarrierInfoProvider.swift; sourceTree = "<group>"; };
+		FFE258C38AE22BE3BE59FC90 /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
+		6788BE3358D3DC5050826C84 /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
+		86CE138B24BD4C7316E48DD0 /* Typography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Typography.swift; sourceTree = "<group>"; };
+		4BF272BEDC7BAE4E0CE976AF /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		7EA8ED301DD3CF7C7B10DF95 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		07CC9BE18AB784995BE8563E /* DashboardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewModel.swift; sourceTree = "<group>"; };
+		93CC34EFB4EBB04C8152BEA4 /* SIMProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SIMProfileView.swift; sourceTree = "<group>"; };
+		2187686B16F181CB428C4F32 /* SIMProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SIMProfileViewModel.swift; sourceTree = "<group>"; };
+		F6870E2D3A2AFEA4AED099BE /* HotspotView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotspotView.swift; sourceTree = "<group>"; };
+		D3BC38F02D1F09AB172C6866 /* HotspotViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotspotViewModel.swift; sourceTree = "<group>"; };
+		0757CC74C322DC6732C512F2 /* NetworkLabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkLabView.swift; sourceTree = "<group>"; };
+		5C04D599518AAE4CD85EDB76 /* NetworkLabViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkLabViewModel.swift; sourceTree = "<group>"; };
+		1BE9E927B50C3AF9206B4FD2 /* AnalyticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsView.swift; sourceTree = "<group>"; };
+		C41AC060AA5124256EF3B13F /* AnalyticsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsViewModel.swift; sourceTree = "<group>"; };
+		7A607CDFEB78130D8AF1E275 /* SecurityCenterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecurityCenterView.swift; sourceTree = "<group>"; };
+		271AF4CA8E3D88793D1F08C3 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		5C6312B44FBD534DCDB58A72 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		5515A04EC97820D3921B8F3D /* HelpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpView.swift; sourceTree = "<group>"; };
+		EB0EB8F68FB2BE7D11AFE36E /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		0E464D53BF8CF2EA3F744A97 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		60ED6AC4D205228662461BBB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		A9ED349442B0158260BB2077 /* LycaConnectTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LycaConnectTests.swift; sourceTree = "<group>"; };
+		8BE8B8D05AA203BD61A74EAD /* LycaConnectUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LycaConnectUITests.swift; sourceTree = "<group>"; };
+		BC0E0D85490329ED223220EE /* LycaConnect.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LycaConnect.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		33FBC646E8CA132755059A31 /* LycaConnectTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LycaConnectTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D135EE307974457CB28FAB22 /* LycaConnectUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LycaConnectUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		ABA45B3557AEE3B2DFE77DE7 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (
+
+			); runOnlyForDeploymentPostprocessing = 0; };
+		0A86ECFEDE1E8C31FA59289F /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (
+
+			); runOnlyForDeploymentPostprocessing = 0; };
+		CCC4BCBA45E3B97001042C99 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (
+
+			); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3F7D7711C9DEDAD7946A8E3B /* App */ = {isa = PBXGroup; children = (
+				8E4C5E95152A4150EE7B1B8E,
+				5F98570D98921273079938BF,
+				D57FDE78BDA983AEB6D351A6
+			); path = LycaConnect/App; sourceTree = "<group>"; };
+		A35E1C2466FD1A73617D0DE8 /* Networking */ = {isa = PBXGroup; children = (
+				692AA95290E83C7054D05BBE,
+				E3CA54CC673238A0F0CA2CFF,
+				5FD799113073BAE44A83C05D,
+				6E2119D8F904467BCF833DD7
+			); path = LycaConnect/Core/Networking; sourceTree = "<group>"; };
+		8995FF247CB84268EC1BCD2D /* Security */ = {isa = PBXGroup; children = (
+				D51844A2EAC8980EA0D2818C
+			); path = LycaConnect/Core/Security; sourceTree = "<group>"; };
+		DAFAD18BB8B74F6C18A06985 /* Persistence */ = {isa = PBXGroup; children = (
+				0164618CD7C34927BE87C369,
+				0A4AF52BDA766EECBC738D91,
+				5712B73EA58048C790F6AB5D
+			); path = LycaConnect/Core/Persistence; sourceTree = "<group>"; };
+		47C79BB51D6DD8B14339CC8E /* Diagnostics */ = {isa = PBXGroup; children = (
+				B72867E7DFA8FA7CB0FB28C4
+			); path = LycaConnect/Core/Diagnostics; sourceTree = "<group>"; };
+		AF24EBFC395C29DA55C1294B /* Utilities */ = {isa = PBXGroup; children = (
+				FFE258C38AE22BE3BE59FC90
+			); path = LycaConnect/Core/Utilities; sourceTree = "<group>"; };
+		3F46CD7ED70962964B3B6CAF /* Core */ = {isa = PBXGroup; children = (
+				A35E1C2466FD1A73617D0DE8,
+				8995FF247CB84268EC1BCD2D,
+				DAFAD18BB8B74F6C18A06985,
+				47C79BB51D6DD8B14339CC8E,
+				AF24EBFC395C29DA55C1294B
+			); path = LycaConnect/Core; sourceTree = "<group>"; };
+		1E2A4EB43549FAC17371D8EA /* DesignSystem */ = {isa = PBXGroup; children = (
+				6788BE3358D3DC5050826C84,
+				86CE138B24BD4C7316E48DD0,
+				4BF272BEDC7BAE4E0CE976AF
+			); path = LycaConnect/DesignSystem; sourceTree = "<group>"; };
+		FB38A676087A6DABFF7E8640 /* Dashboard */ = {isa = PBXGroup; children = (
+				7EA8ED301DD3CF7C7B10DF95,
+				07CC9BE18AB784995BE8563E
+			); path = LycaConnect/Features/Dashboard; sourceTree = "<group>"; };
+		B7AC07CEE2992DEA5B26E323 /* SIMProfile */ = {isa = PBXGroup; children = (
+				93CC34EFB4EBB04C8152BEA4,
+				2187686B16F181CB428C4F32
+			); path = LycaConnect/Features/SIMProfile; sourceTree = "<group>"; };
+		35E71FECEE8B6072B3E9F208 /* Hotspot */ = {isa = PBXGroup; children = (
+				F6870E2D3A2AFEA4AED099BE,
+				D3BC38F02D1F09AB172C6866
+			); path = LycaConnect/Features/Hotspot; sourceTree = "<group>"; };
+		E33492CD1E9D7896F6D8664B /* NetworkLab */ = {isa = PBXGroup; children = (
+				0757CC74C322DC6732C512F2,
+				5C04D599518AAE4CD85EDB76
+			); path = LycaConnect/Features/NetworkLab; sourceTree = "<group>"; };
+		DBD563D7A720FA4DE2998536 /* Analytics */ = {isa = PBXGroup; children = (
+				1BE9E927B50C3AF9206B4FD2,
+				C41AC060AA5124256EF3B13F
+			); path = LycaConnect/Features/Analytics; sourceTree = "<group>"; };
+		2513EE42AE67988BB6E1B17F /* Security */ = {isa = PBXGroup; children = (
+				7A607CDFEB78130D8AF1E275
+			); path = LycaConnect/Features/Security; sourceTree = "<group>"; };
+		54A56B59B04750F986CED8C8 /* Settings */ = {isa = PBXGroup; children = (
+				271AF4CA8E3D88793D1F08C3,
+				5C6312B44FBD534DCDB58A72,
+				5515A04EC97820D3921B8F3D,
+				EB0EB8F68FB2BE7D11AFE36E
+			); path = LycaConnect/Features/Settings; sourceTree = "<group>"; };
+		705E05FD240BB262B74BD253 /* Onboarding */ = {isa = PBXGroup; children = (
+				0E464D53BF8CF2EA3F744A97
+			); path = LycaConnect/Features/Onboarding; sourceTree = "<group>"; };
+		EAA7048A34F58684267C1DD0 /* Features */ = {isa = PBXGroup; children = (
+				FB38A676087A6DABFF7E8640,
+				B7AC07CEE2992DEA5B26E323,
+				35E71FECEE8B6072B3E9F208,
+				E33492CD1E9D7896F6D8664B,
+				DBD563D7A720FA4DE2998536,
+				2513EE42AE67988BB6E1B17F,
+				54A56B59B04750F986CED8C8,
+				705E05FD240BB262B74BD253
+			); path = LycaConnect/Features; sourceTree = "<group>"; };
+		DCDD74D26B84EF1020AD9EEB /* Resources */ = {isa = PBXGroup; children = (
+				E3F22044F2B3D8F0B5EE59AE
+			); path = LycaConnect/Resources; sourceTree = "<group>"; };
+		1D7D072604D353B62A74D276 /* LycaConnect */ = {isa = PBXGroup; children = (
+				3F7D7711C9DEDAD7946A8E3B,
+				3F46CD7ED70962964B3B6CAF,
+				1E2A4EB43549FAC17371D8EA,
+				EAA7048A34F58684267C1DD0,
+				DCDD74D26B84EF1020AD9EEB,
+				60ED6AC4D205228662461BBB,
+				D2E646E49A6473024B450FA4
+			); path = LycaConnect; sourceTree = "<group>"; };
+		0AAA1B1009CBC6B47A27679B /* LycaConnectTests */ = {isa = PBXGroup; children = (
+				A9ED349442B0158260BB2077
+			); path = LycaConnectTests; sourceTree = "<group>"; };
+		8E251C94F8F125B04B1C021F /* LycaConnectUITests */ = {isa = PBXGroup; children = (
+				8BE8B8D05AA203BD61A74EAD
+			); path = LycaConnectUITests; sourceTree = "<group>"; };
+		0D8D9D7E5AD3DA82F866F392 /* Products */ = {isa = PBXGroup; children = (
+				BC0E0D85490329ED223220EE,
+				33FBC646E8CA132755059A31,
+				D135EE307974457CB28FAB22
+			); sourceTree = "<group>"; };
+		86C89546CB67708B95B2D9FB /* LycaConnectProj */ = {isa = PBXGroup; children = (
+				1D7D072604D353B62A74D276,
+				0AAA1B1009CBC6B47A27679B,
+				8E251C94F8F125B04B1C021F,
+				0D8D9D7E5AD3DA82F866F392
+			); sourceTree = "<group>"; };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2B5B95F408F91B514AE67B6B /* LycaConnect */ = {isa = PBXNativeTarget; buildConfigurationList = 26A57E0DA85EAEA0E1944608 /* Build configuration list for PBXNativeTarget "LycaConnect" */; buildPhases = (
+				F1E73FBDD61140A81A848EF2,
+				ABA45B3557AEE3B2DFE77DE7,
+				76C94E6DC3AECA8A5289098C
+			); buildRules = (
+			); dependencies = (
+
+			); name = LycaConnect; productName = LycaConnect; productReference = BC0E0D85490329ED223220EE /* LycaConnect */; productType = "com.apple.product-type.application"; };
+		510CF500B2F5C0A7FF425EF3 /* LycaConnectTests */ = {isa = PBXNativeTarget; buildConfigurationList = F878A351434323F08C9C7D50 /* Build configuration list for PBXNativeTarget "LycaConnectTests" */; buildPhases = (
+				E3C713FA53BCD1E5554A6E64,
+				0A86ECFEDE1E8C31FA59289F
+			); buildRules = (
+			); dependencies = (
+				D81FA84F5FB48D452C16A178
+			); name = LycaConnectTests; productName = LycaConnectTests; productReference = 33FBC646E8CA132755059A31 /* LycaConnectTests */; productType = "com.apple.product-type.bundle.unit-test"; };
+		1DA4A9A2373BDCAAD4335B4B /* LycaConnectUITests */ = {isa = PBXNativeTarget; buildConfigurationList = EB26CAD42BCA7876674FF0AF /* Build configuration list for PBXNativeTarget "LycaConnectUITests" */; buildPhases = (
+				19A6D693B578F1E986F96DD4,
+				CCC4BCBA45E3B97001042C99
+			); buildRules = (
+			); dependencies = (
+				5B93C66AFC0D18A328FCC9BD
+			); name = LycaConnectUITests; productName = LycaConnectUITests; productReference = D135EE307974457CB28FAB22 /* LycaConnectUITests */; productType = "com.apple.product-type.bundle.ui-testing"; };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C225CAC1749B7872C6FD6210 /* Project object */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2600; TargetAttributes = { 2B5B95F408F91B514AE67B6B = {CreatedOnToolsVersion = 26.0; }; 510CF500B2F5C0A7FF425EF3 = {CreatedOnToolsVersion = 26.0; TestTargetID = 2B5B95F408F91B514AE67B6B; }; 1DA4A9A2373BDCAAD4335B4B = {CreatedOnToolsVersion = 26.0; TestTargetID = 2B5B95F408F91B514AE67B6B; }; }; }; buildConfigurationList = 6236A3B81DC13545624494A9 /* Build configuration list for PBXProject "LycaConnect" */; compatibilityVersion = "Xcode 26.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = 86C89546CB67708B95B2D9FB; productRefGroup = 0D8D9D7E5AD3DA82F866F392 /* Products */; projectDirPath = ""; projectRoot = ""; targets = (
+				2B5B95F408F91B514AE67B6B /* LycaConnect */,
+				510CF500B2F5C0A7FF425EF3 /* LycaConnectTests */,
+				1DA4A9A2373BDCAAD4335B4B /* LycaConnectUITests */,
+			); };
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		76C94E6DC3AECA8A5289098C /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (
+				E5A9084D9AB20B46BFE27546,
+				F795547746978D9258D467EB
+			); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F1E73FBDD61140A81A848EF2 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+				521B0F48AECF425337674243,
+				74E84A82C2D06BFADF19896A,
+				5E4A9DB34E049368A2CF5A1C,
+				815773D58517E73296F2C98E,
+				99833DCB3A9C6D7EBDD79B37,
+				5C2EF6D94F828B6791656B02,
+				7D544483FC9F24157539FF75,
+				2D43895A470DF4E5F1BBAE21,
+				88B266B24D1BEEAA2ADF12F3,
+				BBBB12A9A1B558BAE357FF5F,
+				FC03880EB49658D2AB6C7730,
+				70E25F818BD4FE928D2DC57A,
+				13A4E666279C5AB79AF0656C,
+				1ED19AA96C1AD2A814E226C2,
+				123EA691346F937963B9BCC3,
+				CE319F8BB2745E0B014E61CF,
+				70E78091C2E3883BD3FEAA27,
+				8BB0C5418785F8D2714E06DA,
+				31F88718299A47AC8D198E7B,
+				82AAEA68B2AC4FA3E55285CA,
+				E22B2C7E16B8EBD4A746AD6E,
+				7635E694B8DFB6DB73895D53,
+				D6BCAF1DAC83E40606F1AB12,
+				D228F840BF14FB2151A6C817,
+				91BEB22E4BAA3537484C1730,
+				D4A293E8B7316F097C293F26,
+				51CCF2FB0FA2B030C39F2AF3,
+				59D3842059E4016D9F393926,
+				3BCDABA20246E701FDE850F1,
+				52A84EF5FC94BE45FD178C67,
+				1FB5AABBB6A2F55084DC83EC,
+				F77AFD82025839CCE32EF77B
+			); runOnlyForDeploymentPostprocessing = 0; };
+		E3C713FA53BCD1E5554A6E64 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+				850A3EAF3365826CF93AF84C
+			); runOnlyForDeploymentPostprocessing = 0; };
+		19A6D693B578F1E986F96DD4 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+				F0FE53B727ED6C212CD077FA
+			); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D81FA84F5FB48D452C16A178 /* PBXTargetDependency */ = {isa = PBXTargetDependency; target = 2B5B95F408F91B514AE67B6B; targetProxy = 93C20525ABCB22E9F8D33EFE /* PBXContainerItemProxy */; };
+		5B93C66AFC0D18A328FCC9BD /* PBXTargetDependency */ = {isa = PBXTargetDependency; target = 2B5B95F408F91B514AE67B6B; targetProxy = 60BD2D706AECDB37DF2940BE /* PBXContainerItemProxy */; };
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		434383E2D35E73CA8DC44A4D /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)");
+				GCC_TREAT_WARNINGS_AS_ERRORS = NO;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFS = en;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LycaConnect/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.private.lycaconnect;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMBED_LIBRARIES_WITH_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			}; name = Debug; };
+		B7B83552E8B0CE742CDAFFCF /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = s;
+				GCC_TREAT_WARNINGS_AS_ERRORS = NO;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFS = en;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				ONLY_ACTIVE_ARCH = NO;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = ;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LycaConnect/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.private.lycaconnect;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMBED_LIBRARIES_WITH_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			}; name = Release; };
+		0D989852939263554EB75B47 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)");
+				GCC_TREAT_WARNINGS_AS_ERRORS = NO;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFS = en;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.private.lycaconnect.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMBED_LIBRARIES_WITH_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LycaConnect.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LycaConnect";
+			}; name = Debug; };
+		877BF729C0C01D039BF96BDA /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = s;
+				GCC_TREAT_WARNINGS_AS_ERRORS = NO;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFS = en;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				ONLY_ACTIVE_ARCH = NO;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = ;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.private.lycaconnect.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMBED_LIBRARIES_WITH_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LycaConnect.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LycaConnect";
+			}; name = Release; };
+		B4F1888F225EFEDE8C13EBDB /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)");
+				GCC_TREAT_WARNINGS_AS_ERRORS = NO;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFS = en;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.private.lycaconnect.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = LycaConnect;
+			}; name = Debug; };
+		64F3A6528C7A0F17211F5A80 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = s;
+				GCC_TREAT_WARNINGS_AS_ERRORS = NO;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFS = en;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				ONLY_ACTIVE_ARCH = NO;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = ;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.private.lycaconnect.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = LycaConnect;
+			}; name = Release; };
+		0DF3A7B1FC2C6EFC4B0A6389 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)");
+				GCC_TREAT_WARNINGS_AS_ERRORS = NO;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFS = en;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			}; name = Debug; };
+		AD0379895182C38560C012FE /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = s;
+				GCC_TREAT_WARNINGS_AS_ERRORS = NO;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFS = en;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				ONLY_ACTIVE_ARCH = NO;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = ;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			}; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		26A57E0DA85EAEA0E1944608 /* Build configuration list for PBXNativeTarget "LycaConnect" */ = {isa = XCConfigurationList; buildConfigurations = (
+				434383E2D35E73CA8DC44A4D /* Debug */,
+				B7B83552E8B0CE742CDAFFCF /* Release */,
+			); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		F878A351434323F08C9C7D50 /* Build configuration list for PBXNativeTarget "LycaConnectTests" */ = {isa = XCConfigurationList; buildConfigurations = (
+				0D989852939263554EB75B47 /* Debug */,
+				877BF729C0C01D039BF96BDA /* Release */,
+			); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		EB26CAD42BCA7876674FF0AF /* Build configuration list for PBXNativeTarget "LycaConnectUITests" */ = {isa = XCConfigurationList; buildConfigurations = (
+				B4F1888F225EFEDE8C13EBDB /* Debug */,
+				64F3A6528C7A0F17211F5A80 /* Release */,
+			); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		6236A3B81DC13545624494A9 /* Build configuration list for PBXProject "LycaConnect" */ = {isa = XCConfigurationList; buildConfigurations = (
+				0DF3A7B1FC2C6EFC4B0A6389 /* Debug */,
+				AD0379895182C38560C012FE /* Release */,
+			); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+
+	};
+	rootObject = C225CAC1749B7872C6FD6210 /* Project object */;
+}
