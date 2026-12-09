@@ -145,8 +145,11 @@ final class AnalyticsAggregationTests: XCTestCase {
 // MARK: - Mock download (no real network in unit tests)
 
 final class MockURLProtocol: URLProtocol {
-    static var responseData = Data(count: 1_000_000)
-    static var statusCode = 200
+    // Test-only mock state, set once before each test and only read while
+    // the mocked session runs. nonisolated(unsafe) is the standard
+    // Swift 6 escape hatch for such single-threaded test fixtures.
+    nonisolated(unsafe) static var responseData = Data(count: 1_000_000)
+    nonisolated(unsafe) static var statusCode = 200
 
     override class func canInit(with request: URLRequest) -> Bool { true }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
