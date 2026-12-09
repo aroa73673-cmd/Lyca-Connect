@@ -1,61 +1,93 @@
 import XCTest
 
 final class LycaConnectUITests: XCTestCase {
-    var app: XCUIApplication!
+    private var app: XCUIApplication!
 
     override func setUpWithError() throws {
         continueAfterFailure = false
+    }
+
+    @MainActor
+    private func launchApp() {
         app = XCUIApplication()
-        app.launchArguments.append("--uitest-reset")
+        app.launchArguments = ["--uitest-reset"]
+        app.launch()
+        XCTAssertTrue(app.buttons["onboarding.skip"].waitForExistence(timeout: 60),
+                      "Onboarding did not appear")
     }
 
+    @MainActor
+    private func skipOnboarding() {
+        launchApp()
+        app.buttons["onboarding.skip"].tap()
+        XCTAssertTrue(app.tabBars.buttons["Home"].waitForExistence(timeout: 30),
+                      "Main tab bar did not appear")
+    }
+
+    @MainActor
+    private func scrollToHittable(_ element: XCUIElement) {
+        var swipes = 0
+        while !element.isHittable && swipes < 6 {
+            app.swipeUp()
+            swipes += 1
+        }
+    }
+
+    @MainActor
     func testLaunchShowsOnboarding() {
-        app.launch()
-        // Onboarding first page is shown on a fresh launch.
-        XCTAssertTrue(app.buttons["Skip"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["Your network, at a glance"].exists)
+        launchApp()
+        XCTAssertTrue(app.staticTexts["Your network, at a glance"].waitForExistence(timeout: 10))
     }
 
+    @MainActor
     func testSkipOnboardingRevealsFiveTabs() {
-        app.launch()
-        app.buttons["Skip"].tap()
-        XCTAssertTrue(app.tabBars.buttons["Home"].waitForExistence(timeout: 5))
+        skipOnboarding()
         XCTAssertTrue(app.tabBars.buttons["Hotspot"].exists)
         XCTAssertTrue(app.tabBars.buttons["Analytics"].exists)
         XCTAssertTrue(app.tabBars.buttons["Lab"].exists)
         XCTAssertTrue(app.tabBars.buttons["More"].exists)
     }
 
+    @MainActor
     func testAllTabsAreTappable() {
-        app.launch()
-        app.buttons["Skip"].tap()
+        skipOnboarding()
         for tab in ["Home", "Hotspot", "Analytics", "Lab", "More"] {
-            app.tabBars.buttons[tab].tap()
-            XCTAssertTrue(app.tabBars.buttons[tab].isSelected || app.tabBars.buttons[tab].exists)
+            let button = app.tabBars.buttons[tab]
+            XCTAssertTrue(button.waitForExistence(timeout: 10))
+            button.tap()
+            XCTAssertTrue(button.isSelected)
         }
     }
 
+    @MainActor
     func testHotspotShowsHonestState() {
-        app.launch()
-        app.buttons["Skip"].tap()
+        skipOnboarding()
         app.tabBars.buttons["Hotspot"].tap()
-        XCTAssertTrue(app.staticTexts["Not available on iOS"].firstMatch.waitForExistence(timeout: 5))
+        let unavailable = app.descendants(matching: .any)
+            .matching(identifier: "unavailable-state")
+            .matching(NSPredicate(format: "label CONTAINS %@", "Hotspot status"))
+            .firstMatch
+        XCTAssertTrue(unavailable.waitForExistence(timeout: 30))
         XCTAssertTrue(app.buttons["Open Settings"].exists)
     }
 
+    @MainActor
     func testNetworkLabShowsNoTestYet() {
-        app.launch()
-        app.buttons["Skip"].tap()
+        skipOnboarding()
         app.tabBars.buttons["Lab"].tap()
-        XCTAssertTrue(app.staticTexts["No tests yet. Results are stored on this device only."].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["No tests yet. Results are stored on this device only."].waitForExistence(timeout: 30))
     }
 
+    @MainActor
     func testAboutShowsDisclaimer() {
-        app.launch()
-        app.buttons["Skip"].tap()
+        skipOnboarding()
         app.tabBars.buttons["More"].tap()
-        app.staticTexts["About"].tap()
+        let about = app.descendants(matching: .any)["settings.about"].firstMatch
+        XCTAssertTrue(about.waitForExistence(timeout: 30))
+        scrollToHittable(about)
+        XCTAssertTrue(about.isHittable, "About row was not reachable")
+        about.tap()
         let disclaimer = "Lyca Connect is an independent private network utility. It is not affiliated with or endorsed by Lyca Mobile."
-        XCTAssertTrue(app.staticTexts[disclaimer].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts[disclaimer].waitForExistence(timeout: 30))
     }
 }

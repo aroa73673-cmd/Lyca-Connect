@@ -65,6 +65,7 @@ struct SettingsView: View {
                     NavigationLink("Security Center") { SecurityCenterView() }
                     NavigationLink("Help & Support") { HelpView() }
                     NavigationLink("About") { AboutView() }
+                        .accessibilityIdentifier("settings.about")
                 }
 
                 Section {

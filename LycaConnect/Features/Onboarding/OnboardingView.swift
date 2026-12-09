@@ -26,6 +26,7 @@ struct OnboardingView: View {
                 Button("Skip") { onComplete() }
                     .foregroundStyle(LCColors.cyan)
                     .accessibilityLabel("Skip onboarding")
+                    .accessibilityIdentifier("onboarding.skip")
             }
             .padding()
 

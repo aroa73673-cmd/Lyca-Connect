@@ -45,11 +45,42 @@ jobs:
           xcrun xcresulttool get test-results summary --path build/test-unit.xcresult || true
 
       - name: Test UI tests
-        timeout-minutes: 15
+        timeout-minutes: 40
         run: |
           set -o pipefail
           mkdir -p build
-          xcodebuild test -project LycaConnect.xcodeproj -scheme LycaConnect -configuration Debug -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}" -derivedDataPath build/derived CODE_SIGNING_ALLOWED=NO -only-testing:LycaConnectUITests -resultBundlePath build/test-ui.xcresult 2>&1 | tee build/test-ui.log
+          UDID="${{ steps.simulator.outputs.udid }}"
+
+          # UI tests run on the primary simulator, not on parallel-testing
+          # clones. On this Intel runner a clone can wedge the simulator's
+          # Metal render server, which makes the XCTest runner hang in
+          # CADisplay before it establishes its connection.
+          reset_simulator() {
+            xcrun simctl shutdown all || true
+            sleep 5
+            xcrun simctl boot "$UDID" || true
+            xcrun simctl bootstatus "$UDID" -b
+            xcrun simctl uninstall "$UDID" com.private.lycaconnect || true
+            xcrun simctl uninstall "$UDID" com.private.lycaconnect.uitests.xctrunner || true
+          }
+
+          run_ui_tests() {
+            rm -rf build/test-ui.xcresult
+            xcodebuild test -project LycaConnect.xcodeproj -scheme LycaConnect -configuration Debug -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath build/derived CODE_SIGN_IDENTITY="-" CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO -parallel-testing-enabled NO -only-testing:LycaConnectUITests -resultBundlePath build/test-ui.xcresult 2>&1 | tee build/test-ui.log
+          }
+
+          reset_simulator
+          if run_ui_tests; then
+            exit 0
+          fi
+
+          echo "UI tests failed on first attempt; resetting the simulator and retrying once."
+          mv build/test-ui.log build/test-ui-attempt1.log || true
+          mv build/test-ui.xcresult build/test-ui-attempt1.xcresult || true
+          xcrun simctl shutdown all || true
+          xcrun simctl erase "$UDID" || true
+          reset_simulator
+          run_ui_tests
 
       - name: Report test results as annotations
         if: always()

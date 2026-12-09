@@ -164,5 +164,6 @@ struct LCUnavailableView: View {
         .clipShape(RoundedRectangle(cornerRadius: 16))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(title): Not available on iOS. \(explanation)")
+        .accessibilityIdentifier("unavailable-state")
     }
 }
