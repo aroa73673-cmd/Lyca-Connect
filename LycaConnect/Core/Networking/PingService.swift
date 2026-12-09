@@ -10,7 +10,9 @@ struct PingSample: Sendable {
 
 /// Guards a continuation so it can only ever be resumed once, even if the
 /// connection state handler and the timeout both fire.
-private final class OnceContinuation<T>: @unchecked Sendable {
+/// T is Sendable-constrained: Swift 6.2's continuation resume takes its
+/// value as `sending`, so only a Sendable payload may cross the boundary.
+private final class OnceContinuation<T: Sendable>: @unchecked Sendable {
     private var resumed = false
     private let lock = NSLock()
     private let continuation: CheckedContinuation<T, Never>
