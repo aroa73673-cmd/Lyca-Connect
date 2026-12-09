@@ -37,14 +37,14 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p build
-          xcodebuild test -project LycaConnect.xcodeproj -scheme LycaConnect -configuration Debug -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}" -derivedDataPath build/derived CODE_SIGNING_ALLOWED=NO -only-testing:LycaConnectTests 2>&1 | tee build/test-unit.log
+          xcodebuild test -project LycaConnect.xcodeproj -scheme LycaConnect -configuration Debug -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}" -derivedDataPath build/derived CODE_SIGNING_ALLOWED=NO -only-testing:LycaConnectTests -resultBundlePath build/test-unit.xcresult 2>&1 | tee build/test-unit.log
 
       - name: Test UI tests
         timeout-minutes: 15
         run: |
           set -o pipefail
           mkdir -p build
-          xcodebuild test -project LycaConnect.xcodeproj -scheme LycaConnect -configuration Debug -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}" -derivedDataPath build/derived CODE_SIGNING_ALLOWED=NO -only-testing:LycaConnectUITests 2>&1 | tee build/test-ui.log
+          xcodebuild test -project LycaConnect.xcodeproj -scheme LycaConnect -configuration Debug -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}" -derivedDataPath build/derived CODE_SIGNING_ALLOWED=NO -only-testing:LycaConnectUITests -resultBundlePath build/test-ui.xcresult 2>&1 | tee build/test-ui.log
 
       - name: Build for device (unsigned IPA)
         timeout-minutes: 10
@@ -67,4 +67,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: build-logs
-          path: build/*.log
+          path: |
+            build/*.log
+            build/*.xcresult

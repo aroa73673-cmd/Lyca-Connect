@@ -56,6 +56,29 @@ final class KeychainHelper: Sendable {
     /// True when a phone number is currently stored.
     var hasPhoneNumber: Bool { readPhoneNumber() != nil }
 
+    /// Probes whether the Keychain is usable in this environment by writing
+    /// and deleting a throwaway item. Returns the OSStatus of the write.
+    /// `errSecSuccess` (or `errSecDuplicateItem`, which also proves the
+    /// Keychain answers) means usable. Other statuses — e.g.
+    /// `errSecMissingEntitlement` (-34018) for an unsigned build, or
+    /// `errSecNotAvailable` (-25291) on a simulator whose security daemon
+    /// is not ready — mean the environment cannot provide a Keychain at
+    /// all, which is an environment limit, not an app bug.
+    func probeAvailability() -> OSStatus {
+        let probeAccount = "__lyca_probe__"
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecAttrAccount as String: probeAccount
+        ]
+        var attributes = query
+        attributes[kSecValueData as String] = Data("probe".utf8)
+        attributes[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
+        let status = SecItemAdd(attributes as CFDictionary, nil)
+        SecItemDelete(query as CFDictionary)
+        return status
+    }
+
     /// Deletes every Keychain item for this service.
     func deleteAll() {
         let query: [String: Any] = [
