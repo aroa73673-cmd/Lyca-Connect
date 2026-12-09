@@ -38,53 +38,96 @@ final class NetworkLabViewModel: ObservableObject {
     }
 
     func runDownload() {
+        runDownload(size: .large, endpoint: .cloudflare)
+    }
+
+    func runUpload() {
+        runUpload(size: .large, endpoint: .cloudflare)
+    }
+
+    func runDownload(size: SpeedTestSize, endpoint: SpeedTestEndpoint) {
         cancel()
         errorMessage = nil
+        let bytes = endpoint.estimatedDownloadBytes(for: size)
         currentTask = Task {
             phase = .runningDownload
             progress = 0
-            progressLabel = "Downloading 25 MB…"
+            progressLabel = "Downloading \(Formatters.bytes(bytes))…"
             do {
-                let result = try await speedService.runDownload { [weak self] value in
+                let result = try await speedService.runDownload(endpoint: endpoint, bytes: bytes) { [weak self] value in
                     Task { @MainActor in self?.progress = value }
                 }
-                TestHistoryStore.shared.add(result)
+                record(result)
                 lastDownloadResult = result
-                history = TestHistoryStore.shared.results
                 progressLabel = "Done"
                 phase = .done
-            } catch let error as SpeedTestError {
-                errorMessage = error.localizedDescription
-                phase = .idle
             } catch {
-                errorMessage = error.localizedDescription
-                phase = .idle
+                fail(error)
             }
         }
     }
 
-    func runUpload() {
+    func runUpload(size: SpeedTestSize, endpoint: SpeedTestEndpoint) {
         cancel()
         errorMessage = nil
+        guard endpoint.supportsUpload else {
+            errorMessage = SpeedTestError.endpointUnsupported.localizedDescription
+            return
+        }
+        let bytes = endpoint.estimatedUploadBytes(for: size)
         currentTask = Task {
             phase = .runningUpload
             progress = 0
-            progressLabel = "Uploading 10 MB…"
+            progressLabel = "Uploading \(Formatters.bytes(bytes))…"
             do {
-                let result = try await speedService.runUpload { [weak self] value in
+                let result = try await speedService.runUpload(endpoint: endpoint, bytes: bytes) { [weak self] value in
                     Task { @MainActor in self?.progress = value }
                 }
-                TestHistoryStore.shared.add(result)
+                record(result)
                 lastUploadResult = result
-                history = TestHistoryStore.shared.results
                 progressLabel = "Done"
                 phase = .done
-            } catch let error as SpeedTestError {
-                errorMessage = error.localizedDescription
-                phase = .idle
             } catch {
-                errorMessage = error.localizedDescription
-                phase = .idle
+                fail(error)
+            }
+        }
+    }
+
+    func runFullTest(size: SpeedTestSize, endpoint: SpeedTestEndpoint) {
+        cancel()
+        errorMessage = nil
+        currentTask = Task {
+            do {
+                phase = .runningDownload
+                progress = 0
+                progressLabel = "Download test: \(Formatters.bytes(endpoint.estimatedDownloadBytes(for: size)))…"
+                let download = try await speedService.runDownload(
+                    endpoint: endpoint,
+                    bytes: endpoint.estimatedDownloadBytes(for: size)
+                ) { [weak self] value in
+                    Task { @MainActor in self?.progress = value }
+                }
+                record(download)
+                lastDownloadResult = download
+
+                if endpoint.supportsUpload {
+                    phase = .runningUpload
+                    progress = 0
+                    progressLabel = "Upload test: \(Formatters.bytes(endpoint.estimatedUploadBytes(for: size)))…"
+                    let upload = try await speedService.runUpload(
+                        endpoint: endpoint,
+                        bytes: endpoint.estimatedUploadBytes(for: size)
+                    ) { [weak self] value in
+                        Task { @MainActor in self?.progress = value }
+                    }
+                    record(upload)
+                    lastUploadResult = upload
+                }
+
+                progressLabel = "Done"
+                phase = .done
+            } catch {
+                fail(error)
             }
         }
     }
@@ -101,6 +144,18 @@ final class NetworkLabViewModel: ObservableObject {
             progressLabel = "Checking DNS and HTTPS…"
             dnsResult = await dnsService.checkDNS(host: AppConfiguration.pingHostCloudflare)
             httpsResult = await dnsService.checkHTTPS(url: AppConfiguration.httpsCheckURL)
+            if let https = httpsResult {
+                NetworkHistoryStore.shared.recordDiagnostics(
+                    DiagnosticRecord(
+                        latencyMilliseconds: PingService.averageMilliseconds(pingSamplesCloudflare),
+                        jitterMilliseconds: PingService.jitterMilliseconds(pingSamplesCloudflare),
+                        dnsMilliseconds: dnsResult?.milliseconds,
+                        httpsMilliseconds: https.milliseconds,
+                        httpsSucceeded: https.succeeded,
+                        source: "Network Lab"
+                    )
+                )
+            }
             progressLabel = "Done"
             phase = .done
         }
@@ -119,6 +174,7 @@ final class NetworkLabViewModel: ObservableObject {
     func deleteResult(_ result: SpeedTestResult) {
         TestHistoryStore.shared.delete(result)
         history = TestHistoryStore.shared.results
+        updateSnapshot()
     }
 
     func clearHistory() {
@@ -126,5 +182,32 @@ final class NetworkLabViewModel: ObservableObject {
         history = []
         lastDownloadResult = nil
         lastUploadResult = nil
+        updateSnapshot()
+    }
+
+    private func record(_ result: SpeedTestResult) {
+        TestHistoryStore.shared.add(result)
+        history = TestHistoryStore.shared.results
+        updateSnapshot()
+    }
+
+    private func fail(_ error: Error) {
+        if let speedError = error as? SpeedTestError, case .cancelled = speedError {
+            phase = .idle
+            progress = 0
+            progressLabel = ""
+            return
+        }
+        errorMessage = error.localizedDescription
+        phase = .idle
+    }
+
+    private func updateSnapshot() {
+        SharedSnapshotStore.updateSpeed(
+            downloadMbps: TestHistoryStore.shared.lastDownload?.megabitsPerSecond,
+            uploadMbps: TestHistoryStore.shared.lastUpload?.megabitsPerSecond,
+            lastTestDate: TestHistoryStore.shared.lastDownload?.date,
+            measuredTotalBytes: TestHistoryStore.shared.totalMeasuredBytes
+        )
     }
 }

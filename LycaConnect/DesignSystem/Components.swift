@@ -10,7 +10,10 @@ struct LCButton: View {
     let action: () -> Void
 
     var body: some View {
-        Button(action: action) {
+        Button(action: {
+            Haptics.impact()
+            action()
+        }) {
             Text(title)
                 .font(.headline)
                 .frame(maxWidth: .infinity)
@@ -165,5 +168,113 @@ struct LCUnavailableView: View {
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(title): Not available on iOS. \(explanation)")
         .accessibilityIdentifier("unavailable-state")
+    }
+}
+
+// MARK: - Guide row
+
+struct LCStepRow: View {
+    let number: Int
+    let text: String
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 10) {
+            Text("\(number)")
+                .font(.headline)
+                .frame(width: 28, height: 28)
+                .background(LCColors.brandGradient)
+                .foregroundStyle(.white)
+                .clipShape(Circle())
+            Text(text)
+                .font(.body)
+                .foregroundStyle(LCColors.textPrimary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+}
+
+struct LCBulletRow: View {
+    let text: String
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 8) {
+            Text("•").foregroundStyle(LCColors.cyan)
+            Text(text)
+                .font(.body)
+                .foregroundStyle(LCColors.textPrimary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+}
+
+// MARK: - Badges
+
+struct LCStatusBadge: View {
+    let title: String
+    let color: Color
+
+    var body: some View {
+        Text(title)
+            .font(.caption2.bold())
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(color.opacity(0.18))
+            .foregroundStyle(color)
+            .clipShape(Capsule())
+    }
+}
+
+struct LCMeasuredBadge: View {
+    let measured: Bool
+
+    var body: some View {
+        LCStatusBadge(title: measured ? "Measured" : "Guidance",
+                      color: measured ? LCColors.cyan : LCColors.warning)
+            .accessibilityLabel(measured ? "Measured result" : "Guidance, not measured")
+    }
+}
+
+// MARK: - Tool card
+
+struct LCToolCard<Destination: View>: View {
+    let title: String
+    let subtitle: String
+    let systemImage: String
+    let destination: Destination
+
+    init(title: String, subtitle: String, systemImage: String,
+         @ViewBuilder destination: () -> Destination) {
+        self.title = title
+        self.subtitle = subtitle
+        self.systemImage = systemImage
+        self.destination = destination()
+    }
+
+    var body: some View {
+        NavigationLink(destination: destination) {
+            LCCard {
+                HStack(spacing: 12) {
+                    Image(systemName: systemImage)
+                        .font(.title2)
+                        .foregroundStyle(LCColors.cyan)
+                        .frame(width: 34)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(title)
+                            .font(.headline)
+                            .foregroundStyle(LCColors.textPrimary)
+                        Text(subtitle)
+                            .font(.footnote)
+                            .foregroundStyle(LCColors.textSecondary)
+                            .multilineTextAlignment(.leading)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right")
+                        .font(.footnote.bold())
+                        .foregroundStyle(LCColors.textMuted)
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(title). \(subtitle)")
     }
 }

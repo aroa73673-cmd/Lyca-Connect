@@ -14,11 +14,14 @@ enum AppConfiguration {
     static let downloadTestURL = URL(string: "https://speed.cloudflare.com/__down?bytes=25000000")!
     static let uploadTestURL = URL(string: "https://speed.cloudflare.com/__up")!
     static let httpsCheckURL = URL(string: "https://www.cloudflare.com")!
+    static let internetCheckURL = URL(string: "https://captive.apple.com/hotspot-detect.html")!
     static let pingHostCloudflare = "speed.cloudflare.com"
     static let pingHostOneOneOneOne = "1.1.1.1"
     static let downloadTestBytes: Int64 = 25_000_000
     static let uploadTestBytes: Int64 = 10_000_000
     static let networkTimeoutSeconds: TimeInterval = 30
+    static let appGroupIdentifier = "group.com.private.lycaconnect"
+    static let urlScheme = "lycaconnect"
 }
 
 /// Appearance choices. Default is Dark.

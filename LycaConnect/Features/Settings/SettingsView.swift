@@ -2,12 +2,14 @@ import SwiftUI
 
 struct SettingsView: View {
     @EnvironmentObject private var appState: AppState
+    @EnvironmentObject private var router: AppRouter
     @AppStorage("appearance") private var appearanceRaw: String = AppearanceOption.dark.rawValue
+    @AppStorage("appLanguage") private var languageRaw: String = AppLanguage.english.rawValue
     @State private var showingResetConfirmation = false
     @State private var notificationStatusMessage: String?
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $router.morePath) {
             Form {
                 Section("Appearance") {
                     Picker("Appearance", selection: $appearanceRaw) {
@@ -20,16 +22,17 @@ struct SettingsView: View {
                 }
 
                 Section("Language") {
-                    HStack {
-                        Text("English")
-                        Spacer()
-                        Text("Current").foregroundStyle(LCColors.textSecondary)
+                    Picker("Working language", selection: $languageRaw) {
+                        ForEach(AppLanguage.allCases) { language in
+                            Text(language.displayName).tag(language.rawValue)
+                        }
                     }
-                    HStack {
-                        Text("Kurdish")
-                        Spacer()
-                        Text("Coming soon").foregroundStyle(LCColors.textSecondary)
+                    .onChange(of: languageRaw) { _, _ in
+                        Haptics.impact()
                     }
+                    Text("Core screens use the selected language when a translation is available. Technical and diagnostic details may remain in English.")
+                        .font(.footnote)
+                        .foregroundStyle(LCColors.textSecondary)
                 }
 
                 Section("Preferences") {
@@ -45,6 +48,31 @@ struct SettingsView: View {
                     }
                 }
 
+                Section("Smart tools") {
+                    NavigationLink(value: MoreRoute.tools) {
+                        Label("Smart Tools", systemImage: "square.grid.2x2.fill")
+                    }
+                    .accessibilityIdentifier("settings.tools")
+                    NavigationLink(value: MoreRoute.networkIntelligence) {
+                        Label("Network Intelligence", systemImage: "waveform.path.ecg")
+                    }
+                    NavigationLink(value: MoreRoute.advisor) {
+                        Label("Connection Advisor", systemImage: "stethoscope")
+                    }
+                    NavigationLink(value: MoreRoute.plan) {
+                        Label("Plan Assistant", systemImage: "calendar.badge.clock")
+                    }
+                }
+
+                Section("Devices & automation") {
+                    NavigationLink(value: MoreRoute.multiDevice) {
+                        Label("Multi-Device Setup", systemImage: "laptopcomputer.and.iphone")
+                    }
+                    NavigationLink(value: MoreRoute.automation) {
+                        Label("Automation & Shortcuts", systemImage: "wand.and.stars")
+                    }
+                }
+
                 Section("Data") {
                     Picker("Data retention", selection: $appState.retention) {
                         ForEach(DataRetentionOption.allCases) { option in
@@ -54,6 +82,7 @@ struct SettingsView: View {
                     .onChange(of: appState.retention) { _, retention in
                         TestHistoryStore.shared.prune(retentionDays: retention.days)
                         UsageStore.shared.prune(retentionDays: retention.days)
+                        NetworkHistoryStore.shared.prune(retentionDays: retention.days)
                     }
                     NavigationLink("Diagnostics Export") {
                         diagnosticsExportView
@@ -61,8 +90,10 @@ struct SettingsView: View {
                 }
 
                 Section("App") {
+                    NavigationLink(value: MoreRoute.security) {
+                        Label("Security Center", systemImage: "lock.shield.fill")
+                    }
                     NavigationLink("SIM Profile") { SIMProfileView() }
-                    NavigationLink("Security Center") { SecurityCenterView() }
                     NavigationLink("Help & Support") { HelpView() }
                     NavigationLink("About") { AboutView() }
                         .accessibilityIdentifier("settings.about")
@@ -77,6 +108,19 @@ struct SettingsView: View {
             .navigationTitle("More")
             .scrollContentBackground(.hidden)
             .background(LCColors.background)
+            .navigationDestination(for: MoreRoute.self) { route in
+                switch route {
+                case .tools: ToolsView()
+                case .networkIntelligence: NetworkIntelligenceView()
+                case .advisor: ConnectionAdvisorView()
+                case .plan: PlanAssistantView()
+                case .multiDevice: MultiDeviceSetupView()
+                case .automation: AutomationCenterView()
+                case .security: SecurityCenterView()
+                case .simProfile: SIMProfileView()
+                case .help: HelpView()
+                }
+            }
             .confirmationDialog("Reset settings to defaults?", isPresented: $showingResetConfirmation, titleVisibility: .visible) {
                 Button("Reset", role: .destructive) { resetSettings() }
                 Button("Cancel", role: .cancel) {}
@@ -92,7 +136,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Diagnostics Export")
                     .font(LCTypography.title())
-                Text("A JSON summary of local app state: test count, measured bytes, manual entries and settings. No personal data beyond what you entered.")
+                Text("A JSON summary of local app state: test count, measured bytes, manual entries, network history counts and settings. No personal data beyond what you entered.")
                     .font(.body)
                     .foregroundStyle(LCColors.textSecondary)
                 Text(summary)
@@ -147,6 +191,9 @@ private enum DiagnosticsSummary {
             "totalMeasuredBytes": TestHistoryStore.shared.totalMeasuredBytes,
             "manualEntryCount": UsageStore.shared.entries.count,
             "hasPhoneNumberInKeychain": KeychainHelper.shared.hasPhoneNumber,
+            "connectivitySampleCount": NetworkHistoryStore.shared.samples.count,
+            "diagnosticRecordCount": NetworkHistoryStore.shared.diagnostics.count,
+            "planMonths": PlanStore.shared.profile.contractMonths,
             "retention": UserDefaults.standard.string(forKey: "dataRetention") ?? "unknown"
         ]
         guard let data = try? JSONSerialization.data(withJSONObject: dict, options: [.prettyPrinted, .sortedKeys]),

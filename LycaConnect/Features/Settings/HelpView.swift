@@ -13,7 +13,17 @@ struct HelpView: View {
                 faq(question: "Why is there no total data usage?",
                     answer: "iOS does not share total cellular usage with apps. Analytics shows only data from speed tests you ran, plus usage figures you enter manually.")
                 faq(question: "How much data does a speed test use?",
-                    answer: "The download test uses about 25 MB and the upload test about 10 MB. The app asks you to confirm before each test.")
+                    answer: "You choose a size before each test. Small uses about 2 MB download and 1 MB upload, medium about 10 MB and 5 MB, and large about 25 MB and 10 MB. The app shows a data estimate and asks for approval before any test runs.")
+                faq(question: "What is Plan Assistant?",
+                    answer: "It stores plan details you enter, shows your contract's billing cycles and estimates cycle data use from speed tests you ran plus usage you typed in. It is not carrier billing, and it never logs into Lyca.")
+                faq(question: "Does unlimited data mean unlimited hotspot?",
+                    answer: "Not necessarily. A plan can describe phone data as unlimited while hotspot tethering has its own allowance, speed limit or exclusion. Check your Lyca plan terms; Lyca Connect cannot read them.")
+                faq(question: "How do Shortcuts and widgets work?",
+                    answer: "Built-in App Intents let Shortcuts and Siri run diagnostics, show the last measured speed or open a tool. Widgets show the last snapshot saved by the app. iOS controls widget refresh timing, and speed tests always need your approval.")
+                faq(question: "Is Sorani Kurdish supported?",
+                    answer: "Yes. Switch between English and Sorani Kurdish in More > Language. Core screens are translated where strings are available; technical and diagnostic details may remain in English.")
+                faq(question: "Can Lyca Connect block ads, run a firewall or scan for malware?",
+                    answer: "No. The app does not include a firewall, VPN, ad blocker or malware scanner and does not claim to. Its security checks are real DNS and HTTPS reachability checks.")
                 faq(question: "Does the app log into my Lyca account?",
                     answer: "No. The app never logs into any Lyca account and never asks for Lyca credentials. Plan details are entered by you.")
                 LCCard {

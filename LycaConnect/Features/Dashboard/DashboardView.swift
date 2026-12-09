@@ -12,6 +12,7 @@ struct DashboardView: View {
                     header
                     connectionCard
                     carrierCard
+                    smartToolsCard
                     LCUnavailableView(
                         title: "Signal strength",
                         explanation: "iOS does not expose signal strength (dBm or a bars value) to third-party apps, so this app cannot show it."
@@ -27,7 +28,15 @@ struct DashboardView: View {
             .background(LCColors.background)
             .navigationTitle("Lyca Connect")
             .sheet(isPresented: $showingDataExplainer) { dataExplainer }
-            .onAppear { viewModel.refresh() }
+            .onAppear {
+                viewModel.refresh()
+                SharedSnapshotStore.updateSpeed(
+                    downloadMbps: viewModel.lastDownload?.megabitsPerSecond,
+                    uploadMbps: viewModel.lastUpload?.megabitsPerSecond,
+                    lastTestDate: viewModel.lastDownload?.date,
+                    measuredTotalBytes: TestHistoryStore.shared.totalMeasuredBytes
+                )
+            }
         }
     }
 
@@ -80,6 +89,45 @@ struct DashboardView: View {
                     .font(.footnote)
                     .foregroundStyle(LCColors.textMuted)
             }
+        }
+    }
+
+    private var smartToolsCard: some View {
+        LCCard {
+            VStack(alignment: .leading, spacing: 10) {
+                LCSectionHeader(title: "Smart tools")
+                NavigationLink(destination: NetworkIntelligenceView()) {
+                    smartToolRow(title: "Network Intelligence",
+                                 subtitle: "Recorded uptime and diagnostics",
+                                 icon: "waveform.path.ecg")
+                }
+                Divider().overlay(Color.white.opacity(0.12))
+                NavigationLink(destination: ConnectionAdvisorView()) {
+                    smartToolRow(title: "Connection Advisor",
+                                 subtitle: "Run measured connectivity checks",
+                                 icon: "stethoscope")
+                }
+            }
+        }
+    }
+
+    private func smartToolRow(title: String, subtitle: String, icon: String) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: icon)
+                .foregroundStyle(LCColors.cyan)
+                .frame(width: 26)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.subheadline.bold())
+                    .foregroundStyle(LCColors.textPrimary)
+                Text(subtitle)
+                    .font(.caption)
+                    .foregroundStyle(LCColors.textSecondary)
+            }
+            Spacer()
+            Image(systemName: "chevron.right")
+                .font(.caption.bold())
+                .foregroundStyle(LCColors.textMuted)
         }
     }
 

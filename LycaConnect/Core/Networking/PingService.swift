@@ -74,4 +74,12 @@ struct PingService: Sendable {
         guard !samples.isEmpty else { return nil }
         return samples.map(\.milliseconds).reduce(0, +) / Double(samples.count)
     }
+
+    static func jitterMilliseconds(_ samples: [PingSample]) -> Double? {
+        guard samples.count >= 2 else { return nil }
+        let differences = zip(samples.dropFirst(), samples).map {
+            abs($0.milliseconds - $1.milliseconds)
+        }
+        return differences.reduce(0, +) / Double(differences.count)
+    }
 }

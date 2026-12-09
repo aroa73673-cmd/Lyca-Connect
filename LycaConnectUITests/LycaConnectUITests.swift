@@ -79,6 +79,19 @@ final class LycaConnectUITests: XCTestCase {
     }
 
     @MainActor
+    func testToolsHubOpensFromSettings() {
+        skipOnboarding()
+        app.tabBars.buttons["More"].tap()
+        let tools = app.descendants(matching: .any)["settings.tools"].firstMatch
+        XCTAssertTrue(tools.waitForExistence(timeout: 30))
+        scrollToHittable(tools)
+        XCTAssertTrue(tools.isHittable, "Smart Tools row was not reachable")
+        tools.tap()
+        XCTAssertTrue(app.staticTexts["Understand your network"].waitForExistence(timeout: 30),
+                      "Smart Tools hub did not appear")
+    }
+
+    @MainActor
     func testAboutShowsDisclaimer() {
         skipOnboarding()
         app.tabBars.buttons["More"].tap()

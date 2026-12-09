@@ -186,4 +186,204 @@ final class SpeedTestMockTests: XCTestCase {
         XCTAssertEqual(result.bytesTransferred, 1_000_000)
         XCTAssertGreaterThan(result.megabitsPerSecond, 0)
     }
+
+    func testMockDownloadWithSizeAndEndpoint() async throws {
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [MockURLProtocol.self]
+        let session = URLSession(configuration: config)
+        let service = SpeedTestService(session: session)
+        let result = try await service.runDownload(endpoint: .cloudflare, bytes: 2_000_000) { _ in }
+        XCTAssertEqual(result.kind, .download)
+        XCTAssertEqual(result.bytesTransferred, 1_000_000)
+    }
+}
+
+// MARK: - Speed engine configuration
+
+final class SpeedTestConfigurationTests: XCTestCase {
+    func testSizeBytes() {
+        XCTAssertEqual(SpeedTestSize.small.downloadBytes, 2_000_000)
+        XCTAssertEqual(SpeedTestSize.medium.downloadBytes, 10_000_000)
+        XCTAssertEqual(SpeedTestSize.large.downloadBytes, 25_000_000)
+        XCTAssertEqual(SpeedTestSize.small.uploadBytes, 1_000_000)
+        XCTAssertEqual(SpeedTestSize.large.uploadBytes, 10_000_000)
+    }
+
+    func testEndpointEstimates() {
+        XCTAssertEqual(SpeedTestEndpoint.cloudflare.estimatedDownloadBytes(for: .medium), 10_000_000)
+        XCTAssertEqual(SpeedTestEndpoint.cloudflare.estimatedTotalBytes(for: .small), 3_000_000)
+        XCTAssertEqual(SpeedTestEndpoint.ovh.estimatedDownloadBytes(for: .small), 1_000_000)
+        XCTAssertEqual(SpeedTestEndpoint.ovh.estimatedDownloadBytes(for: .large), 10_000_000)
+        XCTAssertEqual(SpeedTestEndpoint.ovh.estimatedUploadBytes(for: .large), 0)
+        XCTAssertFalse(SpeedTestEndpoint.ovh.supportsUpload)
+        XCTAssertTrue(SpeedTestEndpoint.cloudflare.supportsUpload)
+    }
+
+    func testOVHFileSelection() {
+        XCTAssertEqual(SpeedTestEndpoint.ovh.downloadURL(bytes: 500_000)?.lastPathComponent, "1Mb.dat")
+        XCTAssertEqual(SpeedTestEndpoint.ovh.downloadURL(bytes: 2_000_000)?.lastPathComponent, "1Mb.dat")
+        XCTAssertEqual(SpeedTestEndpoint.ovh.downloadURL(bytes: 10_000_000)?.lastPathComponent, "10Mb.dat")
+        XCTAssertNil(SpeedTestEndpoint.ovh.uploadURL)
+    }
+}
+
+// MARK: - Jitter
+
+final class JitterTests: XCTestCase {
+    func testJitterMeanAbsoluteDifference() {
+        let samples = [PingSample(host: "a", milliseconds: 20),
+                       PingSample(host: "a", milliseconds: 40),
+                       PingSample(host: "a", milliseconds: 30)]
+        XCTAssertEqual(PingService.jitterMilliseconds(samples) ?? 0, 15, accuracy: 0.001)
+    }
+
+    func testJitterNeedsTwoSamples() {
+        XCTAssertNil(PingService.jitterMilliseconds([]))
+        XCTAssertNil(PingService.jitterMilliseconds([PingSample(host: "a", milliseconds: 10)]))
+    }
+}
+
+// MARK: - Billing cycles
+
+@MainActor
+final class PlanCycleTests: XCTestCase {
+    private func makeProfile() -> PlanProfile {
+        var profile = PlanProfile.defaultProfile()
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        profile.contractStartDate = calendar.date(from: DateComponents(year: 2024, month: 1, day: 15))!
+        profile.contractMonths = 24
+        return profile
+    }
+
+    func testCycleCountAndBoundaries() {
+        let profile = makeProfile()
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        let cycles = PlanStore.cycles(for: profile, calendar: calendar)
+        XCTAssertEqual(cycles.count, 24)
+        XCTAssertEqual(calendar.dateComponents([.day], from: cycles[0].start).day, 15)
+        XCTAssertEqual(cycles[1].start, calendar.date(byAdding: .month, value: 1, to: cycles[0].start))
+    }
+
+    func testCycleContainingDate() {
+        let profile = makeProfile()
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        let date = calendar.date(from: DateComponents(year: 2024, month: 3, day: 1))!
+        let cycle = PlanStore.cycle(containing: date, profile: profile, calendar: calendar)
+        XCTAssertEqual(cycle?.index, 1)
+        let next = PlanStore.nextCycleStart(profile: profile, now: date, calendar: calendar)
+        XCTAssertEqual(calendar.dateComponents([.month], from: next!).month, 3)
+        XCTAssertEqual(calendar.dateComponents([.day], from: next!).day, 15)
+    }
+}
+
+// MARK: - Network history helpers
+
+@MainActor
+final class NetworkHistoryTests: XCTestCase {
+    func testUptimeAndFailureCount() {
+        let now = Date()
+        let samples = [
+            ConnectivitySample(date: now.addingTimeInterval(-300), isConnected: true, interface: "Wi-Fi", isExpensive: false),
+            ConnectivitySample(date: now.addingTimeInterval(-200), isConnected: false, interface: "Wi-Fi", isExpensive: false),
+            ConnectivitySample(date: now.addingTimeInterval(-100), isConnected: true, interface: "Wi-Fi", isExpensive: false)
+        ]
+        XCTAssertEqual(NetworkHistoryStore.failureCount(samples: samples), 1)
+        let uptime = NetworkHistoryStore.uptimePercent(samples: samples, since: now.addingTimeInterval(-400))
+        XCTAssertEqual(uptime ?? 0, 66.666, accuracy: 0.1)
+    }
+
+    func testAverageLatency() {
+        let now = Date()
+        let records = [
+            DiagnosticRecord(date: now, latencyMilliseconds: 20, httpsSucceeded: true, source: "test"),
+            DiagnosticRecord(date: now.addingTimeInterval(-10), latencyMilliseconds: 40, httpsSucceeded: true, source: "test")
+        ]
+        XCTAssertEqual(NetworkHistoryStore.averageLatency(samples: records, since: now.addingTimeInterval(-60)) ?? 0, 30, accuracy: 0.001)
+    }
+
+    func testEmptyHistoryHasNoUptime() {
+        XCTAssertNil(NetworkHistoryStore.uptimePercent(samples: [], since: Date()))
+    }
+}
+
+// MARK: - Advisor
+
+final class AdvisorTests: XCTestCase {
+    private func step(_ kind: AdvisorStep.Kind, passed: Bool?) -> AdvisorStep {
+        AdvisorStep(kind: kind, title: kind.rawValue, measured: true, passed: passed, evidence: "")
+    }
+
+    func testHealthyRecommendation() {
+        let steps = [step(.connectivity, passed: true), step(.internet, passed: true),
+                     step(.dns, passed: true), step(.https, passed: true)]
+        XCTAssertEqual(AdvisorEngine.recommendation(for: steps), L10n.text("advisor.recommendation.healthy"))
+    }
+
+    func testOfflineRecommendation() {
+        let steps = [step(.connectivity, passed: false), step(.internet, passed: false)]
+        XCTAssertEqual(AdvisorEngine.recommendation(for: steps), L10n.text("advisor.recommendation.offline"))
+    }
+
+    func testDNSFailureRecommendation() {
+        let steps = [step(.connectivity, passed: true), step(.internet, passed: true), step(.dns, passed: false)]
+        XCTAssertEqual(AdvisorEngine.recommendation(for: steps), L10n.text("advisor.recommendation.dnsFailure"))
+    }
+
+    func testHTTPSFailureRecommendation() {
+        let steps = [step(.connectivity, passed: true), step(.internet, passed: true),
+                     step(.dns, passed: true), step(.https, passed: false)]
+        XCTAssertEqual(AdvisorEngine.recommendation(for: steps), L10n.text("advisor.recommendation.httpsFailure"))
+    }
+}
+
+// MARK: - Encrypted export
+
+final class SecureExportTests: XCTestCase {
+    func testAESGCMRoundTrip() throws {
+        let key = Data(repeating: 0x7B, count: 32)
+        let plaintext = Data("plan and measurements".utf8)
+        let ciphertext = try SecureExportService.encrypt(plaintext, key: key)
+        XCTAssertNotEqual(ciphertext, plaintext)
+        XCTAssertEqual(try SecureExportService.decrypt(ciphertext, key: key), plaintext)
+    }
+
+    func testWrongKeyFails() throws {
+        let key = Data(repeating: 0x01, count: 32)
+        let wrong = Data(repeating: 0x02, count: 32)
+        let ciphertext = try SecureExportService.encrypt(Data("secret".utf8), key: key)
+        XCTAssertThrowsError(try SecureExportService.decrypt(ciphertext, key: wrong))
+    }
+}
+
+// MARK: - Localization and widget snapshot
+
+final class LocalizationTests: XCTestCase {
+    func testSoraniCoversEveryEnglishKey() {
+        XCTAssertEqual(Set(L10n.english.keys), Set(L10n.sorani.keys))
+        XCTAssertFalse(L10n.sorani.values.contains(where: { $0.isEmpty }))
+    }
+
+    func testSoraniStringsAreDifferent() {
+        XCTAssertNotEqual(L10n.text("advisor.recommendation.healthy", language: .english),
+                          L10n.text("advisor.recommendation.healthy", language: .sorani))
+    }
+}
+
+final class WidgetSnapshotTests: XCTestCase {
+    func testCodableRoundTrip() throws {
+        let snapshot = WidgetSnapshot(isConnected: true, interfaceName: "Cellular",
+                                      isExpensive: true, radioTechnology: "5G",
+                                      lastDownloadMbps: 42.5, lastUploadMbps: 8.1,
+                                      lastTestDate: Date(), measuredTotalBytes: 35_000_000)
+        let data = try JSONEncoder().encode(snapshot)
+        let decoded = try JSONDecoder().decode(WidgetSnapshot.self, from: data)
+        XCTAssertEqual(decoded.isConnected, true)
+        XCTAssertEqual(decoded.interfaceName, "Cellular")
+        XCTAssertEqual(decoded.lastDownloadMbps, 42.5)
+        XCTAssertEqual(decoded.measuredTotalBytes, 35_000_000)
+        XCTAssertEqual(SharedSnapshotStore.appGroupIdentifier, "group.com.private.lycaconnect")
+    }
 }

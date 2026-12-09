@@ -29,13 +29,19 @@ final class AppState: ObservableObject {
         TestHistoryStore.shared.clearAll()
         UsageStore.shared.clearAll()
         ProfileStore.shared.deleteProfile()
+        PlanStore.shared.delete()
+        NetworkHistoryStore.shared.clearAll()
+        SharedSnapshotStore.clear()
         KeychainHelper.shared.deleteAll()
         let keys = ["hasCompletedOnboarding", "appearance", "hapticsEnabled",
                     "notificationsEnabled", "dataRetention", "usageAlertThresholdMB",
-                    "simPhoneNumberKeychainRef"]
+                    "simPhoneNumberKeychainRef", "pendingRoute",
+                    "hotspotPreferredMethod", "hotspotSetupNotes",
+                    "hotspotConfirmedOn", "hotspotPasswordChecked"]
         for key in keys { UserDefaults.standard.removeObject(forKey: key) }
         Task {
             await NotificationManager.shared.cancelWeeklySummary()
+            await NotificationManager.shared.cancelBillingReminder()
         }
     }
 }

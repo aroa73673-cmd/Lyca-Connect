@@ -1,0 +1,63 @@
+import SwiftUI
+
+struct ToolsView: View {
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Text("Smart Tools")
+                    .font(LCTypography.largeTitle())
+                    .foregroundStyle(LCColors.textPrimary)
+                Text("Everything here measures or guides. Nothing is simulated, and anything iOS does not allow is labelled honestly.")
+                    .font(.body)
+                    .foregroundStyle(LCColors.textSecondary)
+
+                LCSectionHeader(title: "Understand your network")
+                LCToolCard(title: "Network Intelligence",
+                           subtitle: "Connection history, uptime and diagnostics recorded while the app runs.",
+                           systemImage: "waveform.path.ecg") {
+                    NetworkIntelligenceView()
+                }
+                LCToolCard(title: "Connection Advisor",
+                           subtitle: "Run measurable connectivity, internet, DNS and HTTPS checks.",
+                           systemImage: "stethoscope") {
+                    ConnectionAdvisorView()
+                }
+
+                LCSectionHeader(title: "Plan & data")
+                LCToolCard(title: "Plan Assistant",
+                           subtitle: "Your plan details, billing cycles and data accounting.",
+                           systemImage: "calendar.badge.clock") {
+                    PlanAssistantView()
+                }
+
+                LCSectionHeader(title: "Devices & automation")
+                LCToolCard(title: "Multi-Device Setup",
+                           subtitle: "Guides for Mac, iPad, iPhone and hotspot configuration.",
+                           systemImage: "laptopcomputer.and.iphone") {
+                    MultiDeviceSetupView()
+                }
+                LCToolCard(title: "Automation & Shortcuts",
+                           subtitle: "App Intents, Siri, Shortcuts and widget guidance.",
+                           systemImage: "wand.and.stars") {
+                    AutomationCenterView()
+                }
+
+                LCSectionHeader(title: "Privacy & security")
+                LCToolCard(title: "Security Center",
+                           subtitle: "Keychain status, HTTPS/DNS checks, encrypted export and data deletion.",
+                           systemImage: "lock.shield.fill") {
+                    SecurityCenterView()
+                }
+
+                LCCard {
+                    Text("Lyca Connect cannot control Personal Hotspot, read your Lyca bill, or see devices connected to your hotspot. Tools that rely on those are guides, not measurements.")
+                        .font(.footnote)
+                        .foregroundStyle(LCColors.textMuted)
+                }
+            }
+            .padding()
+        }
+        .background(LCColors.background)
+        .navigationTitle("Smart Tools")
+    }
+}
