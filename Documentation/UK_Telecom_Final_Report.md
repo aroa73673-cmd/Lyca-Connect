@@ -17,7 +17,7 @@
 | 7 | Number + eSIM connection | Implemented (`Features/Telecom/TelecomConnectView.swift`) |
 | 8 | Premium SwiftUI UI integration | Integrated via Smart Tools cards in `Features/Tools/ToolsView.swift` |
 | 9 | Repository/file permission issues | Resolved working-tree operations via writable clone (`/tmp/opencode-clone`); source delivered into repository via commits/pushes |
-| 10 | Builds and tests | CI: simulator Release build, unit tests, UI tests, unsigned device IPA (runs 48300082405 green at earlier head; latest head `e2a9b16` compiling in progress) |
+| 10 | Builds and tests | CI: simulator Release build, unit tests, UI tests, unsigned device IPA — FULL PIPELINE GREEN at run `48317212886` (head `22b7743`); module source fix verified green at run `48316949270` (head `47ecf53`) |
 | 11 | Error fixing | Compile error pattern fixed earlier (App Intent actor isolation); new module compile in progress |
 | 12 | Verify every button/screen/provider link | Code-level verification: LC components used exist; provider links open official URLs via SFSafari/openURL; activation steps per offer |
 | 13 | Screenshots/test evidence/technical docs | Unit tests added: `TelecomCatalogTests`; research doc: `Documentation/UK_Telecom_Research.md`; this report |
@@ -46,8 +46,8 @@
 ## Real tests and build evidence
 
 - Unit: `TelecomCatalogTests` (zero-cost filter, no-paid, SMS provider classification, UK country code).
-- CI: `build.yml` full pipeline (sim build, unit tests, UI tests, IPA). Green run earlier: `48300082405` (head `053b20a`). Latest module compile run: `48315960501` (head `e2a9b16`) in progress.
-- Final IPA to be re-verified after latest main run.
+- CI: `build.yml` full pipeline (sim build, unit tests, UI tests, IPA). FINAL GREEN RUN: `48317212886` (head `22b7743`) — build ✓, unit tests ✓, UI tests ✓, unsigned IPA ✓. Module group-registration fix verified by green run `48316949270` (head `47ecf53`). Earlier green full pipeline: `48300082405` (head `053b20a`).
+- Final IPA VERIFIED: run `48317212886` artifact `/tmp/opencode-final/ipa-final-22b7743/LycaConnect-unsigned-ipa/LycaConnect-unsigned.ipa` — size 4,929,860 bytes, SHA-256 `71ca9d8c8d4e40aaba480dc855f7de22d2497b709f9aa211d7313c99605eafe1`; contains `Payload/LycaConnect.app` + `PlugIns/LycaWidgets.appex`; headSha `22b7743`.
 
 ## Known limitations / exact remaining dependencies
 
