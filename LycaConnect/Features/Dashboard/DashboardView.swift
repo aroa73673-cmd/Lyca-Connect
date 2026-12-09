@@ -107,6 +107,12 @@ struct DashboardView: View {
                                  subtitle: "Run measured connectivity checks",
                                  icon: "stethoscope")
                 }
+                Divider().overlay(Color.white.opacity(0.12))
+                NavigationLink(destination: TelecomConnectView()) {
+                    smartToolRow(title: "UK Numbers & eSIM",
+                                 subtitle: "Free UK number and eSIM routes",
+                                 icon: "at")
+                }
             }
         }
     }
