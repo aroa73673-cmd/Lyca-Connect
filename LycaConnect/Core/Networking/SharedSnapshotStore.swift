@@ -1,4 +1,5 @@
 import Foundation
+import WidgetKit
 
 struct WidgetSnapshot: Codable, Sendable {
     var updatedAt: Date
@@ -48,10 +49,12 @@ enum SharedSnapshotStore {
     static func write(_ snapshot: WidgetSnapshot) {
         guard let data = try? JSONEncoder().encode(snapshot) else { return }
         defaults.set(data, forKey: key)
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     static func clear() {
         defaults.removeObject(forKey: key)
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     static func updateConnectivity(isConnected: Bool, interfaceName: String,

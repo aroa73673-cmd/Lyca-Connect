@@ -61,14 +61,28 @@
 		FBFB00000000000000000010 /* PlanAssistantView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAFA00000000000000000010 /* PlanAssistantView.swift */; };
 		FBFB00000000000000000011 /* MultiDeviceSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAFA00000000000000000011 /* MultiDeviceSetupView.swift */; };
 		FBFB00000000000000000012 /* AutomationCenterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAFA00000000000000000012 /* AutomationCenterView.swift */; };
+		FBFB00000000000000000019 /* LycaWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEFE00000000000000000001 /* LycaWidgetsBundle.swift */; };
+		FBFB0000000000000000001A /* ConnectivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEFE00000000000000000002 /* ConnectivityWidget.swift */; };
+		FBFB0000000000000000001B /* SpeedWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEFE00000000000000000003 /* SpeedWidget.swift */; };
+		FBFB0000000000000000001C /* SharedSnapshotStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEFE00000000000000000004 /* SharedSnapshotStore.swift */; };
+		FBFB0000000000000000001D /* LycaWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = FEFE00000000000000000007 /* LycaWidgets.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		FBFB0000000000000000001E /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = FEFE00000000000000000009 /* Localizable.xcstrings */; };
+		FBFB0000000000000000001F /* WidgetSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEFE0000000000000000000A /* WidgetSupport.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
 		93C20525ABCB22E9F8D33EFE /* PBXContainerItemProxy */ = {isa = PBXContainerItemProxy; containerPortal = C225CAC1749B7872C6FD6210 /* Project object */; proxyType = 1; remoteGlobalIDString = 2B5B95F408F91B514AE67B6B; remoteInfo = LycaConnect; };
 		60BD2D706AECDB37DF2940BE /* PBXContainerItemProxy */ = {isa = PBXContainerItemProxy; containerPortal = C225CAC1749B7872C6FD6210 /* Project object */; proxyType = 1; remoteGlobalIDString = 2B5B95F408F91B514AE67B6B; remoteInfo = LycaConnect; };
+		FEFE00000000000000000015 /* PBXContainerItemProxy */ = {isa = PBXContainerItemProxy; containerPortal = C225CAC1749B7872C6FD6210 /* Project object */; proxyType = 1; remoteGlobalIDString = FEFE00000000000000000010; remoteInfo = LycaWidgets; };
 /* End PBXContainerItemProxy section */
 
 
+
+/* Begin PBXCopyFilesBuildPhase section */
+		FEFE00000000000000000017 /* Embed Foundation Extensions */ = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (
+				FBFB0000000000000000001D,
+			); name = "Embed Foundation Extensions"; runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		E3F22044F2B3D8F0B5EE59AE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -129,6 +143,16 @@
 		FAFA00000000000000000010 /* PlanAssistantView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanAssistantView.swift; sourceTree = "<group>"; };
 		FAFA00000000000000000011 /* MultiDeviceSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiDeviceSetupView.swift; sourceTree = "<group>"; };
 		FAFA00000000000000000012 /* AutomationCenterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutomationCenterView.swift; sourceTree = "<group>"; };
+		FEFE00000000000000000001 /* LycaWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LycaWidgetsBundle.swift; sourceTree = "<group>"; };
+		FEFE00000000000000000002 /* ConnectivityWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectivityWidget.swift; sourceTree = "<group>"; };
+		FEFE00000000000000000003 /* SpeedWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedWidget.swift; sourceTree = "<group>"; };
+		FEFE00000000000000000004 /* SharedSnapshotStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SharedSnapshotStore.swift; path = LycaConnect/Core/Networking/SharedSnapshotStore.swift; sourceTree = SOURCE_ROOT; };
+		FEFE00000000000000000005 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		FEFE00000000000000000006 /* LycaWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LycaWidgets.entitlements; sourceTree = "<group>"; };
+		FEFE00000000000000000007 /* LycaWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LycaWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		FEFE00000000000000000008 /* LycaConnect.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LycaConnect.entitlements; sourceTree = "<group>"; };
+		FEFE00000000000000000009 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = Localizable.xcstrings; path = LycaConnect/Localizable.xcstrings; sourceTree = SOURCE_ROOT; };
+		FEFE0000000000000000000A /* WidgetSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSupport.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -139,6 +163,9 @@
 
 			); runOnlyForDeploymentPostprocessing = 0; };
 		CCC4BCBA45E3B97001042C99 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (
+
+			); runOnlyForDeploymentPostprocessing = 0; };
+		FDFD00000000000000000002 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (
 
 			); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXFrameworksBuildPhase section */
@@ -250,6 +277,7 @@
 				EAA7048A34F58684267C1DD0,
 				DCDD74D26B84EF1020AD9EEB,
 				60ED6AC4D205228662461BBB,
+				FEFE00000000000000000008,
 				D2E646E49A6473024B450FA4
 			); path = LycaConnect; sourceTree = "<group>"; };
 		0AAA1B1009CBC6B47A27679B /* LycaConnectTests */ = {isa = PBXGroup; children = (
@@ -261,12 +289,14 @@
 		0D8D9D7E5AD3DA82F866F392 /* Products */ = {isa = PBXGroup; children = (
 				BC0E0D85490329ED223220EE,
 				33FBC646E8CA132755059A31,
-				D135EE307974457CB28FAB22
+				D135EE307974457CB28FAB22,
+				FEFE00000000000000000007
 			); sourceTree = "<group>"; };
 		86C89546CB67708B95B2D9FB /* LycaConnectProj */ = {isa = PBXGroup; children = (
 				1D7D072604D353B62A74D276,
 				0AAA1B1009CBC6B47A27679B,
 				8E251C94F8F125B04B1C021F,
+				FEFE00000000000000000016,
 				0D8D9D7E5AD3DA82F866F392
 			); sourceTree = "<group>"; };
 		FCFC00000000000000000001 /* Localization */ = {isa = PBXGroup; children = (
@@ -294,16 +324,27 @@
 		FCFC00000000000000000008 /* AutomationCenter */ = {isa = PBXGroup; children = (
 				FAFA00000000000000000012
 			); name = AutomationCenter; path = Automation; sourceTree = "<group>"; };
+		FEFE00000000000000000016 /* LycaWidgets */ = {isa = PBXGroup; children = (
+				FEFE00000000000000000001,
+				FEFE0000000000000000000A,
+				FEFE00000000000000000002,
+				FEFE00000000000000000003,
+				FEFE00000000000000000004,
+				FEFE00000000000000000009,
+				FEFE00000000000000000005,
+				FEFE00000000000000000006
+			); path = LycaWidgets; sourceTree = "<group>"; };
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
 		2B5B95F408F91B514AE67B6B /* LycaConnect */ = {isa = PBXNativeTarget; buildConfigurationList = 26A57E0DA85EAEA0E1944608 /* Build configuration list for PBXNativeTarget "LycaConnect" */; buildPhases = (
 				F1E73FBDD61140A81A848EF2,
 				ABA45B3557AEE3B2DFE77DE7,
-				76C94E6DC3AECA8A5289098C
+				76C94E6DC3AECA8A5289098C,
+				FEFE00000000000000000017
 			); buildRules = (
 			); dependencies = (
-
+				FEFE00000000000000000014
 			); name = LycaConnect; productName = LycaConnect; productReference = BC0E0D85490329ED223220EE /* LycaConnect */; productType = "com.apple.product-type.application"; };
 		510CF500B2F5C0A7FF425EF3 /* LycaConnectTests */ = {isa = PBXNativeTarget; buildConfigurationList = F878A351434323F08C9C7D50 /* Build configuration list for PBXNativeTarget "LycaConnectTests" */; buildPhases = (
 				E3C713FA53BCD1E5554A6E64,
@@ -319,13 +360,21 @@
 			); dependencies = (
 				5B93C66AFC0D18A328FCC9BD
 			); name = LycaConnectUITests; productName = LycaConnectUITests; productReference = D135EE307974457CB28FAB22 /* LycaConnectUITests */; productType = "com.apple.product-type.bundle.ui-testing"; };
+		FEFE00000000000000000010 /* LycaWidgets */ = {isa = PBXNativeTarget; buildConfigurationList = FEFE00000000000000000011 /* Build configuration list for PBXNativeTarget "LycaWidgets" */; buildPhases = (
+				FDFD00000000000000000001,
+				FDFD00000000000000000002,
+				FDFD00000000000000000003
+			); buildRules = (
+			); dependencies = (
+			); name = LycaWidgets; productName = LycaWidgets; productReference = FEFE00000000000000000007 /* LycaWidgets.appex */; productType = "com.apple.product-type.app-extension"; };
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		C225CAC1749B7872C6FD6210 /* Project object */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2600; TargetAttributes = { 2B5B95F408F91B514AE67B6B = {CreatedOnToolsVersion = 26.0; }; 510CF500B2F5C0A7FF425EF3 = {CreatedOnToolsVersion = 26.0; TestTargetID = 2B5B95F408F91B514AE67B6B; }; 1DA4A9A2373BDCAAD4335B4B = {CreatedOnToolsVersion = 26.0; TestTargetID = 2B5B95F408F91B514AE67B6B; }; }; }; buildConfigurationList = 6236A3B81DC13545624494A9 /* Build configuration list for PBXProject "LycaConnect" */; compatibilityVersion = "Xcode 26.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base, ckb); mainGroup = 86C89546CB67708B95B2D9FB; productRefGroup = 0D8D9D7E5AD3DA82F866F392 /* Products */; projectDirPath = ""; projectRoot = ""; targets = (
+		C225CAC1749B7872C6FD6210 /* Project object */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2600; TargetAttributes = { 2B5B95F408F91B514AE67B6B = {CreatedOnToolsVersion = 26.0; }; 510CF500B2F5C0A7FF425EF3 = {CreatedOnToolsVersion = 26.0; TestTargetID = 2B5B95F408F91B514AE67B6B; }; 1DA4A9A2373BDCAAD4335B4B = {CreatedOnToolsVersion = 26.0; TestTargetID = 2B5B95F408F91B514AE67B6B; }; FEFE00000000000000000010 = {CreatedOnToolsVersion = 26.0; }; }; }; buildConfigurationList = 6236A3B81DC13545624494A9 /* Build configuration list for PBXProject "LycaConnect" */; compatibilityVersion = "Xcode 26.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base, ckb); mainGroup = 86C89546CB67708B95B2D9FB; productRefGroup = 0D8D9D7E5AD3DA82F866F392 /* Products */; projectDirPath = ""; projectRoot = ""; targets = (
 				2B5B95F408F91B514AE67B6B /* LycaConnect */,
 				510CF500B2F5C0A7FF425EF3 /* LycaConnectTests */,
 				1DA4A9A2373BDCAAD4335B4B /* LycaConnectUITests */,
+				FEFE00000000000000000010 /* LycaWidgets */,
 			); };
 /* End PBXProject section */
 
@@ -333,6 +382,9 @@
 		76C94E6DC3AECA8A5289098C /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (
 				E5A9084D9AB20B46BFE27546,
 				F795547746978D9258D467EB
+			); runOnlyForDeploymentPostprocessing = 0; };
+		FDFD00000000000000000003 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (
+				FBFB0000000000000000001E
 			); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXResourcesBuildPhase section */
 
@@ -395,11 +447,19 @@
 		19A6D693B578F1E986F96DD4 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
 				F0FE53B727ED6C212CD077FA
 			); runOnlyForDeploymentPostprocessing = 0; };
+		FDFD00000000000000000001 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+				FBFB00000000000000000019,
+				FBFB0000000000000000001F,
+				FBFB0000000000000000001A,
+				FBFB0000000000000000001B,
+				FBFB0000000000000000001C
+			); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
 		D81FA84F5FB48D452C16A178 /* PBXTargetDependency */ = {isa = PBXTargetDependency; target = 2B5B95F408F91B514AE67B6B; targetProxy = 93C20525ABCB22E9F8D33EFE /* PBXContainerItemProxy */; };
 		5B93C66AFC0D18A328FCC9BD /* PBXTargetDependency */ = {isa = PBXTargetDependency; target = 2B5B95F408F91B514AE67B6B; targetProxy = 60BD2D706AECDB37DF2940BE /* PBXContainerItemProxy */; };
+		FEFE00000000000000000014 /* PBXTargetDependency */ = {isa = PBXTargetDependency; target = FEFE00000000000000000010; targetProxy = FEFE00000000000000000015 /* PBXContainerItemProxy */; };
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
@@ -461,6 +521,7 @@
 				SWIFT_VERSION = 6.0;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_ENTITLEMENTS = LycaConnect/LycaConnect.entitlements;
 				CODE_SIGN_IDENTITY = "";
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -534,6 +595,7 @@
 				VALIDATE_PRODUCT = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_ENTITLEMENTS = LycaConnect/LycaConnect.entitlements;
 				CODE_SIGN_IDENTITY = "";
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -926,6 +988,44 @@
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			}; name = Release; };
+		FEFE00000000000000000012 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = LycaWidgets/LycaWidgets.entitlements;
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LycaWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.private.lycaconnect.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			}; name = Debug; };
+		FEFE00000000000000000013 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = LycaWidgets/LycaWidgets.entitlements;
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LycaWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.private.lycaconnect.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			}; name = Release; };
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -944,6 +1044,10 @@
 		6236A3B81DC13545624494A9 /* Build configuration list for PBXProject "LycaConnect" */ = {isa = XCConfigurationList; buildConfigurations = (
 				0DF3A7B1FC2C6EFC4B0A6389 /* Debug */,
 				AD0379895182C38560C012FE /* Release */,
+			); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		FEFE00000000000000000011 /* Build configuration list for PBXNativeTarget "LycaWidgets" */ = {isa = XCConfigurationList; buildConfigurations = (
+				FEFE00000000000000000012 /* Debug */,
+				FEFE00000000000000000013 /* Release */,
 			); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 /* End XCConfigurationList section */
 
