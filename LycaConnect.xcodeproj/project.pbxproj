@@ -68,6 +68,12 @@
 		FBFB0000000000000000001D /* LycaWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = FEFE00000000000000000007 /* LycaWidgets.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		FBFB0000000000000000001E /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = FEFE00000000000000000009 /* Localizable.xcstrings */; };
 		FBFB0000000000000000001F /* WidgetSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEFE0000000000000000000A /* WidgetSupport.swift */; };
+		CD00000000000000000000E1 /* TelecomCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000000C1 /* TelecomCatalog.swift */; };
+		CD00000000000000000000E2 /* InAppBrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000000C2 /* InAppBrowserView.swift */; };
+		CD00000000000000000000E3 /* UKNumberCenterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000000C3 /* UKNumberCenterView.swift */; };
+		CD00000000000000000000E4 /* SmsHubView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000000C4 /* SmsHubView.swift */; };
+		CD00000000000000000000E5 /* EsimDiscoveryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000000C5 /* EsimDiscoveryView.swift */; };
+		CD00000000000000000000E6 /* EsimActivationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000000C6 /* EsimActivationView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -153,6 +159,12 @@
 		FEFE00000000000000000008 /* LycaConnect.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LycaConnect.entitlements; sourceTree = "<group>"; };
 		FEFE00000000000000000009 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = Localizable.xcstrings; path = LycaConnect/Localizable.xcstrings; sourceTree = SOURCE_ROOT; };
 		FEFE0000000000000000000A /* WidgetSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSupport.swift; sourceTree = "<group>"; };
+		AB00000000000000000000C1 /* TelecomCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelecomCatalog.swift; sourceTree = "<group>"; };
+		AB00000000000000000000C2 /* InAppBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InAppBrowserView.swift; sourceTree = "<group>"; };
+		AB00000000000000000000C3 /* UKNumberCenterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UKNumberCenterView.swift; sourceTree = "<group>"; };
+		AB00000000000000000000C4 /* SmsHubView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmsHubView.swift; sourceTree = "<group>"; };
+		AB00000000000000000000C5 /* EsimDiscoveryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EsimDiscoveryView.swift; sourceTree = "<group>"; };
+		AB00000000000000000000C6 /* EsimActivationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EsimActivationView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -212,7 +224,8 @@
 				47C79BB51D6DD8B14339CC8E,
 				AF24EBFC395C29DA55C1294B,
 				FCFC00000000000000000001,
-				FCFC00000000000000000002
+				FCFC00000000000000000002,
+				AB00000000000000000000D1
 			); path = Core; sourceTree = "<group>"; };
 		1E2A4EB43549FAC17371D8EA /* DesignSystem */ = {isa = PBXGroup; children = (
 				6788BE3358D3DC5050826C84,
@@ -334,6 +347,16 @@
 				FEFE00000000000000000005,
 				FEFE00000000000000000006
 			); path = LycaWidgets; sourceTree = "<group>"; };
+		AB00000000000000000000D1 /* TelecomCore */ = {isa = PBXGroup; children = (
+				AB00000000000000000000C1,
+				AB00000000000000000000C2
+			); path = Telecom; sourceTree = "<group>"; };
+		AB00000000000000000000D2 /* TelecomFeatures */ = {isa = PBXGroup; children = (
+				AB00000000000000000000C3,
+				AB00000000000000000000C4,
+				AB00000000000000000000C5,
+				AB00000000000000000000C6
+			); path = Telecom; sourceTree = "<group>"; };
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -439,7 +462,13 @@
 				FBFB0000000000000000000F,
 				FBFB00000000000000000010,
 				FBFB00000000000000000011,
-				FBFB00000000000000000012
+				FBFB00000000000000000012,
+				CD00000000000000000000E1,
+				CD00000000000000000000E2,
+				CD00000000000000000000E3,
+				CD00000000000000000000E4,
+				CD00000000000000000000E5,
+				CD00000000000000000000E6
 			); runOnlyForDeploymentPostprocessing = 0; };
 		E3C713FA53BCD1E5554A6E64 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
 				850A3EAF3365826CF93AF84C

@@ -49,6 +49,28 @@ struct ToolsView: View {
                     SecurityCenterView()
                 }
 
+                LCSectionHeader(title: "UK free telecom")
+                LCToolCard(title: "UK Numbers & SMS Hub",
+                           subtitle: "Genuinely free UK +44 SMS routes, classifications and provider handoff.",
+                           systemImage: "number.circle") {
+                    SmsHubView()
+                }
+                LCToolCard(title: "Free eSIM Discovery",
+                           subtitle: "Genuinely free UK eSIM offers with official activation pages.",
+                           systemImage: "sim.card") {
+                    EsimDiscoveryView()
+                }
+                LCToolCard(title: "eSIM Activation",
+                           subtitle: "Free eSIM activation workflow through Apple's supported flows.",
+                           systemImage: "arrow.triangle.2.circlepath") {
+                    EsimActivationView()
+                }
+                LCToolCard(title: "UK Numbers",
+                           subtitle: "Free +44 number routes and activation guidance.",
+                           systemImage: "at") {
+                    UKNumberCenterView()
+                }
+
                 LCCard {
                     Text("Lyca Connect cannot control Personal Hotspot, read your Lyca bill, or see devices connected to your hotspot. Tools that rely on those are guides, not measurements.")
                         .font(.footnote)
