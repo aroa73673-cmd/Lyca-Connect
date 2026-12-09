@@ -70,6 +70,11 @@ struct ToolsView: View {
                            systemImage: "at") {
                     UKNumberCenterView()
                 }
+                LCToolCard(title: "Connect Number + eSIM",
+                           subtitle: "Free UK number plus free eSIM data, or carrier trial.",
+                           systemImage: "link") {
+                    TelecomConnectView()
+                }
 
                 LCCard {
                     Text("Lyca Connect cannot control Personal Hotspot, read your Lyca bill, or see devices connected to your hotspot. Tools that rely on those are guides, not measurements.")

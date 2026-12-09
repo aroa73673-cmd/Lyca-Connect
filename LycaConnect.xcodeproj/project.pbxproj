@@ -74,6 +74,7 @@
 		CD00000000000000000000E4 /* SmsHubView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000000C4 /* SmsHubView.swift */; };
 		CD00000000000000000000E5 /* EsimDiscoveryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000000C5 /* EsimDiscoveryView.swift */; };
 		CD00000000000000000000E6 /* EsimActivationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000000C6 /* EsimActivationView.swift */; };
+		CD00000000000000000000E7 /* TelecomConnectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000000C7 /* TelecomConnectView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -165,6 +166,7 @@
 		AB00000000000000000000C4 /* SmsHubView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmsHubView.swift; sourceTree = "<group>"; };
 		AB00000000000000000000C5 /* EsimDiscoveryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EsimDiscoveryView.swift; sourceTree = "<group>"; };
 		AB00000000000000000000C6 /* EsimActivationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EsimActivationView.swift; sourceTree = "<group>"; };
+		AB00000000000000000000C7 /* TelecomConnectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelecomConnectView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -355,7 +357,8 @@
 				AB00000000000000000000C3,
 				AB00000000000000000000C4,
 				AB00000000000000000000C5,
-				AB00000000000000000000C6
+				AB00000000000000000000C6,
+				AB00000000000000000000C7
 			); path = Telecom; sourceTree = "<group>"; };
 /* End PBXGroup section */
 
@@ -468,7 +471,8 @@
 				CD00000000000000000000E3,
 				CD00000000000000000000E4,
 				CD00000000000000000000E5,
-				CD00000000000000000000E6
+				CD00000000000000000000E6,
+				CD00000000000000000000E7
 			); runOnlyForDeploymentPostprocessing = 0; };
 		E3C713FA53BCD1E5554A6E64 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
 				850A3EAF3365826CF93AF84C
