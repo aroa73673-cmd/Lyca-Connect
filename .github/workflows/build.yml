@@ -37,7 +37,12 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p build
-          xcodebuild test -project LycaConnect.xcodeproj -scheme LycaConnect -configuration Debug -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}" -derivedDataPath build/derived CODE_SIGNING_ALLOWED=NO -only-testing:LycaConnectTests -resultBundlePath build/test-unit.xcresult 2>&1 | tee build/test-unit.log
+          xcodebuild test -project LycaConnect.xcodeproj -scheme LycaConnect -configuration Debug -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}" -derivedDataPath build/derived CODE_SIGN_IDENTITY="-" CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO -only-testing:LycaConnectTests -resultBundlePath build/test-unit.xcresult 2>&1 | tee build/test-unit.log
+
+      - name: Unit test summary
+        if: always()
+        run: |
+          xcrun xcresulttool get test-results summary --path build/test-unit.xcresult || true
 
       - name: Test UI tests
         timeout-minutes: 15
