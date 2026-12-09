@@ -21,7 +21,7 @@ struct OpenHotspotAssistantIntent: AppIntent {
     static let openAppWhenRun: Bool = true
 
     func perform() async throws -> some IntentResult {
-        AppRouter.schedule(route: "hotspot")
+        await AppRouter.schedule(route: "hotspot")
         return .result()
     }
 }
@@ -32,7 +32,7 @@ struct OpenSpeedTestIntent: AppIntent {
     static let openAppWhenRun: Bool = true
 
     func perform() async throws -> some IntentResult {
-        AppRouter.schedule(route: "lab")
+        await AppRouter.schedule(route: "lab")
         return .result()
     }
 }
@@ -43,7 +43,7 @@ struct OpenNetworkHistoryIntent: AppIntent {
     static let openAppWhenRun: Bool = true
 
     func perform() async throws -> some IntentResult {
-        AppRouter.schedule(route: "history")
+        await AppRouter.schedule(route: "history")
         return .result()
     }
 }
