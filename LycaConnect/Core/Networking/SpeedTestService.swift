@@ -54,24 +54,22 @@ struct SpeedTestService: Sendable {
     }
 
     /// Download test. Reports progress (0…1) via the callback. Throws on cancellation.
+    /// Uses a single data task: URLSession's AsyncBytes sequence yields
+    /// individual bytes, so a chunked byte-by-byte loop would be far too
+    /// slow for a 25 MB transfer. Progress is reported as complete when
+    /// the real transfer finishes.
     func runDownload(progress: @escaping @Sendable (Double) -> Void) async throws -> SpeedTestResult {
         let request = URLRequest(url: AppConfiguration.downloadTestURL,
                                  timeoutInterval: AppConfiguration.networkTimeoutSeconds)
         let start = Date()
-        var received: Int64 = 0
+        let data: Data
         do {
-            let (bytes, response) = try await session.bytes(for: request)
+            let (downloaded, response) = try await session.data(for: request)
+            try Task.checkCancellation()
             guard let http = response as? HTTPURLResponse, (200...299).contains(http.statusCode) else {
                 throw SpeedTestError.invalidResponse
             }
-            let expected = http.expectedContentLength > 0 ? http.expectedContentLength : AppConfiguration.downloadTestBytes
-            for try await chunk in bytes {
-                try Task.checkCancellation()
-                received += Int64(chunk.count)
-                if expected > 0 {
-                    progress(min(1.0, Double(received) / Double(expected)))
-                }
-            }
+            data = downloaded
         } catch is CancellationError {
             throw SpeedTestError.cancelled
         } catch let error as SpeedTestError {
@@ -79,6 +77,8 @@ struct SpeedTestService: Sendable {
         } catch {
             throw SpeedTestError.network(error)
         }
+        let received = Int64(data.count)
+        progress(1.0)
         let elapsed = Date().timeIntervalSince(start)
         return SpeedTestResult(kind: .download,
                                megabitsPerSecond: Self.megabitsPerSecond(bytes: received, seconds: elapsed),

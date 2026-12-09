@@ -12,9 +12,10 @@ struct CarrierInfo: Sendable {
 }
 
 struct CarrierInfoProvider: Sendable {
-    private let networkInfo = CTTelephonyNetworkInfo()
-
     func current() -> CarrierInfo {
+        // Created per call: CTTelephonyNetworkInfo is not Sendable, so it
+        // must not be held as a stored property of a Sendable type.
+        let networkInfo = CTTelephonyNetworkInfo()
         let carrier = networkInfo.serviceSubscriberCellularProviders?.values.first
         let radio = networkInfo.serviceCurrentRadioAccessTechnology?.values.first
         return CarrierInfo(

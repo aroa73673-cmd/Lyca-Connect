@@ -136,6 +136,7 @@ struct SettingsView: View {
 }
 
 private enum DiagnosticsSummary {
+    @MainActor
     static func make() -> String {
         let dict: [String: Any] = [
             "app": AppConfiguration.appName,

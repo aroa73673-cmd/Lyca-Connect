@@ -3,7 +3,9 @@ import Security
 
 /// Minimal Keychain wrapper for the optional phone number.
 /// Only the phone number is stored in the Keychain — never in UserDefaults.
-final class KeychainHelper {
+/// Sendable: the type holds only immutable configuration and all methods are
+/// stateless wrappers around the thread-safe Keychain (SecItem) APIs.
+final class KeychainHelper: Sendable {
     static let shared = KeychainHelper()
     private init() {}
 
