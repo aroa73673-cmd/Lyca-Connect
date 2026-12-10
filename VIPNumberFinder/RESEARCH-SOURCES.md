@@ -75,6 +75,17 @@ Automated GET requests to these Lyca pages can return HTTP 403 because of bot pr
 - Only public search-result pages/endpoints are used.
 - Provider terms and `robots.txt` should be re-checked before any distribution beyond personal use.
 
+## Delivery-time re-verification (10 December 2026, ~13:15 UTC)
+
+A fresh search was executed immediately before final delivery:
+
+- NumbersMarket suggest for `777` returned HTTP 200 with `07884177777` (£1,595, Vodafone, available) and `07851977777` (£795, O2, available) among the results.
+- GoldNumbers4You suggest returned HTTP 200 with live products at `£12.99` and `£14.99`, available.
+- 1pMobile POST search for `777` returned HTTP 200 with 12 basket-linked numbers: three in the `Gold+ numbers - £100` tier (first: `07962 848777`, `basket?gn=1560053`) and nine in the `Gold numbers - £50` tier.
+- The 1pMobile page now begins with a generic intro heading containing "from £10". The parser was hardened to set tier prices only from headings containing "Gold", so intro copy can never be mistaken for a listing price. A regression test (`testGenericHeadingDoesNotSetTierPrice`) covers this.
+
+These observations document integration health at delivery; they are not inventory guarantees.
+
 ## Maintenance checklist
 
 - Re-run the in-app Evidence checks and one live search per source after provider redesigns.
