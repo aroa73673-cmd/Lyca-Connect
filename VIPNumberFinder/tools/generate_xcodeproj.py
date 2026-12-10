@@ -108,7 +108,7 @@ for proxy, target in ((PROXY_TESTS, "tests"), (PROXY_UITESTS, "uitests")):
     w(f"\t\t\tcontainerPortal = {PROJECT} /* Project object */;")
     w("\t\t\tproxyType = 1;")
     w(f"\t\t\tremoteGlobalIDString = {TARGET_APP};")
-    w("\t\t\tremoteInfo = {APP};")
+    w(f"\t\t\tremoteInfo = {APP};")
     w("\t\t};")
 w("/* End PBXContainerItemProxy section */")
 w()

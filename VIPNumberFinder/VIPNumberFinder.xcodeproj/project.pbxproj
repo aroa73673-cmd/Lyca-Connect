@@ -44,14 +44,14 @@
 			containerPortal = 4D8AF54A266B3D8952E91183 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 5A354C36BF45597A850E1B0F;
-			remoteInfo = {APP};
+			remoteInfo = VIPNumberFinder;
 		};
 		847FB856F8D806061FBF2560 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 4D8AF54A266B3D8952E91183 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 5A354C36BF45597A850E1B0F;
-			remoteInfo = {APP};
+			remoteInfo = VIPNumberFinder;
 		};
 /* End PBXContainerItemProxy section */
 
