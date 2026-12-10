@@ -1,0 +1,200 @@
+name: VIP Number Finder CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "VIPNumberFinder/**"
+      - ".github/workflows/vip-finder.yml"
+  pull_request:
+    paths:
+      - "VIPNumberFinder/**"
+      - ".github/workflows/vip-finder.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-ipa:
+    name: Build, test and package unsigned IPA
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          NEWEST=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$NEWEST" ]; then sudo xcode-select -s "$NEWEST"; fi
+          xcodebuild -version
+
+      - name: Verify signing-safe project configuration
+        working-directory: VIPNumberFinder
+        run: |
+          set -e
+          echo "--- xcodebuild -list ---"
+          xcodebuild -list -project VIPNumberFinder.xcodeproj
+          echo "--- plist ---"
+          plutil -lint VIPNumberFinder/Info.plist
+          python3 - <<'PY'
+          import plistlib
+          p = plistlib.load(open("VIPNumberFinder/Info.plist", "rb"))
+          assert p["CFBundleIdentifier"] == "$(PRODUCT_BUNDLE_IDENTIFIER)", p["CFBundleIdentifier"]
+          assert p["UIRequiredDeviceCapabilities"] == ["arm64"], p["UIRequiredDeviceCapabilities"]
+          assert p["UISupportedInterfaceOrientations"] == ["UIInterfaceOrientationPortrait"]
+          assert "lycaconnect" in p["LSApplicationQueriesSchemes"]
+          print("Info.plist assertions passed")
+          PY
+          pbx=VIPNumberFinder.xcodeproj/project.pbxproj
+          test "$(grep -c 'CODE_SIGN_STYLE = Automatic;' "$pbx")" -ge 6
+          ! grep -q 'CODE_SIGN_IDENTITY' "$pbx"
+          ! grep -q 'CODE_SIGN_ENTITLEMENTS' "$pbx"
+          ! grep -q 'DEVELOPMENT_TEAM' "$pbx"
+          ! grep -q 'PROVISIONING_PROFILE' "$pbx"
+          grep -q 'PRODUCT_BUNDLE_IDENTIFIER = com.aroa73673.vipnumberfinder;' "$pbx"
+          grep -q 'TARGETED_DEVICE_FAMILY = 1;' "$pbx"
+          grep -q 'IPHONEOS_DEPLOYMENT_TARGET = 17.0;' "$pbx"
+          echo "Signing-safe configuration assertions passed."
+
+      - name: Pick an available iPhone simulator
+        id: simulator
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(dev["udid"] for devs in d["devices"].values() for dev in devs if dev.get("isAvailable") and "iPhone" in dev.get("name","")))' )
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          echo "Simulator UDID: $UDID"
+
+      - name: Build for simulator (Release, unsigned)
+        timeout-minutes: 15
+        working-directory: VIPNumberFinder
+        run: |
+          set -o pipefail
+          mkdir -p build
+          xcodebuild -project VIPNumberFinder.xcodeproj -scheme VIPNumberFinder \
+            -configuration Release \
+            -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}" \
+            -derivedDataPath build/derived CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build/build-simulator.log
+
+      - name: Unit tests
+        timeout-minutes: 20
+        working-directory: VIPNumberFinder
+        run: |
+          set -o pipefail
+          mkdir -p build
+          xcodebuild test -project VIPNumberFinder.xcodeproj -scheme VIPNumberFinder \
+            -configuration Debug \
+            -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}" \
+            -derivedDataPath build/derived \
+            CODE_SIGN_IDENTITY="-" CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO \
+            -only-testing:VIPNumberFinderTests \
+            -resultBundlePath build/test-unit.xcresult 2>&1 | tee build/test-unit.log
+
+      - name: Unit test summary
+        if: always()
+        working-directory: VIPNumberFinder
+        run: |
+          xcrun xcresulttool get test-results summary --path build/test-unit.xcresult || true
+
+      - name: UI tests
+        timeout-minutes: 40
+        working-directory: VIPNumberFinder
+        run: |
+          set -o pipefail
+          mkdir -p build
+          UDID="${{ steps.simulator.outputs.udid }}"
+
+          reset_simulator() {
+            xcrun simctl shutdown all || true
+            sleep 5
+            xcrun simctl boot "$UDID" || true
+            xcrun simctl bootstatus "$UDID" -b
+            xcrun simctl uninstall "$UDID" com.aroa73673.vipnumberfinder || true
+            xcrun simctl uninstall "$UDID" com.aroa73673.vipnumberfinder.uitests.xctrunner || true
+          }
+
+          run_ui_tests() {
+            rm -rf build/test-ui.xcresult
+            xcodebuild test -project VIPNumberFinder.xcodeproj -scheme VIPNumberFinder \
+              -configuration Debug \
+              -destination "platform=iOS Simulator,id=$UDID" \
+              -derivedDataPath build/derived \
+              CODE_SIGN_IDENTITY="-" CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO \
+              -parallel-testing-enabled NO -only-testing:VIPNumberFinderUITests \
+              -resultBundlePath build/test-ui.xcresult 2>&1 | tee build/test-ui.log
+          }
+
+          reset_simulator
+          if run_ui_tests; then
+            exit 0
+          fi
+
+          echo "UI tests failed on first attempt; resetting the simulator and retrying once."
+          mv build/test-ui.log build/test-ui-attempt1.log || true
+          mv build/test-ui.xcresult build/test-ui-attempt1.xcresult || true
+          xcrun simctl shutdown all || true
+          xcrun simctl erase "$UDID" || true
+          reset_simulator
+          run_ui_tests
+
+      - name: UI test summary
+        if: always()
+        working-directory: VIPNumberFinder
+        run: |
+          xcrun xcresulttool get test-results summary --path build/test-ui.xcresult || true
+
+      - name: Build for device (unsigned)
+        timeout-minutes: 15
+        working-directory: VIPNumberFinder
+        run: |
+          set -o pipefail
+          mkdir -p build
+          xcodebuild -project VIPNumberFinder.xcodeproj -scheme VIPNumberFinder \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath build/derived-device CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build/build-device.log
+
+      - name: Assert unsigned device products
+        working-directory: VIPNumberFinder
+        run: |
+          set -e
+          APP="build/derived-device/Build/Products/Release-iphoneos/VIPNumberFinder.app"
+          test -d "$APP"
+          test -x "$APP/VIPNumberFinder"
+          if codesign -dv "$APP" 2>&1 | grep -q 'Authority='; then
+            echo "ERROR: device app is signed"; exit 1
+          fi
+          echo "Device app exists and is unsigned."
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$APP/Info.plist"
+
+      - name: Package unsigned IPA
+        working-directory: VIPNumberFinder
+        run: |
+          set -e
+          rm -rf build/Payload build/VIPNumberFinder-unsigned.ipa
+          mkdir -p build/Payload
+          cp -R "build/derived-device/Build/Products/Release-iphoneos/VIPNumberFinder.app" build/Payload/
+          cd build
+          zip -qry VIPNumberFinder-unsigned.ipa Payload
+          shasum -a 256 VIPNumberFinder-unsigned.ipa | tee VIPNumberFinder-unsigned.ipa.sha256
+          ls -l VIPNumberFinder-unsigned.ipa
+          unzip -l VIPNumberFinder-unsigned.ipa | head -30
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: VIPNumberFinder-unsigned-ipa
+          path: |
+            VIPNumberFinder/build/VIPNumberFinder-unsigned.ipa
+            VIPNumberFinder/build/VIPNumberFinder-unsigned.ipa.sha256
+          if-no-files-found: error
+
+      - name: Upload logs and results on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vip-finder-logs
+          path: |
+            VIPNumberFinder/build/*.log
+            VIPNumberFinder/build/*.xcresult
+          if-no-files-found: ignore
