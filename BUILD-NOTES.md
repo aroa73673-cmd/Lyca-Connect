@@ -16,11 +16,11 @@ first real build is the CI run on the Bitrise Boone-Mac runner
   **no duplicates**, every referenced ID defined, all 34 Swift files present
   in their target's Sources phase exactly once, Assets.xcassets +
   Localizable.xcstrings in the app Resources phase.
-- Targets: `LycaConnect` (app, `com.private.lycaconnect`),
-  `LycaConnectTests` (unit, `com.private.lycaconnect.tests`),
-  `LycaConnectUITests` (UI, `com.private.lycaconnect.uitests`).
+- Targets: `LycaConnect` (app, `com.aroa73673.lycaconnect`),
+  `LycaConnectTests` (unit, `com.aroa73673.lycaconnect.tests`),
+  `LycaConnectUITests` (UI, `com.aroa73673.lycaconnect.uitests`).
 - Build settings verified in the file: `SWIFT_VERSION = 6.0`,
-  `IPHONEOS_DEPLOYMENT_TARGET = 17.0`, `TARGETED_DEVICE_FAMILY = "1,2"`,
+  `IPHONEOS_DEPLOYMENT_TARGET = 17.0`, `TARGETED_DEVICE_FAMILY = 1`,
   `MARKETING_VERSION = 1.0.0`, `CURRENT_PROJECT_VERSION = 1`,
   `ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon`,
   `INFOPLIST_FILE = LycaConnect/Info.plist`, `CODE_SIGN_STYLE = Manual`

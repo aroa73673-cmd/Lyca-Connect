@@ -3,7 +3,7 @@ import SwiftUI
 /// App-wide configuration constants. No secrets, no API keys.
 enum AppConfiguration {
     static let appName = "Lyca Connect"
-    static let bundleIdentifier = "com.private.lycaconnect"
+    static let bundleIdentifier = "com.aroa73673.lycaconnect"
     static let marketingVersion = "1.0.0"
     static let buildNumber = "1"
     static let repositoryURL = "https://github.com/aroa73673-cmd/Lyca-Connect"
@@ -20,7 +20,6 @@ enum AppConfiguration {
     static let downloadTestBytes: Int64 = 25_000_000
     static let uploadTestBytes: Int64 = 10_000_000
     static let networkTimeoutSeconds: TimeInterval = 30
-    static let appGroupIdentifier = "group.com.private.lycaconnect"
     static let urlScheme = "lycaconnect"
 }
 

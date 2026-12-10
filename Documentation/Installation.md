@@ -17,14 +17,17 @@ app and the embedded `LycaWidgets.appex` extension.
 6. Optional: touch and hold the Home Screen, choose Add Widget, search for
    Lyca Connect, and add "Connectivity Snapshot" or "Last Speed Test".
 
-## Signing note (app group)
+## Signing with Xcode (recommended)
 
-The app and widget share the last recorded snapshot through the
-`group.com.private.lycaconnect` app group. If your signing profile includes
-that group, widgets show the app's latest snapshot. If the profile does not
-include it, the app still runs and widgets fall back to an honest "Open
-Lyca Connect" state. For a locally signed/development build, enable the App
-Groups capability for both bundle identifiers in Xcode.
+The Xcode project is preconfigured for automatic signing with your own Apple
+Account and declares no App Group or other special capability, so a free
+(Personal Team) or paid Apple Developer account works. Open
+`LycaConnect.xcodeproj`, choose your Team for the LycaConnect and LycaWidgets
+targets, and run on your iPhone. Step-by-step instructions:
+`SIGNING_GUIDE.md`.
+
+Without a shared App Group the widget cannot read the app's snapshot, so it
+shows its honest built-in fallback state; the app itself is unaffected.
 
 ## Build locally (Mac with Xcode 26+)
 

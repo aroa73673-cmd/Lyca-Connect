@@ -34,11 +34,10 @@ struct WidgetSnapshot: Codable, Sendable {
 }
 
 enum SharedSnapshotStore {
-    static let appGroupIdentifier = "group.com.private.lycaconnect"
     private static let key = "widgetSnapshot.v1"
 
     private static var defaults: UserDefaults {
-        UserDefaults(suiteName: appGroupIdentifier) ?? .standard
+        .standard
     }
 
     static func read() -> WidgetSnapshot? {

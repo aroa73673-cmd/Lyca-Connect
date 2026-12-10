@@ -41,16 +41,17 @@ Settings instead.
   Multi-Device Setup, Automation & Shortcuts (App Intents and deep links),
   Security Center, SIM profile, Settings, About and Help.
 - **Widgets** — Home Screen "Connectivity Snapshot" and "Last Speed Test"
-  widgets fed only by the app's last on-device snapshot via an app group.
+  widgets fed only by the app's last on-device snapshot (local only).
 - **Localization** — English and Sorani Kurdish (`ckb`), with an in-app
   language choice; right-to-left layout is supported.
 
 ## Build
 
 Requires Xcode 26+ on a Mac. The CI build is unsigned
-(`CODE_SIGNING_ALLOWED=NO`); the IPA is signed by the user in ESign/Klyra
-with their own certificate. The app group and widget work best when the
-signing profile includes the `group.com.private.lycaconnect` capability.
+(`CODE_SIGNING_ALLOWED=NO`) and the project is preconfigured for automatic
+signing with your own Apple Account: open `LycaConnect.xcodeproj`, select
+your Team, and run. No App Group or other special capability is required.
+Full steps: `SIGNING_GUIDE.md`.
 
 ```sh
 xcodebuild -project LycaConnect.xcodeproj -scheme LycaConnect \

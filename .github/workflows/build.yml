@@ -60,8 +60,8 @@ jobs:
             sleep 5
             xcrun simctl boot "$UDID" || true
             xcrun simctl bootstatus "$UDID" -b
-            xcrun simctl uninstall "$UDID" com.private.lycaconnect || true
-            xcrun simctl uninstall "$UDID" com.private.lycaconnect.uitests.xctrunner || true
+            xcrun simctl uninstall "$UDID" com.aroa73673.lycaconnect || true
+            xcrun simctl uninstall "$UDID" com.aroa73673.lycaconnect.uitests.xctrunner || true
           }
 
           run_ui_tests() {

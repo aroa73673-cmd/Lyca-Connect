@@ -384,7 +384,17 @@ final class WidgetSnapshotTests: XCTestCase {
         XCTAssertEqual(decoded.interfaceName, "Cellular")
         XCTAssertEqual(decoded.lastDownloadMbps, 42.5)
         XCTAssertEqual(decoded.measuredTotalBytes, 35_000_000)
-        XCTAssertEqual(SharedSnapshotStore.appGroupIdentifier, "group.com.private.lycaconnect")
+    }
+
+    func testSharedSnapshotStoreRoundTrip() {
+        let snapshot = WidgetSnapshot(isConnected: true, interfaceName: "Cellular",
+                                      radioTechnology: "5G", lastDownloadMbps: 12.3)
+        SharedSnapshotStore.write(snapshot)
+        let restored = SharedSnapshotStore.read()
+        XCTAssertEqual(restored?.isConnected, true)
+        XCTAssertEqual(restored?.interfaceName, "Cellular")
+        SharedSnapshotStore.clear()
+        XCTAssertNil(SharedSnapshotStore.read())
     }
 }
 

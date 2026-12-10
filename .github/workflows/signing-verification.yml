@@ -1,0 +1,99 @@
+name: Signing Verification
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: macos-15-intel
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          NEWEST=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$NEWEST" ]; then sudo xcode-select -s "$NEWEST"; fi
+          xcodebuild -version
+
+      - name: Validate signing configuration
+        run: |
+          set -euo pipefail
+          PBX=LycaConnect.xcodeproj/project.pbxproj
+          fail=0
+          check_absent() { if grep -q "$1" "$PBX"; then echo "ERROR: found forbidden setting: $1"; fail=1; else echo "ok: absent $1"; fi; }
+          check_present() { if grep -q "$1" "$PBX"; then echo "ok: present $1"; else echo "ERROR: missing $1"; fail=1; fi; }
+
+          check_absent "DEVELOPMENT_TEAM"
+          check_absent "PROVISIONING_PROFILE_SPECIFIER"
+          check_absent "CODE_SIGN_STYLE = Manual"
+          check_absent "CODE_SIGN_ENTITLEMENTS"
+          check_absent "CODE_SIGN_IDENTITY"
+          check_absent "XCRemoteSwiftPackageReference"
+          check_absent 'TARGETED_DEVICE_FAMILY = "1,2"'
+
+          check_present 'CODE_SIGN_STYLE = Automatic'
+          check_present 'PRODUCT_BUNDLE_IDENTIFIER = com.aroa73673.lycaconnect;'
+          check_present 'PRODUCT_BUNDLE_IDENTIFIER = com.aroa73673.lycaconnect.widgets;'
+          check_present 'TARGETED_DEVICE_FAMILY = 1;'
+          check_present 'IPHONEOS_DEPLOYMENT_TARGET = 17.0;'
+          check_present 'INFOPLIST_FILE = LycaConnect/Info.plist;'
+          check_present 'INFOPLIST_FILE = LycaWidgets/Info.plist;'
+
+          if find . -name '*.entitlements' -not -path './.git/*' | grep -q .; then
+            echo "ERROR: stray entitlements files present"; fail=1
+          else
+            echo "ok: no entitlements files"
+          fi
+
+          plutil -lint LycaConnect/Info.plist
+          plutil -lint LycaWidgets/Info.plist
+
+          if [ "$fail" -ne 0 ]; then exit 1; fi
+
+      - name: List schemes and targets
+        run: xcodebuild -list -project LycaConnect.xcodeproj
+
+      - name: Verify effective build settings
+        run: |
+          set -euo pipefail
+          xcodebuild -project LycaConnect.xcodeproj -scheme LycaConnect \
+            -configuration Release -showBuildSettings 2>/dev/null \
+            | grep -E 'CODE_SIGN_STYLE|DEVELOPMENT_TEAM|PRODUCT_BUNDLE_IDENTIFIER|TARGETED_DEVICE_FAMILY|IPHONEOS_DEPLOYMENT_TARGET' || true
+          xcodebuild -project LycaConnect.xcodeproj -scheme LycaConnect \
+            -configuration Release -showBuildSettings 2>/dev/null | grep -q 'CODE_SIGN_STYLE = Automatic'
+          xcodebuild -project LycaConnect.xcodeproj -scheme LycaConnect \
+            -configuration Release -showBuildSettings 2>/dev/null | grep -q 'PRODUCT_BUNDLE_IDENTIFIER = com.aroa73673.lycaconnect'
+
+      - name: Build for device with signing disabled
+        run: |
+          set -o pipefail
+          xcodebuild -project LycaConnect.xcodeproj -scheme LycaConnect \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log
+
+      - name: Verify unsigned products
+        run: |
+          set -euo pipefail
+          APP=build/Build/Products/Release-iphoneos/LycaConnect.app
+          test -d "$APP"
+          test -d "$APP/PlugIns/LycaWidgets.appex"
+          echo "App and widget extension present"
+          if codesign -d "$APP" >/dev/null 2>&1; then
+            echo "ERROR: app is unexpectedly signed"; exit 1
+          fi
+          if codesign -d "$APP/PlugIns/LycaWidgets.appex" >/dev/null 2>&1; then
+            echo "ERROR: widget is unexpectedly signed"; exit 1
+          fi
+          echo "Both products are unsigned as expected"
+          plutil -p "$APP/Info.plist" | grep 'com.aroa73673.lycaconnect'
+          plutil -p "$APP/PlugIns/LycaWidgets.appex/Info.plist" | grep 'com.aroa73673.lycaconnect.widgets'
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: signing-verification-log
+          path: build.log

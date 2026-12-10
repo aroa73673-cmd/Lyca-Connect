@@ -161,9 +161,7 @@
 		FEFE00000000000000000003 /* SpeedWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedWidget.swift; sourceTree = "<group>"; };
 		FEFE00000000000000000004 /* SharedSnapshotStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SharedSnapshotStore.swift; path = LycaConnect/Core/Networking/SharedSnapshotStore.swift; sourceTree = SOURCE_ROOT; };
 		FEFE00000000000000000005 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		FEFE00000000000000000006 /* LycaWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LycaWidgets.entitlements; sourceTree = "<group>"; };
 		FEFE00000000000000000007 /* LycaWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LycaWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		FEFE00000000000000000008 /* LycaConnect.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LycaConnect.entitlements; sourceTree = "<group>"; };
 		FEFE00000000000000000009 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = Localizable.xcstrings; path = LycaConnect/Localizable.xcstrings; sourceTree = SOURCE_ROOT; };
 		FEFE0000000000000000000A /* WidgetSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSupport.swift; sourceTree = "<group>"; };
 		AB00000000000000000000C1 /* TelecomCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelecomCatalog.swift; sourceTree = "<group>"; };
@@ -305,7 +303,6 @@
 				EAA7048A34F58684267C1DD0,
 				DCDD74D26B84EF1020AD9EEB,
 				60ED6AC4D205228662461BBB,
-				FEFE00000000000000000008,
 				D2E646E49A6473024B450FA4
 			); path = LycaConnect; sourceTree = "<group>"; };
 		0AAA1B1009CBC6B47A27679B /* LycaConnectTests */ = {isa = PBXGroup; children = (
@@ -360,7 +357,6 @@
 				FEFE00000000000000000004,
 				FEFE00000000000000000009,
 				FEFE00000000000000000005,
-				FEFE00000000000000000006
 			); path = LycaWidgets; sourceTree = "<group>"; };
 		AB00000000000000000000D1 /* TelecomCore */ = {isa = PBXGroup; children = (
 				AB00000000000000000000C1,
@@ -578,22 +574,19 @@
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_STYLE = Manual;
-				CODE_SIGN_ENTITLEMENTS = LycaConnect/LycaConnect.entitlements;
-				CODE_SIGN_IDENTITY = "";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = LycaConnect/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.private.lycaconnect;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aroa73673.lycaconnect;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMBED_LIBRARIES_WITH_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			}; name = Debug; };
 		B7B83552E8B0CE742CDAFFCF /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -652,22 +645,19 @@
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_STYLE = Manual;
-				CODE_SIGN_ENTITLEMENTS = LycaConnect/LycaConnect.entitlements;
-				CODE_SIGN_IDENTITY = "";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = LycaConnect/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.private.lycaconnect;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aroa73673.lycaconnect;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMBED_LIBRARIES_WITH_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			}; name = Release; };
 		0D989852939263554EB75B47 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -730,10 +720,10 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.private.lycaconnect.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aroa73673.lycaconnect.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMBED_LIBRARIES_WITH_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LycaConnect.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LycaConnect";
 			}; name = Debug; };
 		877BF729C0C01D039BF96BDA /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
@@ -797,10 +787,10 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.private.lycaconnect.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aroa73673.lycaconnect.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMBED_LIBRARIES_WITH_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LycaConnect.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LycaConnect";
 			}; name = Release; };
 		B4F1888F225EFEDE8C13EBDB /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
@@ -863,9 +853,9 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.private.lycaconnect.uitests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aroa73673.lycaconnect.uitests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				TEST_TARGET_NAME = LycaConnect;
 			}; name = Debug; };
 		64F3A6528C7A0F17211F5A80 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
@@ -928,9 +918,9 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.private.lycaconnect.uitests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aroa73673.lycaconnect.uitests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				TEST_TARGET_NAME = LycaConnect;
 			}; name = Release; };
 		0DF3A7B1FC2C6EFC4B0A6389 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
@@ -987,7 +977,7 @@
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			}; name = Debug; };
 		AD0379895182C38560C012FE /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -1041,48 +1031,44 @@
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = ();
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				ENABLE_NS_ASSERTIONS = NO;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			}; name = Release; };
 		FEFE00000000000000000012 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_ENTITLEMENTS = LycaWidgets/LycaWidgets.entitlements;
-				CODE_SIGN_IDENTITY = "";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = LycaWidgets/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.private.lycaconnect.widgets;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aroa73673.lycaconnect.widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			}; name = Debug; };
 		FEFE00000000000000000013 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_ENTITLEMENTS = LycaWidgets/LycaWidgets.entitlements;
-				CODE_SIGN_IDENTITY = "";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = LycaWidgets/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.private.lycaconnect.widgets;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aroa73673.lycaconnect.widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			}; name = Release; };
 /* End XCBuildConfiguration section */
 

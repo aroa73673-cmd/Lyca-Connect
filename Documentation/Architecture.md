@@ -41,15 +41,17 @@ LycaWidgets/
 
 ## Targets
 
-- **LycaConnect** — the app (bundle id `com.private.lycaconnect`).
-- **LycaWidgets** — WidgetKit extension (`com.private.lycaconnect.widgets`),
+- **LycaConnect** — the app (bundle id `com.aroa73673.lycaconnect`).
+- **LycaWidgets** — WidgetKit extension (`com.aroa73673.lycaconnect.widgets`),
   embedded in the app and signed with the same identity.
 - **LycaConnectTests** — unit tests.
 - **LycaConnectUITests** — XCUITest smoke tests.
 
-The app and widget both declare the `group.com.private.lycaconnect` app group
-so `SharedSnapshotStore` can share one small JSON snapshot (connectivity and
-last measured speeds). Each write also asks WidgetKit to reload timelines.
+The app stores its small JSON snapshot (connectivity and last measured
+speeds) locally via `SharedSnapshotStore` and asks WidgetKit to reload
+timelines. The project intentionally ships without an App Group entitlement
+so any Apple Account can sign it; widgets therefore use their built-in
+fallback state rather than the app's snapshot.
 
 ## Concurrency
 

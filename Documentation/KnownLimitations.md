@@ -34,10 +34,10 @@ each of them in the UI.
    snapshot the app recorded while it was running; when iOS has not provided
    a fresh snapshot they show an honest fallback. Widget refresh timing is
    controlled by iOS.
-10. **Widget app group.** The app and widget share data through the
-    `group.com.private.lycaconnect` app group. When signing with your own
-    certificate, the provisioning profile must allow that app group;
-    otherwise the widget still opens but cannot show the app's snapshot.
+10. **Widget snapshot sharing.** The project intentionally declares no App
+    Group capability so it can be signed with any Apple Account, including a
+    free Personal Team. Widgets therefore show their built-in fallback state
+    instead of the app's latest snapshot. The app itself is unaffected.
 11. **Automation limits.** App Intents and Shortcuts can open screens and
     run non-data diagnostics. They cannot run a speed test without your
     approval, switch Personal Hotspot, or read carrier-exposed signal or

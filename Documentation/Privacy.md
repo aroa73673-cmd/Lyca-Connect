@@ -12,11 +12,11 @@
   secrets you choose to store are kept in the iOS Keychain
   (device-only, `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`). They are
   never stored in UserDefaults and never transmitted.
-- **Widgets.** The app and the Lyca Connect widget share a small snapshot
-  (connection type, metered-data flag, radio technology, last measured
-  speeds and total measured bytes) through the local
-  `group.com.private.lycaconnect` app-group container. It is not sent
-  anywhere. Clearing app data clears the snapshot.
+- **Widgets.** The app keeps a small snapshot (connection type,
+  metered-data flag, radio technology, last measured speeds and total
+  measured bytes) locally in its own container. The project does not use an
+  App Group, so widgets do not receive it and show their built-in fallback
+  state. Nothing is sent anywhere. Clearing app data clears the snapshot.
 - **Encrypted export.** Security Center can export your data as a local file
   encrypted with AES-GCM and a passphrase you choose. The app does not upload
   it; sharing happens only through the iOS share sheet you open.
