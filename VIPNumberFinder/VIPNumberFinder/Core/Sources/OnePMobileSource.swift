@@ -36,7 +36,8 @@ enum OnePMobileParser {
         for match in matches {
             if match.range(at: 1).location != NSNotFound {
                 let heading = ns.substring(with: match.range(at: 1))
-                currentPrice = price(in: heading)
+                let lowered = heading.lowercased()
+                currentPrice = lowered.contains("gold") ? price(in: heading) : nil
                 continue
             }
             guard match.range(at: 2).location != NSNotFound,

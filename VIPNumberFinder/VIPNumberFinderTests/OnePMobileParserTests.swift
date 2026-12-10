@@ -38,6 +38,17 @@ final class OnePMobileParserTests: XCTestCase {
         XCTAssertEqual(OnePMobileParser.parse(html: duplicated).count, 1)
     }
 
+    func testGenericHeadingDoesNotSetTierPrice() {
+        let generic = """
+        <h2>Choose your memorable mobile number from just &pound;10</h2>
+        <li><a href="basket?gn=1">07962<br/>848777</a></li>
+        """
+        let offers = OnePMobileParser.parse(html: generic)
+        XCTAssertEqual(offers.count, 1)
+        XCTAssertNil(offers[0].price)
+        XCTAssertEqual(offers[0].priceDisplay, "Price shown at checkout")
+    }
+
     func testPriceParserHandlesPoundEntityAndSymbol() {
         XCTAssertEqual(OnePMobileParser.price(in: "Gold numbers &pound;1,200"), 1200)
         XCTAssertEqual(OnePMobileParser.price(in: "Gold numbers - &pound;1200"), 1200)
