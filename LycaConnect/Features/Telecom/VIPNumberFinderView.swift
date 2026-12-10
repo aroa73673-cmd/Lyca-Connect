@@ -2,8 +2,19 @@ import SwiftUI
 
 struct VIPNumberFinderView: View {
     @Environment(\.openURL) private var openURL
+    @StateObject private var store = VIPResearchStore()
     @State private var freeOnly: Bool = true
-    @State private var savedPatterns: Set<String> = []
+    @State private var searchText: String = ""
+    @State private var sourceResults: [SourceCheckResult] = []
+    @State private var isRefreshing: Bool = false
+
+    private let checker: SourceChecking = URLSessionSourceChecker()
+
+    private let officialSources: [(title: String, url: String)] = [
+        ("Ofcom numbering data", "https://www.ofcom.org.uk/phones-and-broadband/phone-numbers"),
+        ("Vodafone UK eSIM", "https://www.vodafone.co.uk/sim-only/esim"),
+        ("ASMS UK numbers", "https://asms.ai/united-kingdom")
+    ]
 
     private let researchProviders: [TelecomProvider] = [
         TelecomProvider(id: "vodafone-uk-trial", name: "Vodafone UK Network Trial", zeroCost: true,
@@ -41,11 +52,21 @@ struct VIPNumberFinderView: View {
         }
     }
 
-    private var filteredCandidates: [VIPNumberCandidate] {
-        guard freeOnly else { return patternCandidates + providerCandidates }
-        return (patternCandidates + providerCandidates).filter { candidate in
+    private var allCandidates: [VIPNumberCandidate] {
+        let base = patternCandidates + providerCandidates
+        guard freeOnly else { return base }
+        return base.filter { candidate in
             guard candidate.status != .paid, candidate.status != .temporary, candidate.status != .sharedPublic else { return false }
             return candidate.zeroCost
+        }
+    }
+
+    private var filteredCandidates: [VIPNumberCandidate] {
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return allCandidates }
+        return allCandidates.filter { candidate in
+            candidate.pattern.localizedCaseInsensitiveContains(query) ||
+            (candidate.note?.localizedCaseInsensitiveContains(query) ?? false)
         }
     }
 
@@ -73,32 +94,18 @@ struct VIPNumberFinderView: View {
                         .foregroundStyle(LCColors.textSecondary)
                 }
 
+                HStack {
+                    TextField("Search patterns or providers", text: $searchText)
+                        .textFieldStyle(.roundedBorder)
+                        .submitLabel(.search)
+                        .onSubmit { store.recordSearch(searchText) }
+                    Button("Search") { store.recordSearch(searchText) }
+                        .buttonStyle(.borderedProminent)
+                }
+
                 LCSectionHeader(title: "Discover Numbers")
                 ForEach(filteredCandidates, id: \.id) { candidate in
-                    LCCard {
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(candidate.pattern)
-                                .font(.subheadline.bold())
-                                .foregroundStyle(LCColors.textPrimary)
-                            Text(candidate.status.rawValue)
-                                .font(.caption)
-                                .foregroundStyle(LCColors.textSecondary)
-                            if let note = candidate.note { Text(note).font(.footnote).foregroundStyle(LCColors.textSecondary) }
-                            if let sourceUrl = candidate.sourceUrl, let url = URL(string: sourceUrl) {
-                                Button {
-                                    openURL(url)
-                                } label: {
-                                    Text("Open source")
-                                        .font(.footnote.bold())
-                                        .foregroundStyle(LCColors.cyan)
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
-                    }
-                    .padding(12)
-                    .background(LCColors.cardElevated)
-                    .clipShape(RoundedRectangle(cornerRadius: 16))
+                    candidateCard(candidate)
                 }
                 if filteredCandidates.isEmpty {
                     Text("No qualifying zero-cost private UK +44 number candidate is currently verified. Showing honest empty state instead of fabricated results.")
@@ -109,18 +116,78 @@ struct VIPNumberFinderView: View {
                 LCSectionHeader(title: "VIP Patterns")
                 ForEach(VIPPatternGenerator.templates, id: \.self) { pattern in
                     LCCard {
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(pattern)
-                                .font(.subheadline.bold())
-                                .foregroundStyle(LCColors.textPrimary)
-                            Text("Pattern candidate; not a real assigned number.")
-                                .font(.footnote)
-                                .foregroundStyle(LCColors.textSecondary)
+                        HStack {
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text(pattern)
+                                    .font(.subheadline.bold())
+                                    .foregroundStyle(LCColors.textPrimary)
+                                Text("Pattern candidate; not a real assigned number.")
+                                    .font(.footnote)
+                                    .foregroundStyle(LCColors.textSecondary)
+                            }
+                            Spacer(minLength: 0)
+                            saveButton(pattern: pattern, statusRaw: CandidateStatus.numberRangeOnly.rawValue, zeroCost: false)
                         }
                     }
                     .padding(12)
                     .background(LCColors.cardElevated)
                     .clipShape(RoundedRectangle(cornerRadius: 16))
+                }
+
+                LCSectionHeader(title: "Saved Numbers")
+                if store.saved.isEmpty {
+                    Text("Nothing saved yet. Save a pattern or provider to keep it here.")
+                        .font(.footnote)
+                        .foregroundStyle(LCColors.textSecondary)
+                } else {
+                    ForEach(store.saved) { item in
+                        LCCard {
+                            HStack {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Text(item.pattern)
+                                        .font(.subheadline.bold())
+                                        .foregroundStyle(LCColors.textPrimary)
+                                    Text(item.statusRaw + (item.zeroCost ? " · zero cost" : ""))
+                                        .font(.caption)
+                                        .foregroundStyle(LCColors.textSecondary)
+                                }
+                                Spacer(minLength: 0)
+                                Button("Remove") { store.remove(id: item.id) }
+                                    .font(.footnote.bold())
+                                    .foregroundStyle(LCColors.cyan)
+                                    .buttonStyle(.plain)
+                            }
+                        }
+                        .padding(12)
+                        .background(LCColors.cardElevated)
+                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                    }
+                }
+
+                LCSectionHeader(title: "Search History")
+                if store.history.isEmpty {
+                    Text("No searches yet.")
+                        .font(.footnote)
+                        .foregroundStyle(LCColors.textSecondary)
+                } else {
+                    LCCard {
+                        VStack(alignment: .leading, spacing: 6) {
+                            ForEach(store.history, id: \.self) { query in
+                                Button {
+                                    searchText = query
+                                } label: {
+                                    Text(query)
+                                        .font(.footnote)
+                                        .foregroundStyle(LCColors.textSecondary)
+                                }
+                                .buttonStyle(.plain)
+                            }
+                            Button("Clear history") { store.clearHistory() }
+                                .font(.footnote.bold())
+                                .foregroundStyle(LCColors.cyan)
+                                .buttonStyle(.plain)
+                        }
+                    }
                 }
 
                 LCSectionHeader(title: "eSIM Compatibility")
@@ -157,15 +224,101 @@ struct VIPNumberFinderView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 16))
                 }
 
+                LCSectionHeader(title: "Research Evidence")
                 LCCard {
-                    Text("Research evidence source: Vodafone UK eSIM trial page; ASMS UK numbers; Ofcom numbering data. Last checked dates recorded per source.")
-                        .font(.footnote)
-                        .foregroundStyle(LCColors.textSecondary)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Refresh checks each official source over HTTPS and records a timestamp. It verifies reachability only, not individual number availability.")
+                            .font(.footnote)
+                            .foregroundStyle(LCColors.textSecondary)
+                        Button(isRefreshing ? "Checking sources…" : "Refresh sources") {
+                            refreshSources()
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .disabled(isRefreshing)
+                    }
+                }
+                ForEach(sourceResults, id: \.url) { result in
+                    LCCard {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(result.url)
+                                .font(.caption)
+                                .foregroundStyle(LCColors.textPrimary)
+                            Text("\(result.message)\(result.statusCode.map { " (HTTP \($0))" } ?? "")")
+                                .font(.footnote)
+                                .foregroundStyle(result.ok ? LCColors.cyan : LCColors.textSecondary)
+                            Text("Last checked: \(result.lastChecked.formatted(date: .abbreviated, time: .shortened))")
+                                .font(.caption)
+                                .foregroundStyle(LCColors.textSecondary)
+                        }
+                    }
+                    .padding(12)
+                    .background(LCColors.cardElevated)
+                    .clipShape(RoundedRectangle(cornerRadius: 16))
                 }
             }
             .padding()
         }
         .background(LCColors.background)
         .navigationTitle("VIP Number Finder")
+    }
+
+    @ViewBuilder
+    private func candidateCard(_ candidate: VIPNumberCandidate) -> some View {
+        LCCard {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack {
+                    Text(candidate.pattern)
+                        .font(.subheadline.bold())
+                        .foregroundStyle(LCColors.textPrimary)
+                    Spacer(minLength: 0)
+                    saveButton(pattern: candidate.pattern, statusRaw: candidate.status.rawValue, zeroCost: candidate.zeroCost)
+                }
+                Text(candidate.status.rawValue)
+                    .font(.caption)
+                    .foregroundStyle(LCColors.textSecondary)
+                if let note = candidate.note {
+                    Text(note).font(.footnote).foregroundStyle(LCColors.textSecondary)
+                }
+                if let sourceUrl = candidate.sourceUrl, let url = URL(string: sourceUrl) {
+                    Button {
+                        openURL(url)
+                    } label: {
+                        Text("Open source")
+                            .font(.footnote.bold())
+                            .foregroundStyle(LCColors.cyan)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+        .padding(12)
+        .background(LCColors.cardElevated)
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+    }
+
+    private func saveButton(pattern: String, statusRaw: String, zeroCost: Bool) -> some View {
+        Button(store.isSaved(pattern: pattern) ? "Saved" : "Save") {
+            store.save(pattern: pattern, statusRaw: statusRaw, zeroCost: zeroCost)
+        }
+        .font(.footnote.bold())
+        .foregroundStyle(store.isSaved(pattern: pattern) ? LCColors.textMuted : LCColors.cyan)
+        .buttonStyle(.plain)
+        .disabled(store.isSaved(pattern: pattern))
+    }
+
+    private func refreshSources() {
+        isRefreshing = true
+        Task {
+            var results: [SourceCheckResult] = []
+            for source in officialSources {
+                guard let url = URL(string: source.url) else { continue }
+                let result = await checker.check(url: url)
+                results.append(result)
+            }
+            await MainActor.run {
+                sourceResults = results
+                isRefreshing = false
+            }
+        }
     }
 }

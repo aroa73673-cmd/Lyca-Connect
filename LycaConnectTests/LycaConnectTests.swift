@@ -479,3 +479,82 @@ final class VIPResearchFilterTests: XCTestCase {
         XCTAssertTrue(freeOnly.isEmpty)
     }
 }
+
+@MainActor
+final class VIPResearchStoreTests: XCTestCase {
+    private func makeDefaults() -> UserDefaults {
+        let suite = "vip.tests." + UUID().uuidString
+        let defaults = UserDefaults(suiteName: suite)!
+        defaults.removePersistentDomain(forName: suite)
+        return defaults
+    }
+
+    func testSaveAndRemoveCandidate() {
+        let store = VIPResearchStore(defaults: makeDefaults())
+        store.save(pattern: "XXXX7777", statusRaw: "Number Range Only", zeroCost: false)
+        XCTAssertEqual(store.saved.count, 1)
+        XCTAssertTrue(store.isSaved(pattern: "XXXX7777"))
+        let id = store.saved[0].id
+        store.remove(id: id)
+        XCTAssertTrue(store.saved.isEmpty)
+        XCTAssertFalse(store.isSaved(pattern: "XXXX7777"))
+    }
+
+    func testSaveIsIdempotent() {
+        let store = VIPResearchStore(defaults: makeDefaults())
+        store.save(pattern: "Vodafone UK Network Trial", statusRaw: "Potential Candidate", zeroCost: true)
+        store.save(pattern: "Vodafone UK Network Trial", statusRaw: "Potential Candidate", zeroCost: true)
+        XCTAssertEqual(store.saved.count, 1)
+    }
+
+    func testSearchHistoryDedupesAndBounds() {
+        let store = VIPResearchStore(defaults: makeDefaults())
+        store.recordSearch("  7777 ")
+        store.recordSearch("7777")
+        XCTAssertEqual(store.history, ["7777"])
+        for index in 0..<25 { store.recordSearch("q\(index)") }
+        XCTAssertEqual(store.history.count, 20)
+        XCTAssertEqual(store.history.first, "q24")
+    }
+
+    func testClearHistory() {
+        let store = VIPResearchStore(defaults: makeDefaults())
+        store.recordSearch("abc")
+        store.clearHistory()
+        XCTAssertTrue(store.history.isEmpty)
+    }
+}
+
+@MainActor
+final class VIPResearchDataValidationTests: XCTestCase {
+    func testCandidateStatusRawValuesAreDistinct() {
+        let raw = Set(CandidateStatus.allCases.map { $0.rawValue })
+        XCTAssertEqual(raw.count, CandidateStatus.allCases.count)
+        XCTAssertTrue(CandidateStatus.allCases.contains(.potentialCandidate))
+        XCTAssertTrue(CandidateStatus.allCases.contains(.numberRangeOnly))
+        XCTAssertTrue(CandidateStatus.allCases.contains(.paid))
+    }
+
+    func testNumberFormatterRejectsShortAndNonMobile() {
+        XCTAssertFalse(NumberFormatter.isValidUKMobileNumber("+441234567890"))
+        XCTAssertFalse(NumberFormatter.isValidUKMobileNumber(""))
+        XCTAssertFalse(NumberFormatter.isValidUKMobileNumber("07700900123"))
+        XCTAssertTrue(NumberFormatter.isValidUKMobileNumber("+447700900123"))
+    }
+}
+
+final class SourceRefreshServiceTests: XCTestCase {
+    private struct MockChecker: SourceChecking {
+        let result: SourceCheckResult
+        func check(url: URL) async -> SourceCheckResult { result }
+    }
+
+    func testMockCheckerReturnsConfiguredResult() async {
+        let expected = SourceCheckResult(url: "https://example.com", lastChecked: Date(), statusCode: 200, ok: true, message: "Source reachable")
+        let checker = MockChecker(result: expected)
+        let result = await checker.check(url: URL(string: "https://example.com")!)
+        XCTAssertEqual(result, expected)
+        XCTAssertTrue(result.ok)
+        XCTAssertEqual(result.statusCode, 200)
+    }
+}

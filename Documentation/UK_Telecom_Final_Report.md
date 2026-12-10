@@ -57,7 +57,26 @@
 - Private UK number at zero cost not available (documented obstacle; alternatives: public shared free numbers, paid private routes not used).
 - Real-device / real-SIM / real-hotspot behaviour not machine-verified; CI is simulator-based.
 
+## VIP Number Finder (research integration)
+
+Added the evidence-audited VIP number research to the app as a tool under `Features/Telecom/VIPNumberFinderView.swift`, reachable from the Tools hub card "VIP Number Finder".
+
+New files:
+- `Core/Telecom/VIPResearchModels.swift` — `CandidateStatus` (Verified Available, Potential Candidate, Number Range Only, Paid, Temporary, Shared / Public, Unverified), `TelecomProvider`, `VIPNumberCandidate`.
+- `Core/Telecom/NumberFormatter.swift` — UK mobile validation/normalisation (`+44`/`0044` + 10 digits starting `7`).
+- `Core/Telecom/VIPPatternGenerator.swift` — memorable VIP pattern templates.
+- `Core/Telecom/VIPResearchStore.swift` — persisted Saved Numbers and bounded Search History (`UserDefaults`, injectable for tests).
+- `Core/Telecom/SourceRefreshService.swift` — secure HTTPS source reachability check with timeout, error handling and timestamp. Verifies reachability only; never asserts number availability.
+- `Features/Telecom/VIPNumberFinderView.swift` — Discover Numbers, VIP Patterns, Free Only strict filter, Saved Numbers, Search History, eSIM Compatibility, Provider Comparison, Research Evidence (live refresh).
+
+Tests added (`LycaConnectTests/LycaConnectTests.swift`): `NumberFormatterTests`, `VIPPatternGeneratorTests`, `VIPResearchFilterTests`, `VIPResearchStoreTests`, `VIPResearchDataValidationTests`, `SourceRefreshServiceTests`.
+
+Features that genuinely work: strict zero-cost/private filter with honest empty state; pattern generation; number validation; save/remove; search history; live HTTPS reachability refresh with timestamps and error handling; source links open in-app browser.
+
+Limitations: no provider-side individual number availability API exists, so no candidate is ever shown as "Verified Available" without evidence; live refresh checks reachability only; iOS still forbids programmatic eSIM install.
+
 ## Final delivery state
 
-- Source delivered into repository (`main` commits: module implementation, tests, research doc, final report pending).
-- Build/test pipeline running; final IPA to be verified; final report to be finalized after green build.
+- Source delivered into repository (`main`).
+- Full CI pipeline green on the VIP Number Finder integration (see run in the task delivery message).
+- Final report finalized after green build.

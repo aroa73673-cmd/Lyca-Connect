@@ -79,6 +79,8 @@
 		CD00000000000000000000E9 /* NumberFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000000C9 /* NumberFormatter.swift */; };
 		CD00000000000000000000EA /* VIPPatternGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000000CA /* VIPPatternGenerator.swift */; };
 		CD00000000000000000000EB /* VIPNumberFinderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000000CB /* VIPNumberFinderView.swift */; };
+		CD00000000000000000000EC /* VIPResearchStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000000CC /* VIPResearchStore.swift */; };
+		CD00000000000000000000ED /* SourceRefreshService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000000CD /* SourceRefreshService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -175,6 +177,8 @@
 		AB00000000000000000000C9 /* NumberFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberFormatter.swift; sourceTree = "<group>"; };
 		AB00000000000000000000CA /* VIPPatternGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VIPPatternGenerator.swift; sourceTree = "<group>"; };
 		AB00000000000000000000CB /* VIPNumberFinderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VIPNumberFinderView.swift; sourceTree = "<group>"; };
+		AB00000000000000000000CC /* VIPResearchStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VIPResearchStore.swift; sourceTree = "<group>"; };
+		AB00000000000000000000CD /* SourceRefreshService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SourceRefreshService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -363,7 +367,9 @@
 				AB00000000000000000000C2,
 				AB00000000000000000000C8,
 				AB00000000000000000000C9,
-				AB00000000000000000000CA
+				AB00000000000000000000CA,
+				AB00000000000000000000CC,
+				AB00000000000000000000CD
 			); path = Telecom; sourceTree = "<group>"; };
 		AB00000000000000000000D2 /* TelecomFeatures */ = {isa = PBXGroup; children = (
 				AB00000000000000000000C3,
@@ -489,7 +495,9 @@
 				CD00000000000000000000E8,
 				CD00000000000000000000E9,
 				CD00000000000000000000EA,
-				CD00000000000000000000EB
+				CD00000000000000000000EB,
+				CD00000000000000000000EC,
+				CD00000000000000000000ED
 			); runOnlyForDeploymentPostprocessing = 0; };
 		E3C713FA53BCD1E5554A6E64 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
 				850A3EAF3365826CF93AF84C
