@@ -1,6 +1,7 @@
 import SwiftUI
 
 @main
+@MainActor
 struct VIPNumberFinderApp: App {
     @StateObject private var savedStore = SavedNumberStore()
     @StateObject private var historyStore = SearchHistoryStore()

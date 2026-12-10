@@ -2,6 +2,17 @@ name: VIP Number Finder CI
 
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: macOS runner label (use an alternate label when the default pool is capacity-constrained)
+        required: false
+        default: macos-26-intel
+        type: choice
+        options:
+          - macos-26-intel
+          - macos-15-intel
+          - macos-26
+          - macos-15
   push:
     branches: [main]
     paths:
@@ -18,7 +29,7 @@ permissions:
 jobs:
   build-test-ipa:
     name: Build, test and package unsigned IPA
-    runs-on: macos-15-intel
+    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
     timeout-minutes: 60
     steps:
       - name: Checkout

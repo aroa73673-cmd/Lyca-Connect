@@ -17,7 +17,7 @@ final class LycaHandoffTests: XCTestCase {
     }
 
     func testReplacementWarningIsExplicit() {
-        XCTAssertTrue(coordinator.portingWarning.contains("replaces the existing number"))
+        XCTAssertTrue(coordinator.portingWarning.contains("replaces the existing Lyca number"))
         XCTAssertTrue(coordinator.steps.contains { $0.detail.localizedCaseInsensitiveContains("replaces") })
     }
 

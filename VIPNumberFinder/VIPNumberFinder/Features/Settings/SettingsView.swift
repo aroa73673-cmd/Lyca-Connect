@@ -3,6 +3,7 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(\.openURL) private var openURL
     @EnvironmentObject private var savedStore: SavedNumberStore
+    private let lyca = LycaHandoffCoordinator()
 
     private var version: String {
         let short = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0.0"
@@ -130,6 +131,9 @@ struct SettingsView: View {
                 Text("This app opens Lyca Connect through its declared URL scheme. It does not submit a port, activate an eSIM or take payment.")
                     .font(VNFTheme.body(12))
                     .foregroundStyle(VNFTheme.textSecondary)
+                Text(lyca.portingWarning)
+                    .font(VNFTheme.body(12))
+                    .foregroundStyle(VNFTheme.gold)
                 VNFSecondaryButton(title: "Open Lyca Connect", systemImage: "arrow.up.right.square") {
                     openURL(LycaHandoffCoordinator.schemeURL)
                 }

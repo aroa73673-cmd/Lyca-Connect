@@ -84,7 +84,7 @@ final class RepositoryRegressionTests: XCTestCase {
         XCTAssertFalse(store.toggle(TestFixtures.offer(requiresTopUpOrPlan: true)))
         XCTAssertTrue(store.saved.isEmpty)
 
-        XCTAssertTrue(store.toggle(TestFixtures.offer(id: "saved")))
+        XCTAssertTrue(store.toggle(TestFixtures.offer(id: "saved", verifiedAt: Date())))
         XCTAssertEqual(store.saved.count, 1)
         XCTAssertTrue(store.isSaved(TestFixtures.offer(id: "saved")))
     }

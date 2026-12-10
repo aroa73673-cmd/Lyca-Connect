@@ -9,7 +9,7 @@ final class StoreTests: XCTestCase {
         defer { defaults.removePersistentDomain(forName: suiteName) }
 
         let first = SavedNumberStore(defaults: defaults)
-        XCTAssertTrue(first.toggle(TestFixtures.offer(id: "persisted")))
+        XCTAssertTrue(first.toggle(TestFixtures.offer(id: "persisted", verifiedAt: Date())))
         XCTAssertEqual(first.saved.count, 1)
 
         let second = SavedNumberStore(defaults: defaults)

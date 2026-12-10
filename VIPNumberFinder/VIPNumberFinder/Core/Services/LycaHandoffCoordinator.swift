@@ -8,7 +8,7 @@ struct LycaHandoffCoordinator: Sendable {
     )!
     static let lycaPortingURL = URL(string: "https://www.lycamobile.co.uk/en/help/how-to-transfer-your-number")!
 
-    let portingWarning = "Porting a PAC normally replaces the existing number on your Lyca line. Continue only if you intend to replace it."
+    let portingWarning = "Porting a PAC normally replaces the existing Lyca number with the new number. Continue only if you intend to replace it."
 
     let pacInstruction = "Text PAC to 65075 from the number you want to keep. The code is valid for 30 days."
 
