@@ -2,136 +2,179 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(\.openURL) private var openURL
+    @EnvironmentObject private var savedStore: SavedNumberStore
 
     private var version: String {
-        let v = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
-        let b = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "1"
-        return "\(v) (\(b))"
+        let short = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0.0"
+        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "1"
+        return "\(short) (\(build))"
+    }
+
+    private var lycaGuide: Guide? {
+        GuideCatalog.all.first { $0.id == "lyca-porting" }
     }
 
     var body: some View {
         NavigationStack {
-            ZStack {
-                VNFBackground()
-                ScrollView {
-                    VStack(spacing: 14) {
-                        aboutCard
-                        researchCard
-                        officialLinksCard
-                        companionCard
-                        disclaimerCard
-                        Text("VIP Number Finder · version \(version)")
-                            .font(.system(size: 10, weight: .semibold, design: .monospaced))
-                            .foregroundStyle(VNFTheme.textMuted)
-                            .padding(.top, 4)
-                    }
-                    .padding(16)
-                    .padding(.bottom, 24)
+            ScrollView {
+                VStack(spacing: 14) {
+                    identityCard
+                    policyCard
+                    navigationCard
+                    statesCard
+                    handoffCard
+                    disclaimerCard
                 }
+                .padding(16)
+                .frame(maxWidth: 760)
+                .frame(maxWidth: .infinity)
             }
+            .background(VNFBackground())
             .navigationTitle("More")
-            .toolbarBackground(VNFTheme.background, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
+            .navigationBarTitleDisplayMode(.inline)
         }
     }
 
-    private var aboutCard: some View {
+    private var identityCard: some View {
         VNFCard {
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 10) {
-                    Image(systemName: "sparkles")
-                        .font(.system(size: 22, weight: .semibold))
-                        .foregroundStyle(VNFTheme.gold)
+            HStack(spacing: 14) {
+                Image(systemName: "sparkles")
+                    .font(.system(size: 30, weight: .bold))
+                    .foregroundStyle(VNFTheme.gold)
+                VStack(alignment: .leading, spacing: 3) {
                     Text("VIP Number Finder")
-                        .font(VNFTheme.heading(18))
+                        .font(VNFTheme.heading(19))
                         .foregroundStyle(VNFTheme.textPrimary)
-                }
-                Text("A UK VIP-number finder that searches official provider inventories live. Built to be honest about what is verified and what only the provider can confirm.")
-                    .font(VNFTheme.body(13))
-                    .foregroundStyle(VNFTheme.textSecondary)
-                HStack(spacing: 6) {
-                    VNFBadge(text: "iPhone", tone: .source, systemImage: "iphone")
-                    VNFBadge(text: "iOS 17+", tone: .neutral)
-                    VNFBadge(text: "No accounts", tone: .neutral)
-                }
-            }
-        }
-    }
-
-    private var researchCard: some View {
-        NavigationLink {
-            EvidenceView()
-        } label: {
-            VNFCard {
-                HStack {
-                    Image(systemName: "doc.text.magnifyingglass")
-                        .font(.system(size: 20, weight: .semibold))
-                        .foregroundStyle(VNFTheme.cyan)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Evidence & sources")
-                            .font(VNFTheme.heading(16))
-                            .foregroundStyle(VNFTheme.textPrimary)
-                        Text("Provider register, live-data methodology, official-link checks.")
-                            .font(VNFTheme.body(12))
-                            .foregroundStyle(VNFTheme.textSecondary)
-                    }
-                    Spacer()
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 11, weight: .bold))
+                    Text("Zero-cost discovery, evidence first")
+                        .font(VNFTheme.body(12))
+                        .foregroundStyle(VNFTheme.textSecondary)
+                    Text("Version \(version)")
+                        .font(VNFTheme.body(11))
                         .foregroundStyle(VNFTheme.textMuted)
                 }
+                Spacer()
             }
-        }
-        .buttonStyle(.plain)
-    }
-
-    private var officialLinksCard: some View {
-        VNFCard {
-            VStack(alignment: .leading, spacing: 10) {
-                Text("Official guidance")
-                    .font(VNFTheme.heading(16))
-                    .foregroundStyle(VNFTheme.textPrimary)
-                Link("Ofcom: switching mobile provider", destination: SupportLinks.ofcomSwitching)
-                Link("Lyca: transfer your number", destination: SupportLinks.lycaPortInGuide)
-                Link("Lyca: port-in form", destination: SupportLinks.lycaPortInForm)
-                Link("Lyca: eSIM", destination: SupportLinks.lycaESIM)
-                Link("Lyca: eSIM activation", destination: SupportLinks.lycaESIMActivation)
-            }
-            .font(.system(size: 13, weight: .bold, design: .rounded))
-            .foregroundStyle(VNFTheme.cyan)
         }
     }
 
-    private var companionCard: some View {
+    private var policyCard: some View {
         VNFCard {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Companion app")
-                    .font(VNFTheme.heading(16))
+                Text("Zero-cost policy")
+                    .font(VNFTheme.heading(17))
                     .foregroundStyle(VNFTheme.textPrimary)
-                Text("If Lyca Connect is installed on this iPhone, you can jump straight to it after choosing a number.")
+                Text("No paid listings, no affiliate inventory and no monetary offers exist in this app. A number is listed only when activation and keeping it pass every zero-cost check.")
+                    .font(VNFTheme.body(13))
+                    .foregroundStyle(VNFTheme.textSecondary)
+                HStack(spacing: 8) {
+                    VNFBadge(text: "No paid inventory", tone: .live, systemImage: "nosign")
+                    VNFBadge(text: "\(savedStore.saved.count) saved", tone: .source, systemImage: "bookmark")
+                }
+            }
+        }
+    }
+
+    private var navigationCard: some View {
+        VNFCard {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Explore")
+                    .font(VNFTheme.heading(17))
+                    .foregroundStyle(VNFTheme.textPrimary)
+                NavigationLink {
+                    EvidenceView()
+                } label: {
+                    settingsRow(icon: "doc.text.magnifyingglass", title: "Provider evidence register", detail: "Every state and official source")
+                }
+                .buttonStyle(.plain)
+                if let lycaGuide {
+                    NavigationLink(value: lycaGuide) {
+                        settingsRow(icon: "arrow.triangle.2.circlepath", title: "Lyca Connect handoff guide", detail: "PAC steps and replacement warning")
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .navigationDestination(for: Guide.self) { guide in
+                GuideDetailView(guide: guide)
+            }
+        }
+    }
+
+    private var statesCard: some View {
+        VNFCard {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Verification states")
+                    .font(VNFTheme.heading(17))
+                    .foregroundStyle(VNFTheme.textPrimary)
+                ForEach(VerificationStatus.allCases) { status in
+                    VStack(alignment: .leading, spacing: 3) {
+                        VNFStatusBadge(status: status)
+                        Text(status.explanation)
+                            .font(VNFTheme.body(11))
+                            .foregroundStyle(VNFTheme.textSecondary)
+                    }
+                }
+                Text("Only Verified Free can enter Search results.")
+                    .font(.system(size: 12, weight: .bold, design: .rounded))
+                    .foregroundStyle(VNFTheme.green)
+                    .padding(.top, 2)
+            }
+        }
+    }
+
+    private var handoffCard: some View {
+        VNFCard {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Lyca Connect")
+                    .font(VNFTheme.heading(17))
+                    .foregroundStyle(VNFTheme.textPrimary)
+                Text("This app opens Lyca Connect through its declared URL scheme. It does not submit a port, activate an eSIM or take payment.")
                     .font(VNFTheme.body(12))
                     .foregroundStyle(VNFTheme.textSecondary)
-                Button {
-                    openURL(SupportLinks.lycaConnectScheme)
-                } label: {
-                    Label("Open Lyca Connect (if installed)", systemImage: "arrow.up.forward.app")
-                        .font(.system(size: 13, weight: .bold, design: .rounded))
-                        .foregroundStyle(VNFTheme.gold)
+                VNFSecondaryButton(title: "Open Lyca Connect", systemImage: "arrow.up.right.square") {
+                    openURL(LycaHandoffCoordinator.schemeURL)
                 }
             }
         }
     }
 
     private var disclaimerCard: some View {
-        VNFCard {
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Important")
-                    .font(VNFTheme.heading(16))
-                    .foregroundStyle(VNFTheme.red)
-                Text("VIP Number Finder is an independent research and discovery tool. It is not affiliated with, endorsed by or partnered with NumbersMarket, GoldNumbers4You, 1pMobile, Lyca Mobile or Ofcom. Prices, availability, eSIM support and portability are set by the providers and can change at any time. Always confirm on the provider's official page before paying.")
-                    .font(VNFTheme.body(12))
-                    .foregroundStyle(VNFTheme.textSecondary)
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Independent research")
+                .font(VNFTheme.heading(15))
+                .foregroundStyle(VNFTheme.textPrimary)
+            Text("VIP Number Finder is not affiliated with any network or with Lyca Mobile. Provider terms can change; always confirm the current terms on the official page before relying on a number.")
+                .font(VNFTheme.body(12))
+                .foregroundStyle(VNFTheme.textSecondary)
+            HStack(spacing: 14) {
+                Link("Ofcom", destination: LycaHandoffCoordinator.officialSwitchingURL)
+                Link("Lyca Mobile", destination: URL(string: "https://www.lycamobile.co.uk/")!)
             }
+            .font(.system(size: 12, weight: .semibold, design: .rounded))
+            .foregroundStyle(VNFTheme.cyan)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.top, 4)
+    }
+
+    private func settingsRow(icon: String, title: String, detail: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: icon)
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(VNFTheme.cyan)
+                .frame(width: 24)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.system(size: 14, weight: .semibold, design: .rounded))
+                    .foregroundStyle(VNFTheme.textPrimary)
+                Text(detail)
+                    .font(VNFTheme.body(11))
+                    .foregroundStyle(VNFTheme.textMuted)
+            }
+            Spacer()
+            Image(systemName: "chevron.right")
+                .font(.system(size: 12, weight: .bold))
+                .foregroundStyle(VNFTheme.textMuted)
+        }
+        .contentShape(Rectangle())
     }
 }

@@ -1,319 +1,268 @@
 import SwiftUI
 
 struct SearchView: View {
+    @EnvironmentObject private var repository: NumberOfferRepository
+    @EnvironmentObject private var savedStore: SavedNumberStore
     @EnvironmentObject private var historyStore: SearchHistoryStore
-    @EnvironmentObject private var savedStore: SavedOffersStore
-
-    @StateObject private var viewModel = SearchViewModel()
-    @State private var showingFilters = false
-    @State private var selectedOffer: NumberOffer?
-    @State private var didInitialSearch = false
+    @StateObject private var model: SearchViewModel
     @FocusState private var searchFocused: Bool
+
+    @MainActor
+    init(repository: NumberOfferRepository, history: SearchHistoryStore) {
+        _model = StateObject(wrappedValue: SearchViewModel(repository: repository, history: history))
+    }
+
+    private var adaptiveColumns: [GridItem] {
+        [GridItem(.adaptive(minimum: 300), spacing: 12)]
+    }
 
     var body: some View {
         NavigationStack {
-            ZStack {
-                VNFBackground()
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 14) {
-                        header
-                        searchBar
-                        if !viewModel.hasSearched, !historyStore.history.isEmpty {
-                            recentSearches
-                        }
-                        if viewModel.hasSearched || viewModel.isSearching {
-                            sourceStatus
-                        }
-                        if viewModel.isSearching {
-                            searchingCard
-                        }
-                        if let errorSummary = viewModel.sourceErrorSummary {
-                            sourceErrors(errorSummary)
-                        }
-                        if viewModel.hasSearched {
-                            resultsHeader
-                            resultsSection
-                        } else {
-                            discoverCard
-                        }
-                        accuracyNote
+            ScrollView {
+                VStack(spacing: 18) {
+                    hero
+                    searchCard
+                    statusSection
+
+                    if repository.hasLoaded && repository.qualifyingOffers.isEmpty {
+                        emptyStateCard
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 28)
+
+                    if !repository.qualifyingOffers.isEmpty {
+                        resultsSection
+                    }
+
+                    patternSection
+                    recentSection
+                    policyNote
                 }
-                .scrollDismissesKeyboard(.immediately)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
+                .frame(maxWidth: 900)
+                .frame(maxWidth: .infinity)
             }
-            .toolbar(.hidden, for: .navigationBar)
-            .navigationDestination(item: $selectedOffer) { offer in
-                OfferDetailView(offer: offer)
+            .scrollDismissesKeyboard(.interactively)
+            .background(VNFBackground())
+            .navigationTitle("Search")
+            .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(for: ZeroCostOffer.self) { offer in
+                NumberDetailView(offer: offer)
             }
-            .sheet(isPresented: $showingFilters) {
-                FilterSheet(filters: $viewModel.filters)
-                    .presentationDetents([.medium, .large])
-                    .presentationDragIndicator(.visible)
-            }
-            .onChange(of: viewModel.filters) { _, _ in viewModel.applyFilters() }
-            .onChange(of: viewModel.sort) { _, _ in viewModel.applyFilters() }
             .task {
-                guard !didInitialSearch else { return }
-                didInitialSearch = true
-                guard shouldAutoSearch else { return }
-                if viewModel.query.isEmpty { viewModel.query = "777" }
-                await runSearch()
+                if !repository.hasLoaded {
+                    await model.search(recordHistory: false)
+                }
             }
         }
     }
 
-    private var header: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("VIP NUMBER FINDER")
-                .font(.system(size: 11, weight: .heavy, design: .rounded))
-                .tracking(2.2)
-                .foregroundStyle(VNFTheme.cyan)
-            Text("Find a number worth keeping")
-                .font(VNFTheme.title(30))
-                .foregroundStyle(VNFTheme.textPrimary)
-                .fixedSize(horizontal: false, vertical: true)
-            Text("Live searches of official UK provider inventories. No invented numbers, prices or availability.")
-                .font(VNFTheme.body(13))
+    private var hero: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 10) {
+                Image(systemName: "sparkles")
+                    .font(.system(size: 24, weight: .bold))
+                    .foregroundStyle(VNFTheme.gold)
+                Text("VIP Number Finder")
+                    .font(VNFTheme.title(28))
+                    .foregroundStyle(VNFTheme.textPrimary)
+                    .accessibilityIdentifier("appTitle")
+            }
+            Text("Zero-cost UK number discovery. Only numbers that pass every verification check appear in results.")
+                .font(VNFTheme.body(14))
                 .foregroundStyle(VNFTheme.textSecondary)
         }
-        .padding(.top, 12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.top, 6)
     }
 
-    private var searchBar: some View {
-        VStack(spacing: 10) {
-            HStack(spacing: 10) {
-                Image(systemName: "magnifyingglass")
-                    .foregroundStyle(VNFTheme.cyan)
-                TextField("Pattern or digits, e.g. 777, 1234", text: $viewModel.query)
-                    .font(.system(size: 16, weight: .medium))
-                    .foregroundStyle(VNFTheme.textPrimary)
-                    .keyboardType(.numbersAndPunctuation)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .focused($searchFocused)
-                    .submitLabel(.search)
-                    .onSubmit { Task { await runSearch() } }
-                    .accessibilityIdentifier("searchField")
-                if !viewModel.query.isEmpty {
-                    Button {
-                        viewModel.query = ""
-                        viewModel.applyFilters()
-                    } label: {
-                        Image(systemName: "xmark.circle.fill")
-                            .foregroundStyle(VNFTheme.textMuted)
-                    }
-                }
-                Button {
-                    Task { await runSearch() }
-                } label: {
-                    Text("Search")
-                        .font(.system(size: 14, weight: .bold, design: .rounded))
-                        .foregroundStyle(Color(hex: 0x04121F))
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 8)
-                        .background(VNFTheme.cyan)
-                        .clipShape(Capsule())
-                }
-                .accessibilityIdentifier("searchButton")
-            }
-            .padding(12)
-            .background(VNFTheme.card)
-            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .strokeBorder(VNFTheme.cyan.opacity(0.25), lineWidth: 1)
-            }
-
-            HStack(spacing: 10) {
-                Button { showingFilters = true } label: {
-                    Label("Filters", systemImage: "slider.horizontal.3")
-                        .font(.system(size: 13, weight: .semibold, design: .rounded))
+    private var searchCard: some View {
+        VNFCard {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(spacing: 10) {
+                    Image(systemName: "magnifyingglass")
+                        .foregroundStyle(VNFTheme.cyan)
+                    TextField("Search a pattern, digits or provider", text: $model.query)
+                        .font(VNFTheme.body(15))
                         .foregroundStyle(VNFTheme.textPrimary)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
-                        .background(Color.white.opacity(0.07))
-                        .clipShape(Capsule())
-                }
-                .accessibilityIdentifier("filtersButton")
-
-                Menu {
-                    Picker("Sort", selection: $viewModel.sort) {
-                        ForEach(OfferSort.allCases) { sort in
-                            Text(sort.rawValue).tag(sort)
+                        .focused($searchFocused)
+                        .submitLabel(.search)
+                        .onSubmit {
+                            Task { await model.search() }
                         }
-                    }
-                } label: {
-                    Label(viewModel.sort.rawValue, systemImage: "arrow.up.arrow.down")
-                        .font(.system(size: 13, weight: .semibold, design: .rounded))
-                        .foregroundStyle(VNFTheme.textPrimary)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
-                        .background(Color.white.opacity(0.07))
-                        .clipShape(Capsule())
-                }
-
-                Spacer()
-
-                Text("\(viewModel.results.count) results")
-                    .font(.system(size: 12, weight: .semibold, design: .rounded))
-                    .foregroundStyle(VNFTheme.textSecondary)
-                    .accessibilityIdentifier("resultCount")
-            }
-        }
-    }
-
-    private var recentSearches: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Text("Recent searches")
-                    .font(VNFTheme.heading(15))
-                    .foregroundStyle(VNFTheme.textPrimary)
-                Spacer()
-                Button("Clear") { historyStore.clear() }
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(VNFTheme.textMuted)
-            }
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(historyStore.history) { entry in
+                        .accessibilityIdentifier("searchField")
+                    if !model.query.isEmpty {
                         Button {
-                            viewModel.query = entry.query
-                            Task { await runSearch() }
+                            model.query = ""
                         } label: {
-                            Text(entry.query)
-                                .font(.system(size: 13, weight: .semibold, design: .rounded))
-                                .foregroundStyle(VNFTheme.cyan)
-                                .padding(.horizontal, 12)
-                                .padding(.vertical, 7)
-                                .background(VNFTheme.cyan.opacity(0.1))
-                                .clipShape(Capsule())
+                            Image(systemName: "xmark.circle.fill")
+                                .foregroundStyle(VNFTheme.textMuted)
                         }
+                        .buttonStyle(.plain)
                     }
                 }
-            }
-        }
-    }
+                .padding(12)
+                .background(Color.white.opacity(0.06))
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
 
-    private var sourceStatus: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                ForEach(viewModel.sourceRuns) { run in
-                    HStack(spacing: 6) {
-                        VNFStatusDot(color: run.errorMessage == nil ? VNFTheme.green : VNFTheme.gold)
-                        Text(run.sourceName)
-                            .font(.system(size: 11, weight: .semibold, design: .rounded))
-                            .foregroundStyle(VNFTheme.textSecondary)
-                        Text(run.errorMessage == nil ? "\(run.offers.count)" : "!")
-                            .font(.system(size: 11, weight: .heavy, design: .rounded))
-                            .foregroundStyle(run.errorMessage == nil ? VNFTheme.cyan : VNFTheme.gold)
-                    }
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 6)
-                    .background(Color.white.opacity(0.06))
-                    .clipShape(Capsule())
+                VNFPrimaryButton(
+                    title: model.isSearching || repository.isRefreshing ? "Verifying official evidence" : "Run zero-cost verification",
+                    systemImage: "checkmark.shield.fill"
+                ) {
+                    searchFocused = false
+                    Task { await model.search() }
                 }
-            }
-        }
-    }
+                .accessibilityIdentifier("runVerificationButton")
 
-    private var searchingCard: some View {
-        VNFCard {
-            HStack(spacing: 12) {
-                ProgressView().tint(VNFTheme.cyan)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Searching live provider inventories")
-                        .font(.system(size: 14, weight: .semibold, design: .rounded))
-                        .foregroundStyle(VNFTheme.textPrimary)
-                    Text("Official NumberMarket, GoldNumbers4You and 1pMobile sources.")
-                        .font(VNFTheme.body(12))
-                        .foregroundStyle(VNFTheme.textSecondary)
-                }
-                Spacer()
-            }
-        }
-    }
-
-    private func sourceErrors(_ summary: String) -> some View {
-        VNFCard {
-            VStack(alignment: .leading, spacing: 6) {
-                Label("Some sources could not be read", systemImage: "exclamationmark.triangle.fill")
-                    .font(.system(size: 13, weight: .bold, design: .rounded))
-                    .foregroundStyle(VNFTheme.gold)
-                Text(summary)
-                    .font(.system(size: 12, design: .monospaced))
-                    .foregroundStyle(VNFTheme.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text("No cached or made-up results are substituted. Try again later or open the provider directly.")
+                Text("Pattern searches show masked examples only. They never create or imply an available number.")
                     .font(VNFTheme.body(12))
                     .foregroundStyle(VNFTheme.textMuted)
             }
         }
     }
 
-    private var resultsHeader: some View {
-        HStack {
-            VNFSectionHeader(title: "Live offers", subtitle: "Tap an offer for details and porting guidance.")
-            Spacer()
-            if let last = viewModel.lastSearchAt {
-                Text(last.formatted(date: .omitted, time: .shortened))
-                    .font(.system(size: 11, weight: .semibold, design: .monospaced))
-                    .foregroundStyle(VNFTheme.textMuted)
+    @ViewBuilder
+    private var statusSection: some View {
+        if repository.isRefreshing {
+            HStack(spacing: 10) {
+                ProgressView().tint(VNFTheme.cyan)
+                Text("Checking the provider evidence register...")
+                    .font(VNFTheme.body(13))
+                    .foregroundStyle(VNFTheme.textSecondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } else if let error = repository.errorMessage {
+            VNFCard {
+                VStack(alignment: .leading, spacing: 8) {
+                    Label("Verification refresh failed", systemImage: "wifi.exclamationmark")
+                        .font(VNFTheme.heading(16))
+                        .foregroundStyle(VNFTheme.red)
+                    Text(error)
+                        .font(VNFTheme.body(13))
+                        .foregroundStyle(VNFTheme.textSecondary)
+                    Text("Previously loaded evidence is kept. Retry when the connection is available.")
+                        .font(VNFTheme.body(12))
+                        .foregroundStyle(VNFTheme.textMuted)
+                    VNFSecondaryButton(title: "Retry verification", systemImage: "arrow.clockwise") {
+                        Task { await model.search(recordHistory: false) }
+                    }
+                }
+            }
+        } else if repository.hasLoaded {
+            HStack(spacing: 8) {
+                VNFBadge(text: "\(repository.providerCount) providers checked", tone: .source, systemImage: "building.2")
+                VNFBadge(text: "\(repository.qualifyingCount) verified free", tone: repository.qualifyingCount > 0 ? .live : .neutral, systemImage: "checkmark.seal")
+                if repository.rejectedCount > 0 {
+                    VNFBadge(text: "\(repository.rejectedCount) rejected", tone: .danger, systemImage: "xmark.octagon")
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private var emptyStateCard: some View {
+        VNFCard {
+            VStack(alignment: .leading, spacing: 12) {
+                VNFEmptyState(
+                    systemImage: "checkmark.shield",
+                    title: "No verified-free numbers right now",
+                    message: "No UK provider currently clears every zero-cost check. Free SIM offers that later require a plan, top-up, card, trial or eligibility condition are excluded. A number will appear here only when activation and keeping it are verified at zero total cost."
+                )
+                HStack(spacing: 8) {
+                    VNFBadge(text: "Only Verified Free is listed", tone: .live, systemImage: "checkmark.seal.fill")
+                    VNFBadge(text: "No paid listings", tone: .neutral, systemImage: "nosign")
+                }
+                NavigationLink {
+                    EvidenceView()
+                } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "doc.text.magnifyingglass")
+                        Text("Inspect the provider evidence register")
+                            .font(.system(size: 14, weight: .semibold, design: .rounded))
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                    }
+                    .foregroundStyle(VNFTheme.cyan)
+                    .padding(12)
+                    .background(VNFTheme.cyan.opacity(0.08))
+                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("evidenceRegisterLink")
             }
         }
     }
 
-    @ViewBuilder
     private var resultsSection: some View {
-        if viewModel.isSearching {
-            EmptyView()
-        } else if viewModel.results.isEmpty {
-            VNFCard {
-                VNFEmptyState(
-                    systemImage: viewModel.sourceErrorSummary == nil ? "number.circle" : "wifi.exclamationmark",
-                    title: "No live matches",
-                    message: viewModel.sourceErrorSummary == nil
-                        ? "No available numbers from the live sources match this search and filter set. Try another pattern or widen the price range."
-                        : "All live sources failed. Nothing is shown rather than showing stale or invented data."
-                )
-            }
-        } else {
-            LazyVStack(spacing: 12) {
-                ForEach(viewModel.results) { offer in
-                    OfferCard(offer: offer,
-                              isSaved: savedStore.isSaved(offer),
-                              onToggleSave: { savedStore.toggle(offer) })
-                        .contentShape(Rectangle())
-                        .onTapGesture { selectedOffer = offer }
-                        .accessibilityAddTraits(.isButton)
+        VStack(alignment: .leading, spacing: 10) {
+            VNFSectionHeader(
+                title: "Verified-free numbers",
+                subtitle: "Every row passed the eligibility engine and has current official evidence."
+            )
+            LazyVGrid(columns: adaptiveColumns, spacing: 12) {
+                ForEach(repository.qualifyingOffers) { offer in
+                    NavigationLink(value: offer) {
+                        offerCard(offer)
+                    }
+                    .buttonStyle(.plain)
                 }
             }
         }
     }
 
-    private var discoverCard: some View {
+    private func offerCard(_ offer: ZeroCostOffer) -> some View {
         VNFCard {
             VStack(alignment: .leading, spacing: 10) {
-                Label("Start with a memorable pattern", systemImage: "sparkles")
-                    .font(VNFTheme.heading(16))
+                HStack {
+                    VNFStatusBadge(status: offer.status)
+                    Spacer()
+                    if savedStore.isSaved(offer) {
+                        Image(systemName: "bookmark.fill").foregroundStyle(VNFTheme.gold)
+                    }
+                }
+                Text(offer.displayNumber ?? "Verified number")
+                    .font(VNFTheme.mono())
                     .foregroundStyle(VNFTheme.textPrimary)
-                Text("Try 777, 1234, 8888 or the last digits you already know. Results come only from live provider searches.")
-                    .font(VNFTheme.body(13))
+                Text("\(offer.provider) • \(offer.network)")
+                    .font(VNFTheme.body(12))
                     .foregroundStyle(VNFTheme.textSecondary)
-                HStack(spacing: 8) {
-                    ForEach(["777", "1234", "8888"], id: \.self) { suggestion in
-                        Button {
-                            viewModel.query = suggestion
-                            Task { await runSearch() }
-                        } label: {
-                            Text(suggestion)
-                                .font(.system(size: 13, weight: .bold, design: .monospaced))
-                                .foregroundStyle(VNFTheme.cyan)
-                                .padding(.horizontal, 12)
-                                .padding(.vertical, 7)
-                                .background(VNFTheme.cyan.opacity(0.1))
-                                .clipShape(Capsule())
+                Text("Re-verified \(offer.verifiedAt.formatted(date: .abbreviated, time: .omitted))")
+                    .font(VNFTheme.body(11))
+                    .foregroundStyle(VNFTheme.textMuted)
+            }
+        }
+    }
+
+    private var patternSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            VNFSectionHeader(
+                title: "Pattern examples",
+                subtitle: "Masked templates show the kinds of memorable shapes people search for. They are not available numbers."
+            )
+            if model.patternMatches.isEmpty {
+                Text("No pattern template matches that search. Try repeated digits, mirror, sequence or a short digit run.")
+                    .font(VNFTheme.body(13))
+                    .foregroundStyle(VNFTheme.textMuted)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                LazyVGrid(columns: adaptiveColumns, spacing: 12) {
+                    ForEach(model.patternMatches) { template in
+                        VNFCard {
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text(template.maskedExample)
+                                    .font(VNFTheme.mono(20))
+                                    .foregroundStyle(VNFTheme.gold)
+                                Text(template.name)
+                                    .font(VNFTheme.heading(15))
+                                    .foregroundStyle(VNFTheme.textPrimary)
+                                Text(template.explanation)
+                                    .font(VNFTheme.body(12))
+                                    .foregroundStyle(VNFTheme.textSecondary)
+                                Text(NumberPatternTemplate.exampleLabel)
+                                    .font(.system(size: 10, weight: .bold, design: .rounded))
+                                    .foregroundStyle(VNFTheme.textMuted)
+                                    .textCase(.uppercase)
+                                    .padding(.top, 2)
+                            }
                         }
                     }
                 }
@@ -321,83 +270,52 @@ struct SearchView: View {
         }
     }
 
-    private var accuracyNote: some View {
-        Text("Prices, networks and availability belong to each provider. Always confirm on the provider's checkout page before paying. This app never invents inventory.")
-            .font(.system(size: 11))
-            .foregroundStyle(VNFTheme.textMuted)
-            .padding(.top, 6)
-    }
-
-    private var shouldAutoSearch: Bool {
-        if CommandLine.arguments.contains("-skipAutoSearch") { return false }
-        if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil { return false }
-        return true
-    }
-
-    private func runSearch() async {
-        searchFocused = false
-        await viewModel.search()
-        if let recorded = viewModel.lastRecordedQuery {
-            historyStore.record(recorded)
-            viewModel.lastRecordedQuery = nil
-        }
-    }
-}
-
-struct OfferCard: View {
-    let offer: NumberOffer
-    let isSaved: Bool
-    let onToggleSave: () -> Void
-
-    var body: some View {
-        VNFCard {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(alignment: .top) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(offer.displayTitle)
-                            .font(VNFTheme.mono(offer.kind == .individualNumber ? 23 : 17))
-                            .foregroundStyle(VNFTheme.textPrimary)
-                            .lineLimit(2)
-                            .minimumScaleFactor(0.7)
-                        Text(offer.sourceName)
-                            .font(.system(size: 11, weight: .semibold, design: .rounded))
-                            .foregroundStyle(VNFTheme.textMuted)
-                    }
-                    Spacer()
-                    Button(action: onToggleSave) {
-                        Image(systemName: isSaved ? "bookmark.fill" : "bookmark")
-                            .font(.system(size: 18, weight: .semibold))
-                            .foregroundStyle(isSaved ? VNFTheme.gold : VNFTheme.textSecondary)
-                            .padding(6)
-                    }
+    @ViewBuilder
+    private var recentSection: some View {
+        if !historyStore.history.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    VNFSectionHeader(title: "Recent searches")
+                    Button("Clear") { historyStore.clear() }
+                        .font(.system(size: 12, weight: .semibold, design: .rounded))
+                        .foregroundStyle(VNFTheme.textMuted)
+                        .buttonStyle(.plain)
                 }
-                HStack(spacing: 6) {
-                    VNFBadge(text: offer.isAvailable ? "Available now" : "Availability unconfirmed",
-                             tone: offer.isAvailable ? .live : .warn,
-                             systemImage: offer.isAvailable ? "checkmark.circle.fill" : "questionmark.circle")
-                    if let network = offer.network {
-                        VNFBadge(text: network, tone: .source, systemImage: "antenna.radiowaves.left.and.right")
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(historyStore.history) { entry in
+                            Button {
+                                Task { await model.searchFromHistory(entry) }
+                            } label: {
+                                Text(entry.query)
+                                    .font(.system(size: 12, weight: .semibold, design: .rounded))
+                                    .foregroundStyle(VNFTheme.textPrimary)
+                                    .padding(.horizontal, 10)
+                                    .padding(.vertical, 7)
+                                    .background(Color.white.opacity(0.07))
+                                    .clipShape(Capsule())
+                            }
+                            .buttonStyle(.plain)
+                        }
                     }
-                    if offer.eSIMStatus == .advertisedByProvider {
-                        VNFBadge(text: "eSIM advertised", tone: .gold, systemImage: "simcard")
-                    }
-                }
-                if !offer.patternTags.isEmpty {
-                    Text(offer.patternTags.prefix(3).joined(separator: " · "))
-                        .font(.system(size: 11, weight: .semibold, design: .rounded))
-                        .foregroundStyle(VNFTheme.purple)
-                }
-                HStack(alignment: .center) {
-                    VNFPriceText(price: offer.price, display: offer.priceDisplay)
-                    Spacer()
-                    Text("View details")
-                        .font(.system(size: 12, weight: .bold, design: .rounded))
-                        .foregroundStyle(VNFTheme.cyan)
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 10, weight: .bold))
-                        .foregroundStyle(VNFTheme.cyan)
                 }
             }
         }
+    }
+
+    private var policyNote: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("How results are gated")
+                .font(VNFTheme.heading(15))
+                .foregroundStyle(VNFTheme.textPrimary)
+            Text("Zero-cost checks run in the data layer, not only in the interface. Conditional, Unverified, Expired and Rejected evidence can never enter the results list, even if a provider response claims the number is free.")
+                .font(VNFTheme.body(12))
+                .foregroundStyle(VNFTheme.textSecondary)
+            Text("Official terms are re-checked on a 30-day freshness cycle. A numbering allocation is never treated as proof that a specific number is available.")
+                .font(VNFTheme.body(12))
+                .foregroundStyle(VNFTheme.textMuted)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.top, 4)
     }
 }

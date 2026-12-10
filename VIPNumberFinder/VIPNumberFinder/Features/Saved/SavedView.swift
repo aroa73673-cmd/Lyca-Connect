@@ -1,115 +1,83 @@
 import SwiftUI
 
 struct SavedView: View {
-    @EnvironmentObject private var savedStore: SavedOffersStore
-    @State private var confirmClear = false
-    @State private var selectedOffer: NumberOffer?
+    @EnvironmentObject private var savedStore: SavedNumberStore
 
     var body: some View {
         NavigationStack {
-            ZStack {
-                VNFBackground()
-                if savedStore.saved.isEmpty {
-                    ScrollView {
-                        VStack(spacing: 14) {
-                            VNFCard {
-                                VNFEmptyState(
-                                    systemImage: "bookmark",
-                                    title: "No saved numbers yet",
-                                    message: "Tap the bookmark on any live offer to keep it here. Saved offers stay on this device."
-                                )
-                            }
-                            tipCard
+            ScrollView {
+                VStack(spacing: 14) {
+                    if savedStore.saved.isEmpty {
+                        VNFCard {
+                            VNFEmptyState(
+                                systemImage: "bookmark.slash",
+                                title: "No saved numbers",
+                                message: "Only numbers that pass every zero-cost check can be saved here. When a verified-free number appears in Search, open it and tap Save."
+                            )
                         }
-                        .padding(16)
-                    }
-                } else {
-                    ScrollView {
-                        VStack(spacing: 12) {
-                            ForEach(savedStore.saved) { item in
-                                savedRow(item)
-                                    .contentShape(Rectangle())
-                                    .onTapGesture { selectedOffer = item.offer }
-                                    .accessibilityAddTraits(.isButton)
-                            }
-                            tipCard
+                    } else {
+                        ForEach(savedStore.saved) { savedNumber in
+                            savedCard(savedNumber)
                         }
-                        .padding(16)
-                        .padding(.bottom, 24)
                     }
                 }
+                .padding(16)
+                .frame(maxWidth: 760)
+                .frame(maxWidth: .infinity)
             }
-            .navigationDestination(item: $selectedOffer) { offer in
-                OfferDetailView(offer: offer)
-            }
+            .background(VNFBackground())
             .navigationTitle("Saved")
-            .toolbarBackground(VNFTheme.background, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
-            .toolbar {
-                if !savedStore.saved.isEmpty {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button("Clear", role: .destructive) { confirmClear = true }
-                            .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(VNFTheme.red)
-                    }
-                }
-            }
-            .confirmationDialog("Remove all saved numbers?", isPresented: $confirmClear, titleVisibility: .visible) {
-                Button("Remove all", role: .destructive) {
-                    for item in savedStore.saved { savedStore.remove(id: item.offer.id) }
-                }
-                Button("Cancel", role: .cancel) {}
+            .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(for: ZeroCostOffer.self) { offer in
+                NumberDetailView(offer: offer)
             }
         }
     }
 
-    private func savedRow(_ item: SavedOffer) -> some View {
+    private func savedCard(_ savedNumber: SavedNumber) -> some View {
         VNFCard {
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(alignment: .top) {
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(item.offer.displayTitle)
-                            .font(VNFTheme.mono(item.offer.kind == .individualNumber ? 22 : 17))
-                            .foregroundStyle(VNFTheme.textPrimary)
-                            .lineLimit(2)
-                            .minimumScaleFactor(0.7)
-                        Text("\(item.offer.sourceName) · saved \(item.savedAt.formatted(date: .abbreviated, time: .omitted))")
-                            .font(.system(size: 11, weight: .semibold, design: .rounded))
-                            .foregroundStyle(VNFTheme.textMuted)
-                    }
+            VStack(alignment: .leading, spacing: 10) {
+                HStack {
+                    VNFStatusBadge(status: savedNumber.offer.status)
                     Spacer()
                     Button {
-                        savedStore.remove(id: item.offer.id)
+                        savedStore.remove(id: savedNumber.id)
                     } label: {
-                        Image(systemName: "bookmark.slash")
+                        Image(systemName: "trash")
                             .foregroundStyle(VNFTheme.red)
-                            .padding(6)
                     }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Remove saved number")
                 }
-                HStack {
-                    VNFPriceText(price: item.offer.price, display: item.offer.priceDisplay)
-                    Spacer()
-                    if let network = item.offer.network {
-                        VNFBadge(text: network, tone: .source)
-                    }
-                    VNFBadge(text: item.offer.isAvailable ? "Available" : "Unconfirmed",
-                             tone: item.offer.isAvailable ? .live : .warn)
-                }
-                Text("Live data can change. Re-check price and availability on the provider's page.")
-                    .font(.system(size: 10))
-                    .foregroundStyle(VNFTheme.textMuted)
-            }
-        }
-    }
 
-    private var tipCard: some View {
-        VNFCard {
-            HStack(alignment: .top, spacing: 10) {
-                Image(systemName: "lock.shield.fill")
-                    .foregroundStyle(VNFTheme.green)
-                Text("Saved numbers are stored privately on this iPhone using UserDefaults. Nothing is uploaded, and no provider account is created by this app.")
-                    .font(VNFTheme.body(12))
+                Text(savedNumber.offer.displayNumber ?? "Verified number")
+                    .font(VNFTheme.mono(24))
+                    .foregroundStyle(VNFTheme.textPrimary)
+
+                Text(savedNumber.offer.provider)
+                    .font(VNFTheme.body(13))
                     .foregroundStyle(VNFTheme.textSecondary)
+
+                if savedStore.needsReverification(savedNumber) {
+                    Label("Needs re-verification", systemImage: "clock.badge.exclamationmark")
+                        .font(.system(size: 12, weight: .bold, design: .rounded))
+                        .foregroundStyle(VNFTheme.gold)
+                }
+
+                NavigationLink(value: savedNumber.offer) {
+                    HStack {
+                        Text("Open verification details")
+                            .font(.system(size: 13, weight: .semibold, design: .rounded))
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                    }
+                    .foregroundStyle(VNFTheme.cyan)
+                }
+                .buttonStyle(.plain)
+
+                Text("Saved \(savedNumber.savedAt.formatted(date: .abbreviated, time: .omitted))")
+                    .font(VNFTheme.body(11))
+                    .foregroundStyle(VNFTheme.textMuted)
             }
         }
     }

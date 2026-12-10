@@ -1,28 +1,32 @@
+import Combine
 import Foundation
-import SwiftUI
 
 @MainActor
-final class SavedOffersStore: ObservableObject {
-    @Published private(set) var saved: [SavedOffer] = []
+final class SavedNumberStore: ObservableObject {
+    @Published private(set) var saved: [SavedNumber] = []
     private let defaults: UserDefaults
-    private let key = "vipfinder.savedOffers.v1"
+    private let key = "vipfinder.savedNumbers.v2"
+    private let engine = ZeroCostEligibilityEngine()
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         load()
     }
 
-    func isSaved(_ offer: NumberOffer) -> Bool {
+    func isSaved(_ offer: ZeroCostOffer) -> Bool {
         saved.contains { $0.offer.id == offer.id }
     }
 
-    func toggle(_ offer: NumberOffer) {
+    @discardableResult
+    func toggle(_ offer: ZeroCostOffer) -> Bool {
+        guard offer.status == .verifiedFree, engine.isQualifying(offer) else { return false }
         if let index = saved.firstIndex(where: { $0.offer.id == offer.id }) {
             saved.remove(at: index)
         } else {
-            saved.insert(SavedOffer(offer: offer, savedAt: Date()), at: 0)
+            saved.insert(SavedNumber(offer: offer, savedAt: Date()), at: 0)
         }
         persist()
+        return true
     }
 
     func remove(id: String) {
@@ -30,10 +34,14 @@ final class SavedOffersStore: ObservableObject {
         persist()
     }
 
+    func needsReverification(_ savedNumber: SavedNumber) -> Bool {
+        !engine.isQualifying(savedNumber.offer)
+    }
+
     private func load() {
         guard let data = defaults.data(forKey: key),
-              let decoded = try? JSONDecoder().decode([SavedOffer].self, from: data) else { return }
-        saved = decoded
+              let decoded = try? JSONDecoder().decode([SavedNumber].self, from: data) else { return }
+        saved = decoded.filter { $0.offer.status == .verifiedFree }
     }
 
     private func persist() {
@@ -47,7 +55,7 @@ final class SavedOffersStore: ObservableObject {
 final class SearchHistoryStore: ObservableObject {
     @Published private(set) var history: [SearchHistoryEntry] = []
     private let defaults: UserDefaults
-    private let key = "vipfinder.searchHistory.v1"
+    private let key = "vipfinder.searchHistory.v2"
     private let cap = 20
 
     init(defaults: UserDefaults = .standard) {

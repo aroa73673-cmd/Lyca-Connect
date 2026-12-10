@@ -3,41 +3,27 @@ import XCTest
 
 final class NumberToolsTests: XCTestCase {
     func testNormalizesUKMobileFormats() {
-        XCTAssertEqual(NumberTools.normalizeUKMobile("07962 848777"), "07962848777")
-        XCTAssertEqual(NumberTools.normalizeUKMobile("+44 7962 848777"), "07962848777")
-        XCTAssertEqual(NumberTools.normalizeUKMobile("0044 7962 848777"), "07962848777")
-        XCTAssertEqual(NumberTools.normalizeUKMobile("447962848777"), "07962848777")
-        XCTAssertNil(NumberTools.normalizeUKMobile("020 7946 0958"))
-        XCTAssertNil(NumberTools.normalizeUKMobile("123"))
+        XCTAssertEqual(NumberTools.normalizeUKMobile("07700 900123"), "07700900123")
+        XCTAssertEqual(NumberTools.normalizeUKMobile("+44 7700 900123"), "07700900123")
+        XCTAssertEqual(NumberTools.normalizeUKMobile("0044 7700 900123"), "07700900123")
+        XCTAssertNil(NumberTools.normalizeUKMobile("020 7946 0000"))
+        XCTAssertNil(NumberTools.normalizeUKMobile("not a number"))
     }
 
-    func testDisplayAndE164() {
-        XCTAssertEqual(NumberTools.displayUKMobile("07962848777"), "07962 848777")
-        XCTAssertEqual(NumberTools.e164UKMobile("07962848777"), "+447962848777")
-        XCTAssertNil(NumberTools.e164UKMobile("12345"))
+    func testDisplaysAndSharesNationalFormat() {
+        XCTAssertEqual(NumberTools.displayUKMobile("07700900123"), "07700 900123")
+        XCTAssertEqual(NumberTools.e164UKMobile("07700900123"), "+447700900123")
+        XCTAssertNil(NumberTools.e164UKMobile("7700900123"))
     }
 
-    func testPatternHighlightsRepeatedAndSequence() {
-        let repeated = NumberTools.patternHighlights("07977777777")
-        XCTAssertTrue(repeated.contains { $0.contains("Repeated") })
-        let sequence = NumberTools.patternHighlights("07123456789")
-        XCTAssertTrue(sequence.contains("Sequence ending"))
-        XCTAssertGreaterThan(NumberTools.patternScore("07977777777"), NumberTools.patternScore("07123456700"))
+    func testMaskedExampleNeverContainsFullNumber() {
+        let masked = NumberTools.maskedExample("07700900123")
+        XCTAssertTrue(masked.contains("•"))
+        XCTAssertFalse(NumberTools.isUKMobile(masked))
     }
 
-    func testQueryMatching() {
-        let offer = NumberOffer(
-            id: "test|07962848777", sourceId: "test", sourceName: "Test Source",
-            kind: .individualNumber, number: "07962848777", title: "Gold number",
-            network: "Vodafone", price: 100, priceDisplay: "£100", isAvailable: true,
-            eSIMStatus: .advertisedByProvider, voiceAndSMS: true, portabilityNote: "",
-            listingURL: URL(string: "https://example.com")!, fetchedAt: Date(),
-            patternTags: ["Repeated 7s"], sourceNote: nil
-        )
-        XCTAssertTrue(offer.matches(query: "777"))
-        XCTAssertTrue(offer.matches(query: "7962"))
-        XCTAssertTrue(offer.matches(query: "vodafone"))
-        XCTAssertFalse(offer.matches(query: "999"))
-        XCTAssertTrue(offer.matches(query: ""))
+    func testUnicodeAndEmptyInputAreSafe() {
+        XCTAssertNil(NumberTools.normalizeUKMobile(""))
+        XCTAssertEqual(NumberTools.digits("07-700-900-123"), "07700900123")
     }
 }

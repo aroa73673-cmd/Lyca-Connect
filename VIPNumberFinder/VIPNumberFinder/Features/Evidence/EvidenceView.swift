@@ -1,191 +1,208 @@
 import SwiftUI
 
-struct EvidenceView: View {
-    @State private var checks: [SourceCheck] = []
-    @State private var isChecking = false
+enum EvidenceFilter: String, CaseIterable, Identifiable, Hashable {
+    case all
+    case verifiedFree
+    case conditional
+    case unverified
+    case expired
+    case rejected
 
-    private let http = HTTPClient(session: HTTPClient.makeSession())
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .all: return "All states"
+        case .verifiedFree: return "Verified Free"
+        case .conditional: return "Conditional"
+        case .unverified: return "Unverified"
+        case .expired: return "Expired"
+        case .rejected: return "Rejected"
+        }
+    }
+
+    var status: VerificationStatus? {
+        switch self {
+        case .all: return nil
+        case .verifiedFree: return .verifiedFree
+        case .conditional: return .conditional
+        case .unverified: return .unverified
+        case .expired: return .expired
+        case .rejected: return .rejected
+        }
+    }
+}
+
+struct EvidenceView: View {
+    @EnvironmentObject private var repository: NumberOfferRepository
+    @State private var filter: EvidenceFilter = .all
+
+    private var filtered: [ProviderEvidence] {
+        guard let status = filter.status else { return repository.evidence }
+        return repository.evidence.filter { $0.status == status }
+    }
 
     var body: some View {
-        ZStack {
-            VNFBackground()
-            ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
-                    methodology
-                    liveProviders
-                    linkChecks
-                    notClaimed
-                }
-                .padding(16)
-                .padding(.bottom, 24)
-            }
-        }
-        .navigationTitle("Evidence & sources")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(VNFTheme.background, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
-    }
-
-    private var methodology: some View {
-        VNFCard {
-            VStack(alignment: .leading, spacing: 8) {
-                VNFSectionHeader(title: "Live-data methodology",
-                                 subtitle: "Registered \(ProviderRegistry.verifiedOn)")
-                bullet("Search-time queries only: every offer is fetched live from a provider's public inventory.")
-                bullet("No bundled inventory: deleting the cache cannot conjure a number; the app has no sample offers.")
-                bullet("Errors are shown, not hidden: a failed source is reported instead of replaced with stale data.")
-                bullet("Provider claims are labelled: eSIM and portability text is attributed to the provider.")
-                bullet("No payments and no accounts: checkout always happens on the provider's own website.")
-            }
-        }
-    }
-
-    private var liveProviders: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            VNFSectionHeader(title: "Provider register")
-            ForEach(ProviderRegistry.records) { provider in
-                VNFCard {
-                    VStack(alignment: .leading, spacing: 8) {
-                        HStack {
-                            Text(provider.name)
-                                .font(VNFTheme.heading(16))
-                                .foregroundStyle(VNFTheme.textPrimary)
-                            Spacer()
-                            VNFBadge(text: provider.liveInApp ? "Live in app" : "Guidance only",
-                                     tone: provider.liveInApp ? .live : .neutral)
-                        }
-                        Text(provider.tagline)
-                            .font(VNFTheme.body(12))
-                            .foregroundStyle(VNFTheme.textSecondary)
-                        Divider().overlay(Color.white.opacity(0.08))
-                        labelled("Network", provider.networkNote)
-                        labelled("eSIM", provider.esimNote)
-                        labelled("Portability", provider.portingNote)
-                        labelled("Evidence", provider.evidenceNote)
-                        HStack(spacing: 12) {
-                            Link("Provider site", destination: provider.website)
-                                .font(.system(size: 12, weight: .bold, design: .rounded))
-                                .foregroundStyle(VNFTheme.cyan)
-                            if let inventory = provider.inventoryURL {
-                                Link("Inventory", destination: inventory)
-                                    .font(.system(size: 12, weight: .bold, design: .rounded))
-                                    .foregroundStyle(VNFTheme.cyan)
-                            }
-                            Spacer()
-                            Text("Verified \(provider.verifiedOn)")
-                                .font(.system(size: 10, weight: .semibold, design: .monospaced))
-                                .foregroundStyle(VNFTheme.textMuted)
-                        }
+        ScrollView {
+            VStack(spacing: 14) {
+                summaryCard
+                filterRow
+                if filtered.isEmpty {
+                    VNFCard {
+                        VNFEmptyState(
+                            systemImage: "doc.text.magnifyingglass",
+                            title: "No evidence in this state",
+                            message: "Try another status filter. Only Verified Free can enter search results; every other state remains here for audit."
+                        )
+                    }
+                } else {
+                    ForEach(filtered) { evidence in
+                        evidenceCard(evidence)
                     }
                 }
+                policyCard
+            }
+            .padding(16)
+            .frame(maxWidth: 900)
+            .frame(maxWidth: .infinity)
+        }
+        .background(VNFBackground())
+        .navigationTitle("Provider evidence")
+        .navigationBarTitleDisplayMode(.inline)
+        .task {
+            if !repository.hasLoaded {
+                await repository.refresh()
             }
         }
     }
 
-    private var linkChecks: some View {
+    private var summaryCard: some View {
         VNFCard {
             VStack(alignment: .leading, spacing: 10) {
-                HStack {
-                    VNFSectionHeader(title: "Official-link checks")
-                    Spacer()
-                    Button {
-                        Task { await runChecks() }
-                    } label: {
-                        Text(isChecking ? "Checking…" : "Run checks")
-                            .font(.system(size: 12, weight: .bold, design: .rounded))
-                            .foregroundStyle(VNFTheme.cyan)
-                    }
-                    .disabled(isChecking)
-                }
-                Text("Optional reachability probe of official pages. Automated checks may be blocked by bot protection; that is reported, not treated as a failure of the provider.")
-                    .font(VNFTheme.body(11))
-                    .foregroundStyle(VNFTheme.textMuted)
-                if checks.isEmpty {
-                    Text("No checks run in this session.")
-                        .font(VNFTheme.body(12))
-                        .foregroundStyle(VNFTheme.textSecondary)
-                } else {
-                    ForEach(checks) { check in
-                        VStack(alignment: .leading, spacing: 3) {
-                            HStack(spacing: 6) {
-                                VNFStatusDot(color: check.reachable ? VNFTheme.green : VNFTheme.gold)
-                                Text(shortHost(check.url))
-                                    .font(.system(size: 12, weight: .semibold, design: .rounded))
-                                    .foregroundStyle(VNFTheme.textPrimary)
-                                Spacer()
-                                Text(check.checkedAt.formatted(date: .omitted, time: .shortened))
-                                    .font(.system(size: 10, design: .monospaced))
-                                    .foregroundStyle(VNFTheme.textMuted)
-                            }
-                            Text(check.message)
-                                .font(.system(size: 11))
-                                .foregroundStyle(VNFTheme.textSecondary)
-                            Link(check.url.absoluteString, destination: check.url)
-                                .font(.system(size: 10, design: .monospaced))
-                                .foregroundStyle(VNFTheme.cyan)
-                                .lineLimit(1)
-                        }
-                        .padding(.vertical, 4)
-                    }
-                }
-            }
-        }
-    }
-
-    private var notClaimed: some View {
-        VNFCard {
-            VStack(alignment: .leading, spacing: 8) {
-                Text("What this app does not claim")
-                    .font(VNFTheme.heading(16))
+                Text("Zero-cost evidence register")
+                    .font(VNFTheme.heading(18))
                     .foregroundStyle(VNFTheme.textPrimary)
-                bullet("It does not test SMS, voice or portability on any number.")
-                bullet("It does not guarantee stock, price, delivery or activation timelines.")
-                bullet("It does not represent any provider or take a commission.")
-                bullet("It does not install eSIMs or transfer numbers; Lyca and the selling provider do that.")
+                Text("Official provider terms are checked against zero-cost criteria. Rejected evidence stays visible so the decision can be audited.")
+                    .font(VNFTheme.body(13))
+                    .foregroundStyle(VNFTheme.textSecondary)
+                HStack(spacing: 8) {
+                    VNFBadge(text: "\(repository.providerCount) providers", tone: .source, systemImage: "building.2")
+                    VNFBadge(text: "\(repository.rejectedCount) rejected", tone: .danger, systemImage: "xmark.octagon")
+                    VNFBadge(text: "\(repository.conditionalCount) conditional", tone: .warn, systemImage: "questionmark.circle")
+                }
+                if let lastUpdated = repository.lastUpdated {
+                    Text("Register refreshed \(lastUpdated.formatted(date: .abbreviated, time: .shortened))")
+                        .font(VNFTheme.body(11))
+                        .foregroundStyle(VNFTheme.textMuted)
+                }
             }
         }
     }
 
-    private func bullet(_ text: String) -> some View {
-        HStack(alignment: .top, spacing: 8) {
-            Circle().fill(VNFTheme.cyan).frame(width: 5, height: 5).padding(.top, 6)
-            Text(text).font(VNFTheme.body(12)).foregroundStyle(VNFTheme.textSecondary)
+    private var filterRow: some View {
+        Picker("Evidence state", selection: $filter) {
+            ForEach(EvidenceFilter.allCases) { item in
+                Text(item.title).tag(item)
+            }
+        }
+        .pickerStyle(.menu)
+        .tint(VNFTheme.cyan)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityIdentifier("evidenceFilter")
+    }
+
+    private func evidenceCard(_ evidence: ProviderEvidence) -> some View {
+        VNFCard {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .top) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(evidence.provider)
+                            .font(VNFTheme.heading(17))
+                            .foregroundStyle(VNFTheme.textPrimary)
+                        Text(evidence.network)
+                            .font(VNFTheme.body(12))
+                            .foregroundStyle(VNFTheme.textSecondary)
+                    }
+                    Spacer()
+                    VNFStatusBadge(status: evidence.status)
+                }
+
+                Text(evidence.offerSummary)
+                    .font(VNFTheme.body(13))
+                    .foregroundStyle(VNFTheme.textPrimary)
+
+                Text(evidence.decisionReason)
+                    .font(VNFTheme.body(12))
+                    .foregroundStyle(VNFTheme.textSecondary)
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Official evidence note")
+                        .font(.system(size: 10, weight: .bold, design: .rounded))
+                        .foregroundStyle(VNFTheme.textMuted)
+                        .textCase(.uppercase)
+                    Text(evidence.evidenceQuote)
+                        .font(.system(size: 12, weight: .regular, design: .serif))
+                        .foregroundStyle(VNFTheme.textSecondary)
+                        .italic()
+                }
+                .padding(10)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.white.opacity(0.04))
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+
+                flagBadges(evidence)
+
+                ForEach(evidence.officialURLs, id: \.absoluteString) { url in
+                    Link(destination: url) {
+                        HStack(spacing: 6) {
+                            Image(systemName: "link")
+                            Text(url.host ?? "Official source").lineLimit(1)
+                            Image(systemName: "arrow.up.right")
+                        }
+                        .font(.system(size: 12, weight: .semibold, design: .rounded))
+                        .foregroundStyle(VNFTheme.cyan)
+                    }
+                }
+
+                Text("Checked \(evidence.checkedOn.formatted(date: .long, time: .omitted))")
+                    .font(VNFTheme.body(10))
+                    .foregroundStyle(VNFTheme.textMuted)
+            }
         }
     }
 
-    private func labelled(_ title: String, _ text: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(title)
-                .font(.system(size: 10, weight: .heavy, design: .rounded))
-                .foregroundStyle(VNFTheme.gold)
-            Text(text)
+    @ViewBuilder
+    private func flagBadges(_ evidence: ProviderEvidence) -> some View {
+        let flags: [(String, Bool, VNFBadgeTone)] = [
+            ("Top-up or plan required", evidence.requiresTopUpOrPlan, .danger),
+            ("Card details required", evidence.requiresCardDetails, .danger),
+            ("Trial only", evidence.trialOnly, .danger),
+            ("Eligibility restricted", evidence.eligibilityRestricted, .warn),
+            ("Public or shared", evidence.publicOrSharedNumber, .danger),
+            ("VoIP or temporary", evidence.voipOrTemporary, .danger)
+        ]
+        let active = flags.filter { $0.1 }
+        if active.isEmpty {
+            VNFBadge(text: "No exclusion flags", tone: .live, systemImage: "checkmark.circle")
+        } else {
+            VStack(alignment: .leading, spacing: 6) {
+                ForEach(active.indices, id: \.self) { index in
+                    VNFBadge(text: active[index].0, tone: active[index].2, systemImage: "exclamationmark.circle")
+                }
+            }
+        }
+    }
+
+    private var policyCard: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Evidence policy")
+                .font(VNFTheme.heading(15))
+                .foregroundStyle(VNFTheme.textPrimary)
+            Text("Summaries come from official provider terms and help pages. Reachability of a page is not proof that a particular number is available. Positive evidence expires after 30 days without a re-check.")
                 .font(VNFTheme.body(12))
                 .foregroundStyle(VNFTheme.textSecondary)
         }
-    }
-
-    private func shortHost(_ url: URL) -> String {
-        url.host?.replacingOccurrences(of: "www.", with: "") ?? url.absoluteString
-    }
-
-    private func runChecks() async {
-        isChecking = true
-        let urls = [
-            URL(string: "https://numbersmarket.co.uk")!,
-            URL(string: "https://goldnumbers4you.co.uk")!,
-            URL(string: "https://www.1pmobile.com/gold-numbers")!,
-            SupportLinks.ofcomSwitching,
-            SupportLinks.lycaPortInGuide,
-            SupportLinks.lycaESIM
-        ]
-        checks = await withTaskGroup(of: SourceCheck.self, returning: [SourceCheck].self) { group in
-            for url in urls {
-                group.addTask { await http.checkReachability(of: url) }
-            }
-            var results: [SourceCheck] = []
-            for await result in group { results.append(result) }
-            return results.sorted { $0.url.absoluteString < $1.url.absoluteString }
-        }
-        isChecking = false
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.top, 4)
     }
 }

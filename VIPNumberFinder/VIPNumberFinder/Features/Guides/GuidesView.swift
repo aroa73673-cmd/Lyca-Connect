@@ -1,151 +1,140 @@
 import SwiftUI
 
-struct GuideLink: Hashable {
-    let title: String
-    let url: URL
-}
-
-struct GuideSection: Hashable {
-    let heading: String
-    let bullets: [String]
-}
-
-struct Guide: Identifiable, Hashable {
-    let id: String
-    let title: String
-    let summary: String
-    let symbol: String
-    let sections: [GuideSection]
-    let links: [GuideLink]
-}
-
-enum GuideLibrary {
-    static let guides: [Guide] = [
+enum GuideCatalog {
+    static let all: [Guide] = [
         Guide(
-            id: "safe-buying",
-            title: "Buy a VIP number safely",
-            summary: "What to confirm on the provider's site before you pay.",
-            symbol: "checkmark.shield.fill",
+            id: "verification",
+            title: "How zero-cost verification works",
+            summary: "The five states, the eligibility gate, and why only Verified Free enters results.",
+            systemImage: "checkmark.shield",
             sections: [
-                GuideSection(heading: "Before paying", bullets: [
-                    "Open the exact listing from this app; the number, price and network must match what you saw.",
-                    "Confirm the number is still available. Marketplaces can sell a number once, and stock changes in minutes.",
-                    "Read the provider's delivery terms: physical SIM, eSIM, or a number transfer onto your network.",
-                    "Check whether the price is one-off or includes a required plan. The app shows the listing price only."
-                ]),
-                GuideSection(heading: "Questions worth asking the provider", bullets: [
-                    "Can this exact number be supplied as an eSIM?",
-                    "Which UK network issues the number, and can it be ported later with a PAC?",
-                    "What is the returns policy if the number cannot be activated?",
-                    "Are there monthly fees attached to keeping the number?"
-                ])
+                GuideSection(
+                    id: "states",
+                    heading: "Five honest states",
+                    body: "Verified Free means every check passed with current official evidence. Conditional means an eligibility rule still applies. Unverified means the evidence is incomplete or conflicting. Expired means the 30-day evidence window has passed. Rejected means official terms require payment or another exclusion applies."
+                ),
+                GuideSection(
+                    id: "gate",
+                    heading: "The gate runs in the data layer",
+                    body: "The eligibility engine checks cost, activation, card requirements, trial status, permanence and number type before an offer can reach the repository. The interface cannot promote an offer that the engine rejected."
+                ),
+                GuideSection(
+                    id: "listing",
+                    heading: "Only one state is listed",
+                    body: "Conditional, Unverified, Expired and Rejected offers are never mixed into search results. They remain visible only in the provider evidence register so the decision can be audited."
+                )
             ],
-            links: [GuideLink(title: "NumbersMarket", url: URL(string: "https://numbersmarket.co.uk/")!),
-                    GuideLink(title: "GoldNumbers4You", url: URL(string: "https://goldnumbers4you.co.uk/")!),
-                    GuideLink(title: "1pMobile Gold Numbers", url: URL(string: "https://www.1pmobile.com/gold-numbers")!)]
+            showsLycaHandoff: false
         ),
         Guide(
-            id: "pac-lyca",
-            title: "Move a saved number to Lyca",
-            summary: "Use a PAC to keep your VIP number when switching to Lyca Mobile.",
-            symbol: "arrow.triangle.swap",
+            id: "free-sim-reality",
+            title: "Why most free SIM offers fail",
+            summary: "A free plastic SIM is not the same as a free mobile number.",
+            systemImage: "simcard.2",
             sections: [
-                GuideSection(heading: "Get your PAC", bullets: [
-                    "Text PAC to 65075 from the number you want to keep. The reply is free and the code is valid for 30 days.",
-                    "Do not cancel your current contract before the port completes; a cancelled line cannot be ported.",
-                    "If your current plan is pay-as-you-go, make sure the SIM is still active and topped up as required."
-                ]),
-                GuideSection(heading: "Port into Lyca", bullets: [
-                    "Choose the Lyca plan you want and start the transfer through Lyca's official page.",
-                    "Enter the PAC exactly as provided, with the number in national format.",
-                    "Keep the old SIM inserted until the port date. Lyca will confirm when the switch happens.",
-                    "After the port, install Lyca's eSIM or use the physical SIM Lyca supplies."
-                ]),
-                GuideSection(heading: "If the port fails", bullets: [
-                    "Check that the name, number and PAC match your current account.",
-                    "An expired PAC (over 30 days) must be requested again.",
-                    "Contact Lyca support with the port reference before cancelling anything."
-                ])
+                GuideSection(
+                    id: "activation",
+                    heading: "Activation usually needs money",
+                    body: "A SIM can be posted at no charge while the number remains unusable until a top-up, bundle or monthly plan is paid. If activation requires a payment, the offer fails the zero-cost test."
+                ),
+                GuideSection(
+                    id: "card",
+                    heading: "Card details and trials",
+                    body: "Free trials commonly require card details and auto-renewal. A trial does not provide a permanent zero-cost number, so trial-only offers are rejected even when the first period costs nothing."
+                ),
+                GuideSection(
+                    id: "eligibility",
+                    heading: "Eligibility-restricted schemes",
+                    body: "Charity or social-tariff schemes can be genuinely free for eligible people, but they are conditional. They are recorded as Conditional and never presented as generally available inventory."
+                )
             ],
-            links: [GuideLink(title: "Ofcom: switching provider", url: SupportLinks.ofcomSwitching),
-                    GuideLink(title: "Lyca: transfer your number", url: SupportLinks.lycaPortInGuide),
-                    GuideLink(title: "Lyca: port-in form", url: SupportLinks.lycaPortInForm)]
+            showsLycaHandoff: false
         ),
         Guide(
-            id: "esim",
-            title: "eSIM activation explained",
-            summary: "How eSIM installation works on iPhone and what to verify first.",
-            symbol: "simcard.fill",
+            id: "lyca-porting",
+            title: "Port a number with Lyca Connect",
+            summary: "PAC basics, the replacement warning, and the handoff to the companion app.",
+            systemImage: "arrow.triangle.2.circlepath",
             sections: [
-                GuideSection(heading: "Check first", bullets: [
-                    "The app labels eSIM support exactly as the provider describes it. 'Advertised by provider' is not a guarantee for a specific number.",
-                    "Ask the provider to confirm eSIM availability for the exact VIP number before purchase.",
-                    "Make sure your iPhone is carrier-unlocked. A locked phone cannot install another network's eSIM."
-                ]),
-                GuideSection(heading: "Install", bullets: [
-                    "Request the eSIM from your network and follow their official activation instructions.",
-                    "On iPhone, open Settings > Cellular > Add eSIM and scan the provider's QR code or use their activation link.",
-                    "Label the line (for example 'VIP') and choose it for calls, SMS and data as needed.",
-                    "Keep your previous SIM active until the new number is confirmed working."
-                ]),
-                GuideSection(heading: "Lyca eSIM", bullets: [
-                    "Lyca publishes its own eSIM activation flow. Use it rather than third-party instructions.",
-                    "If the QR code expires, request a new eSIM from Lyca support; do not reuse an old code.",
-                    "This app links to Lyca's guidance and never installs or activates a SIM itself."
-                ])
+                GuideSection(
+                    id: "pac",
+                    heading: "Get a PAC first",
+                    body: "Text PAC to 65075 from the number you want to keep. The code is valid for 30 days. A PAC authorises a port; it does not guarantee that a particular number is available."
+                ),
+                GuideSection(
+                    id: "replace",
+                    heading: "Porting normally replaces a line",
+                    body: "If you port a number onto a Lyca line, the existing number on that line is normally replaced. Confirm your intention before starting and back up anything tied to the old number."
+                ),
+                GuideSection(
+                    id: "limits",
+                    heading: "No automatic action",
+                    body: "This app opens Lyca Connect but never submits a port or activates an eSIM. Complete the process directly with Lyca Mobile and verify the result in the Lyca app."
+                )
             ],
-            links: [GuideLink(title: "Lyca eSIM", url: SupportLinks.lycaESIM),
-                    GuideLink(title: "Lyca eSIM activation guide", url: SupportLinks.lycaESIMActivation)]
+            showsLycaHandoff: true
         ),
         Guide(
-            id: "verify-service",
-            title: "Verify SMS, voice and portability",
-            summary: "Provider claims versus checks you can perform yourself.",
-            symbol: "antenna.radiowaves.left.and.right",
+            id: "patterns",
+            title: "Patterns are not inventory",
+            summary: "Masked examples illustrate memorable shapes without inventing availability.",
+            systemImage: "textformat.abc",
             sections: [
-                GuideSection(heading: "What this app can verify", bullets: [
-                    "That the listing exists live in the provider's public inventory.",
-                    "The listing's published number, price, network and availability flag.",
-                    "The provider's own statements about eSIM and number portability."
-                ]),
-                GuideSection(heading: "What only the provider can verify", bullets: [
-                    "That the specific number can receive SMS and calls on their network.",
-                    "That the number can be ported out later, and any restrictions attached to it.",
-                    "That the number can be issued as an eSIM for your device.",
-                    "Delivery times and activation timelines."
-                ]),
-                GuideSection(heading: "Practical checks", bullets: [
-                    "Ask the provider for written confirmation that SMS and voice work on the number.",
-                    "Ask whether the number has any premium-rate or barred-call restrictions.",
-                    "After activation, test an inbound SMS, an outbound call and mobile data.",
-                    "Keep written evidence of the provider's claims in case of a dispute."
-                ])
+                GuideSection(
+                    id: "masked",
+                    heading: "Middle digits are always hidden",
+                    body: "Every pattern example on the Search screen is masked and labelled as a pattern example. It is not a real number, not a listing, and not evidence that such a number is available."
+                ),
+                GuideSection(
+                    id: "allocation",
+                    heading: "Allocations are not availability",
+                    body: "Ofcom numbering data shows which ranges are allocated to operators. It does not show whether an individual number is free, so the app never converts an allocation into an available listing."
+                )
             ],
-            links: [GuideLink(title: "Ofcom switching guidance", url: SupportLinks.ofcomSwitching)]
+            showsLycaHandoff: false
+        ),
+        Guide(
+            id: "shared-numbers",
+            title: "Avoid shared and temporary numbers",
+            summary: "Public SMS inboxes, VoIP aliases and recycled numbers create real risks.",
+            systemImage: "person.2.slash",
+            sections: [
+                GuideSection(
+                    id: "public",
+                    heading: "Public and shared numbers",
+                    body: "Public SMS receive sites and shared inboxes expose verification codes to other people. Numbers used by many people can break account recovery and privacy, so they are excluded."
+                ),
+                GuideSection(
+                    id: "voip",
+                    heading: "VoIP and temporary services",
+                    body: "Temporary, disposable, recycled or VoIP-only numbers are not permanent UK mobile numbers and are rejected by the eligibility engine."
+                )
+            ],
+            showsLycaHandoff: false
         ),
         Guide(
             id: "evidence",
-            title: "How sources are verified",
-            summary: "The methodology behind every live offer in this app.",
-            symbol: "doc.text.magnifyingglass",
+            title: "Evidence and freshness",
+            summary: "What counts as proof, how long it lasts, and what the app refuses to claim.",
+            systemImage: "doc.text.magnifyingglass",
             sections: [
-                GuideSection(heading: "Live sources only", bullets: [
-                    "Every result comes from a query made at search time against the provider's public site or public storefront API.",
-                    "No bundled sample inventory, placeholder numbers or invented prices are used anywhere.",
-                    "If a source fails, the app shows the error and does not substitute cached or fabricated results."
-                ]),
-                GuideSection(heading: "Source-by-source", bullets: [
-                    "NumbersMarket and GoldNumbers4You are Shopify storefronts; the app uses their public search suggest endpoint and follows each product link.",
-                    "1pMobile is searched through its official Gold Numbers form; the app parses only the returned official listings.",
-                    "Provider pages that block bots (HTTP 403) are reported honestly as blocked, with a browser link."
-                ]),
-                GuideSection(heading: "What is not claimed", bullets: [
-                    "The app does not test SMS, voice or portability itself.",
-                    "The app does not guarantee stock, price or delivery; those remain the provider's responsibility.",
-                    "The app has no partnership with the providers and does not process payments."
-                ])
+                GuideSection(
+                    id: "sources",
+                    heading: "Official sources only",
+                    body: "Evidence comes from official provider help, terms and offer pages. Quotes are summarised so the decision can be reproduced without scraping paid inventory or bypassing bot protection."
+                ),
+                GuideSection(
+                    id: "freshness",
+                    heading: "Thirty-day validity",
+                    body: "A positive or conditional claim expires after 30 days without re-checking. Stale evidence is shown as Expired and cannot qualify a number."
+                ),
+                GuideSection(
+                    id: "honesty",
+                    heading: "No invented availability",
+                    body: "If no provider passes, the results area stays empty and explains why. An empty result is the correct outcome when the evidence does not support a zero-cost number."
+                )
             ],
-            links: [GuideLink(title: "Ofcom: switching provider", url: SupportLinks.ofcomSwitching)]
+            showsLycaHandoff: false
         )
     ]
 }
@@ -153,71 +142,41 @@ enum GuideLibrary {
 struct GuidesView: View {
     var body: some View {
         NavigationStack {
-            ZStack {
-                VNFBackground()
-                ScrollView {
-                    VStack(spacing: 12) {
-                        ForEach(GuideLibrary.guides) { guide in
-                            NavigationLink {
-                                GuideDetailView(guide: guide)
-                            } label: {
-                                guideRow(guide)
+            ScrollView {
+                VStack(spacing: 12) {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: 12)], spacing: 12) {
+                        ForEach(GuideCatalog.all) { guide in
+                            NavigationLink(value: guide) {
+                                VNFCard {
+                                    VStack(alignment: .leading, spacing: 8) {
+                                        Image(systemName: guide.systemImage)
+                                            .font(.system(size: 22, weight: .semibold))
+                                            .foregroundStyle(VNFTheme.cyan)
+                                        Text(guide.title)
+                                            .font(VNFTheme.heading(17))
+                                            .foregroundStyle(VNFTheme.textPrimary)
+                                            .multilineTextAlignment(.leading)
+                                        Text(guide.summary)
+                                            .font(VNFTheme.body(12))
+                                            .foregroundStyle(VNFTheme.textSecondary)
+                                            .multilineTextAlignment(.leading)
+                                    }
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                }
                             }
                             .buttonStyle(.plain)
                         }
-                        VNFCard {
-                            Link(destination: SupportLinks.ofcomSwitching) {
-                                HStack {
-                                    Image(systemName: "building.columns.fill")
-                                        .foregroundStyle(VNFTheme.gold)
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text("Ofcom switching guidance")
-                                            .font(.system(size: 14, weight: .bold, design: .rounded))
-                                            .foregroundStyle(VNFTheme.textPrimary)
-                                        Text("Official UK rules for keeping your number.")
-                                            .font(VNFTheme.body(12))
-                                            .foregroundStyle(VNFTheme.textSecondary)
-                                    }
-                                    Spacer()
-                                    Image(systemName: "arrow.up.right")
-                                        .foregroundStyle(VNFTheme.cyan)
-                                }
-                            }
-                        }
                     }
-                    .padding(16)
-                    .padding(.bottom, 24)
                 }
+                .padding(16)
+                .frame(maxWidth: 900)
+                .frame(maxWidth: .infinity)
             }
+            .background(VNFBackground())
             .navigationTitle("Guides")
-            .toolbarBackground(VNFTheme.background, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
-        }
-    }
-
-    private func guideRow(_ guide: Guide) -> some View {
-        VNFCard {
-            HStack(alignment: .top, spacing: 12) {
-                Image(systemName: guide.symbol)
-                    .font(.system(size: 22, weight: .semibold))
-                    .foregroundStyle(VNFTheme.cyan)
-                    .frame(width: 34, height: 34)
-                    .background(VNFTheme.cyan.opacity(0.12))
-                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(guide.title)
-                        .font(VNFTheme.heading(16))
-                        .foregroundStyle(VNFTheme.textPrimary)
-                        .multilineTextAlignment(.leading)
-                    Text(guide.summary)
-                        .font(VNFTheme.body(12))
-                        .foregroundStyle(VNFTheme.textSecondary)
-                        .multilineTextAlignment(.leading)
-                }
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 11, weight: .bold))
-                    .foregroundStyle(VNFTheme.textMuted)
+            .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(for: Guide.self) { guide in
+                GuideDetailView(guide: guide)
             }
         }
     }

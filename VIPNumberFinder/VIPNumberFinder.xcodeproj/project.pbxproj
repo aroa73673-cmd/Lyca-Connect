@@ -10,30 +10,33 @@
 		28906D2764836C63FE96D2C3 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20135D3C6E7A11B4A486BFF7 /* RootTabView.swift */; };
 		E6321384E37EC90AA5C526B3 /* VIPNumberFinderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EDF1755A356D3429AA9A8D2 /* VIPNumberFinderApp.swift */; };
 		8B24AFB7C18A279D47A57A61 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04A285C044E17D19524C6812 /* Models.swift */; };
-		18001FA2B56A2FBED26B6150 /* HTTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90A0C02F9DC7824AA10BBFB9 /* HTTPClient.swift */; };
 		E2AC193C5D71D6F5E0AB4EC6 /* NumberTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1476DF584DF15205B2055368 /* NumberTools.swift */; };
 		6DBD066D49FD53464313E879 /* AppStores.swift in Sources */ = {isa = PBXBuildFile; fileRef = 208B3896E3BE86F0D79DAE07 /* AppStores.swift */; };
-		B925832B7609236B1B5E3515 /* NumberSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F62A6FAA5BFD54C034720DD /* NumberSource.swift */; };
-		95B17200DA11BAC40495BD43 /* OnePMobileSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 693B280FA9262B02918AF6E2 /* OnePMobileSource.swift */; };
-		3B9E46579C90432235AB8F0B /* ProviderRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA9B851581F457C37A73A271 /* ProviderRegistry.swift */; };
-		729ED4F998073FE4878D6E1C /* ShopifySource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83800725CBBF008F62CB281C /* ShopifySource.swift */; };
-		69F0C9416323C8A81D0F1E70 /* VIPSearchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81D302B102D9AA32A22DEF39 /* VIPSearchService.swift */; };
+		D1257CB107EF1A01226D87A8 /* LycaHandoffCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7144EEB3CA5C636FA0AA113 /* LycaHandoffCoordinator.swift */; };
+		C946EFCAAE949BEEE211EF5F /* NumberDiscoveryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0087B493EC439ADCF5135806 /* NumberDiscoveryService.swift */; };
+		890D1D51797D725468794722 /* NumberOfferRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 285003E2B0B8B1808A0022D2 /* NumberOfferRepository.swift */; };
+		D1268A265F0191667A6D269C /* NumberPatternEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD3F7028653AF5E87E65F864 /* NumberPatternEngine.swift */; };
+		272BB14C295B0D1E123DE38D /* ProviderEvidenceRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56E07221195FCF7BA7A354EE /* ProviderEvidenceRepository.swift */; };
+		2229529B672B21761F370C93 /* ProviderVerificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD19F0F30666102A38BD654F /* ProviderVerificationService.swift */; };
+		0371E60AD298538D057692E6 /* ZeroCostEligibilityEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21058EB45350A205F32780C1 /* ZeroCostEligibilityEngine.swift */; };
 		E5DFD12C611D3A9AAA7C2629 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B691CF39AF766C58CFF7BA7 /* Components.swift */; };
 		934FD12BA8B676A0C6856ABB /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 380484605F511ABC8880E780 /* Theme.swift */; };
-		2AEEA303259B34FB829B33AE /* OfferDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3EECB0CB20A0BAA382320D5 /* OfferDetailView.swift */; };
+		B1802B7DBF31AE8A685E1B7E /* NumberDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A44382F16A9025A197446BF /* NumberDetailView.swift */; };
 		E2E7A494756ADEC69C448085 /* EvidenceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC4272F463C3DDEA9CFF3C17 /* EvidenceView.swift */; };
 		787537EE2D12F59CAB1A55E4 /* GuideDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2C74DA1D956F30B3EF69925 /* GuideDetailView.swift */; };
 		258DD6EB8DE261D3282EAE46 /* GuidesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1D66457C954434BAAE8A6B9 /* GuidesView.swift */; };
 		003957F89CB2EFD74500C39B /* SavedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 625B4DB305A0DA39C4450EE1 /* SavedView.swift */; };
-		B30F5DC96A38A68C4DB9ED9A /* FilterSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 211FB6925EBDC45C2F7CF1C6 /* FilterSheet.swift */; };
 		07FEFA11F794CE39EF20EC3F /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5031C9F67DDA843FB547ADEE /* SearchView.swift */; };
+		8CC77CF29BABB82495D78F9C /* SearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADEE1F8DA30EE20802D4E1A8 /* SearchViewModel.swift */; };
 		412250C3CB045E009AA91F78 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15378E6DD3ED16F1BAF66F0C /* SettingsView.swift */; };
+		C1483986D410615E618F7771 /* LycaHandoffTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C69731842F820A73D13C655B /* LycaHandoffTests.swift */; };
+		B3F561FB7D657171CF3FE7FD /* NumberPatternEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D08CC8FF8DBFAAF59B16BDE /* NumberPatternEngineTests.swift */; };
 		6FDF74F3D265D6B236B059F5 /* NumberToolsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E71FCA96C12739A2171743C2 /* NumberToolsTests.swift */; };
-		9D957AB6025ECCB794F308AF /* OnePMobileParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA775F4BF3EE076B06805E52 /* OnePMobileParserTests.swift */; };
-		541B5F868D6AF832EA8CA7F6 /* RegistryAndServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC5D34A7514CF5BDF80D4320 /* RegistryAndServiceTests.swift */; };
-		27124B2C5085B5DBD3C81ECD /* SearchFilterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAE9A09AB41237C5F78FFBD9 /* SearchFilterTests.swift */; };
-		14A536858DA2AE219ADA4A4B /* ShopifyParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40055AF622A59141D9B2C63C /* ShopifyParserTests.swift */; };
+		1F3BC87DED315265E39FC842 /* ProviderVerificationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CD854BF0154335E4C256811 /* ProviderVerificationTests.swift */; };
+		744D0A46D143D38DC1275AA9 /* RepositoryRegressionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B368E10355B339B309FCFF59 /* RepositoryRegressionTests.swift */; };
 		091309354AB9BC019779E2DD /* StoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0E0FB16C38E5B105E78670E /* StoreTests.swift */; };
+		7B73D629FFE31189D8422EB5 /* TestFixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C8C712B4CE569B5685E2EA4 /* TestFixtures.swift */; };
+		47CE22BAE8883AEE19A40603 /* ZeroCostEligibilityEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C35D645F728798E098FF0FD /* ZeroCostEligibilityEngineTests.swift */; };
 		F843AB3C32EF89E4A08F8373 /* VIPNumberFinderUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6014AA3B1A034B6B74D7D523 /* VIPNumberFinderUITests.swift */; };
 		1B01DFEF0331ABCE5DF57FAA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 033662F3EA2210973848F504 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
@@ -59,30 +62,33 @@
 		20135D3C6E7A11B4A486BFF7 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
 		8EDF1755A356D3429AA9A8D2 /* VIPNumberFinderApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VIPNumberFinderApp.swift; sourceTree = "<group>"; };
 		04A285C044E17D19524C6812 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
-		90A0C02F9DC7824AA10BBFB9 /* HTTPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPClient.swift; sourceTree = "<group>"; };
 		1476DF584DF15205B2055368 /* NumberTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberTools.swift; sourceTree = "<group>"; };
 		208B3896E3BE86F0D79DAE07 /* AppStores.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStores.swift; sourceTree = "<group>"; };
-		2F62A6FAA5BFD54C034720DD /* NumberSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberSource.swift; sourceTree = "<group>"; };
-		693B280FA9262B02918AF6E2 /* OnePMobileSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnePMobileSource.swift; sourceTree = "<group>"; };
-		EA9B851581F457C37A73A271 /* ProviderRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderRegistry.swift; sourceTree = "<group>"; };
-		83800725CBBF008F62CB281C /* ShopifySource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShopifySource.swift; sourceTree = "<group>"; };
-		81D302B102D9AA32A22DEF39 /* VIPSearchService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VIPSearchService.swift; sourceTree = "<group>"; };
+		C7144EEB3CA5C636FA0AA113 /* LycaHandoffCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LycaHandoffCoordinator.swift; sourceTree = "<group>"; };
+		0087B493EC439ADCF5135806 /* NumberDiscoveryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberDiscoveryService.swift; sourceTree = "<group>"; };
+		285003E2B0B8B1808A0022D2 /* NumberOfferRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberOfferRepository.swift; sourceTree = "<group>"; };
+		DD3F7028653AF5E87E65F864 /* NumberPatternEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberPatternEngine.swift; sourceTree = "<group>"; };
+		56E07221195FCF7BA7A354EE /* ProviderEvidenceRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderEvidenceRepository.swift; sourceTree = "<group>"; };
+		DD19F0F30666102A38BD654F /* ProviderVerificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderVerificationService.swift; sourceTree = "<group>"; };
+		21058EB45350A205F32780C1 /* ZeroCostEligibilityEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZeroCostEligibilityEngine.swift; sourceTree = "<group>"; };
 		7B691CF39AF766C58CFF7BA7 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		380484605F511ABC8880E780 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
-		B3EECB0CB20A0BAA382320D5 /* OfferDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfferDetailView.swift; sourceTree = "<group>"; };
+		6A44382F16A9025A197446BF /* NumberDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberDetailView.swift; sourceTree = "<group>"; };
 		EC4272F463C3DDEA9CFF3C17 /* EvidenceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvidenceView.swift; sourceTree = "<group>"; };
 		D2C74DA1D956F30B3EF69925 /* GuideDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideDetailView.swift; sourceTree = "<group>"; };
 		D1D66457C954434BAAE8A6B9 /* GuidesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuidesView.swift; sourceTree = "<group>"; };
 		625B4DB305A0DA39C4450EE1 /* SavedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedView.swift; sourceTree = "<group>"; };
-		211FB6925EBDC45C2F7CF1C6 /* FilterSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterSheet.swift; sourceTree = "<group>"; };
 		5031C9F67DDA843FB547ADEE /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
+		ADEE1F8DA30EE20802D4E1A8 /* SearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewModel.swift; sourceTree = "<group>"; };
 		15378E6DD3ED16F1BAF66F0C /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		C69731842F820A73D13C655B /* LycaHandoffTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LycaHandoffTests.swift; sourceTree = "<group>"; };
+		8D08CC8FF8DBFAAF59B16BDE /* NumberPatternEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberPatternEngineTests.swift; sourceTree = "<group>"; };
 		E71FCA96C12739A2171743C2 /* NumberToolsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberToolsTests.swift; sourceTree = "<group>"; };
-		FA775F4BF3EE076B06805E52 /* OnePMobileParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnePMobileParserTests.swift; sourceTree = "<group>"; };
-		CC5D34A7514CF5BDF80D4320 /* RegistryAndServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegistryAndServiceTests.swift; sourceTree = "<group>"; };
-		AAE9A09AB41237C5F78FFBD9 /* SearchFilterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchFilterTests.swift; sourceTree = "<group>"; };
-		40055AF622A59141D9B2C63C /* ShopifyParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShopifyParserTests.swift; sourceTree = "<group>"; };
+		2CD854BF0154335E4C256811 /* ProviderVerificationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderVerificationTests.swift; sourceTree = "<group>"; };
+		B368E10355B339B309FCFF59 /* RepositoryRegressionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepositoryRegressionTests.swift; sourceTree = "<group>"; };
 		B0E0FB16C38E5B105E78670E /* StoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreTests.swift; sourceTree = "<group>"; };
+		9C8C712B4CE569B5685E2EA4 /* TestFixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestFixtures.swift; sourceTree = "<group>"; };
+		5C35D645F728798E098FF0FD /* ZeroCostEligibilityEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZeroCostEligibilityEngineTests.swift; sourceTree = "<group>"; };
 		6014AA3B1A034B6B74D7D523 /* VIPNumberFinderUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VIPNumberFinderUITests.swift; sourceTree = "<group>"; };
 		033662F3EA2210973848F504 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		E158D02CE79F8369C59815B0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -151,22 +157,12 @@
 		01635B68E9C15E2167662873 /* Core */ = {
 			isa = PBXGroup;
 			children = (
-				A61579471B819ECA525C2E71 /* Networking */,
 				862AF547C74DA67D7994003C /* Persistence */,
-				C7D0A0A38DC0F171F3BD4C1F /* Sources */,
+				932F72BD5590EF08456453C3 /* Services */,
 				04A285C044E17D19524C6812 /* Models.swift */,
 				1476DF584DF15205B2055368 /* NumberTools.swift */,
-				81D302B102D9AA32A22DEF39 /* VIPSearchService.swift */,
 			);
 			path = Core;
-			sourceTree = "<group>";
-		};
-		A61579471B819ECA525C2E71 /* Networking */ = {
-			isa = PBXGroup;
-			children = (
-				90A0C02F9DC7824AA10BBFB9 /* HTTPClient.swift */,
-			);
-			path = Networking;
 			sourceTree = "<group>";
 		};
 		862AF547C74DA67D7994003C /* Persistence */ = {
@@ -177,15 +173,18 @@
 			path = Persistence;
 			sourceTree = "<group>";
 		};
-		C7D0A0A38DC0F171F3BD4C1F /* Sources */ = {
+		932F72BD5590EF08456453C3 /* Services */ = {
 			isa = PBXGroup;
 			children = (
-				2F62A6FAA5BFD54C034720DD /* NumberSource.swift */,
-				693B280FA9262B02918AF6E2 /* OnePMobileSource.swift */,
-				EA9B851581F457C37A73A271 /* ProviderRegistry.swift */,
-				83800725CBBF008F62CB281C /* ShopifySource.swift */,
+				C7144EEB3CA5C636FA0AA113 /* LycaHandoffCoordinator.swift */,
+				0087B493EC439ADCF5135806 /* NumberDiscoveryService.swift */,
+				285003E2B0B8B1808A0022D2 /* NumberOfferRepository.swift */,
+				DD3F7028653AF5E87E65F864 /* NumberPatternEngine.swift */,
+				56E07221195FCF7BA7A354EE /* ProviderEvidenceRepository.swift */,
+				DD19F0F30666102A38BD654F /* ProviderVerificationService.swift */,
+				21058EB45350A205F32780C1 /* ZeroCostEligibilityEngine.swift */,
 			);
-			path = Sources;
+			path = Services;
 			sourceTree = "<group>";
 		};
 		53C5A70432A1C83CDBF87EC7 /* DesignSystem */ = {
@@ -213,7 +212,7 @@
 		F14EBB9CE8FC277227828245 /* Details */ = {
 			isa = PBXGroup;
 			children = (
-				B3EECB0CB20A0BAA382320D5 /* OfferDetailView.swift */,
+				6A44382F16A9025A197446BF /* NumberDetailView.swift */,
 			);
 			path = Details;
 			sourceTree = "<group>";
@@ -246,8 +245,8 @@
 		8476FF0824BCE95C1E1C1E60 /* Search */ = {
 			isa = PBXGroup;
 			children = (
-				211FB6925EBDC45C2F7CF1C6 /* FilterSheet.swift */,
 				5031C9F67DDA843FB547ADEE /* SearchView.swift */,
+				ADEE1F8DA30EE20802D4E1A8 /* SearchViewModel.swift */,
 			);
 			path = Search;
 			sourceTree = "<group>";
@@ -271,12 +270,14 @@
 		3E004DD2F5A7CF7CA5CA1471 /* VIPNumberFinderTests */ = {
 			isa = PBXGroup;
 			children = (
+				C69731842F820A73D13C655B /* LycaHandoffTests.swift */,
+				8D08CC8FF8DBFAAF59B16BDE /* NumberPatternEngineTests.swift */,
 				E71FCA96C12739A2171743C2 /* NumberToolsTests.swift */,
-				FA775F4BF3EE076B06805E52 /* OnePMobileParserTests.swift */,
-				CC5D34A7514CF5BDF80D4320 /* RegistryAndServiceTests.swift */,
-				AAE9A09AB41237C5F78FFBD9 /* SearchFilterTests.swift */,
-				40055AF622A59141D9B2C63C /* ShopifyParserTests.swift */,
+				2CD854BF0154335E4C256811 /* ProviderVerificationTests.swift */,
+				B368E10355B339B309FCFF59 /* RepositoryRegressionTests.swift */,
 				B0E0FB16C38E5B105E78670E /* StoreTests.swift */,
+				9C8C712B4CE569B5685E2EA4 /* TestFixtures.swift */,
+				5C35D645F728798E098FF0FD /* ZeroCostEligibilityEngineTests.swift */,
 			);
 			path = VIPNumberFinderTests;
 			sourceTree = "<group>";
@@ -430,23 +431,24 @@
 				28906D2764836C63FE96D2C3 /* RootTabView.swift in Sources */,
 				E6321384E37EC90AA5C526B3 /* VIPNumberFinderApp.swift in Sources */,
 				8B24AFB7C18A279D47A57A61 /* Models.swift in Sources */,
-				18001FA2B56A2FBED26B6150 /* HTTPClient.swift in Sources */,
 				E2AC193C5D71D6F5E0AB4EC6 /* NumberTools.swift in Sources */,
 				6DBD066D49FD53464313E879 /* AppStores.swift in Sources */,
-				B925832B7609236B1B5E3515 /* NumberSource.swift in Sources */,
-				95B17200DA11BAC40495BD43 /* OnePMobileSource.swift in Sources */,
-				3B9E46579C90432235AB8F0B /* ProviderRegistry.swift in Sources */,
-				729ED4F998073FE4878D6E1C /* ShopifySource.swift in Sources */,
-				69F0C9416323C8A81D0F1E70 /* VIPSearchService.swift in Sources */,
+				D1257CB107EF1A01226D87A8 /* LycaHandoffCoordinator.swift in Sources */,
+				C946EFCAAE949BEEE211EF5F /* NumberDiscoveryService.swift in Sources */,
+				890D1D51797D725468794722 /* NumberOfferRepository.swift in Sources */,
+				D1268A265F0191667A6D269C /* NumberPatternEngine.swift in Sources */,
+				272BB14C295B0D1E123DE38D /* ProviderEvidenceRepository.swift in Sources */,
+				2229529B672B21761F370C93 /* ProviderVerificationService.swift in Sources */,
+				0371E60AD298538D057692E6 /* ZeroCostEligibilityEngine.swift in Sources */,
 				E5DFD12C611D3A9AAA7C2629 /* Components.swift in Sources */,
 				934FD12BA8B676A0C6856ABB /* Theme.swift in Sources */,
-				2AEEA303259B34FB829B33AE /* OfferDetailView.swift in Sources */,
+				B1802B7DBF31AE8A685E1B7E /* NumberDetailView.swift in Sources */,
 				E2E7A494756ADEC69C448085 /* EvidenceView.swift in Sources */,
 				787537EE2D12F59CAB1A55E4 /* GuideDetailView.swift in Sources */,
 				258DD6EB8DE261D3282EAE46 /* GuidesView.swift in Sources */,
 				003957F89CB2EFD74500C39B /* SavedView.swift in Sources */,
-				B30F5DC96A38A68C4DB9ED9A /* FilterSheet.swift in Sources */,
 				07FEFA11F794CE39EF20EC3F /* SearchView.swift in Sources */,
+				8CC77CF29BABB82495D78F9C /* SearchViewModel.swift in Sources */,
 				412250C3CB045E009AA91F78 /* SettingsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -455,12 +457,14 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C1483986D410615E618F7771 /* LycaHandoffTests.swift in Sources */,
+				B3F561FB7D657171CF3FE7FD /* NumberPatternEngineTests.swift in Sources */,
 				6FDF74F3D265D6B236B059F5 /* NumberToolsTests.swift in Sources */,
-				9D957AB6025ECCB794F308AF /* OnePMobileParserTests.swift in Sources */,
-				541B5F868D6AF832EA8CA7F6 /* RegistryAndServiceTests.swift in Sources */,
-				27124B2C5085B5DBD3C81ECD /* SearchFilterTests.swift in Sources */,
-				14A536858DA2AE219ADA4A4B /* ShopifyParserTests.swift in Sources */,
+				1F3BC87DED315265E39FC842 /* ProviderVerificationTests.swift in Sources */,
+				744D0A46D143D38DC1275AA9 /* RepositoryRegressionTests.swift in Sources */,
 				091309354AB9BC019779E2DD /* StoreTests.swift in Sources */,
+				7B73D629FFE31189D8422EB5 /* TestFixtures.swift in Sources */,
+				47CE22BAE8883AEE19A40603 /* ZeroCostEligibilityEngineTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -545,7 +549,7 @@
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
 		};
@@ -601,7 +605,7 @@
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
@@ -624,8 +628,8 @@
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -647,8 +651,8 @@
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
@@ -663,8 +667,8 @@
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.aroa73673.vipnumberfinder.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/VIPNumberFinder.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/VIPNumberFinder";
 			};
 			name = Debug;
@@ -680,8 +684,8 @@
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.aroa73673.vipnumberfinder.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/VIPNumberFinder.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/VIPNumberFinder";
 			};
 			name = Release;
@@ -696,8 +700,8 @@
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.aroa73673.vipnumberfinder.uitests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = VIPNumberFinder;
 			};
 			name = Debug;
@@ -712,8 +716,8 @@
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.aroa73673.vipnumberfinder.uitests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = VIPNumberFinder;
 			};
 			name = Release;

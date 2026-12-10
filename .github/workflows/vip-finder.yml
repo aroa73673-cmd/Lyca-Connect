@@ -30,7 +30,7 @@ jobs:
           if [ -n "$NEWEST" ]; then sudo xcode-select -s "$NEWEST"; fi
           xcodebuild -version
 
-      - name: Verify signing-safe project configuration
+      - name: Verify signing-safe, Swift 6, iPad and zero-cost-only configuration
         working-directory: VIPNumberFinder
         run: |
           set -e
@@ -43,7 +43,19 @@ jobs:
           p = plistlib.load(open("VIPNumberFinder/Info.plist", "rb"))
           assert p["CFBundleIdentifier"] == "$(PRODUCT_BUNDLE_IDENTIFIER)", p["CFBundleIdentifier"]
           assert p["UIRequiredDeviceCapabilities"] == ["arm64"], p["UIRequiredDeviceCapabilities"]
-          assert p["UISupportedInterfaceOrientations"] == ["UIInterfaceOrientationPortrait"]
+          phone = [
+              "UIInterfaceOrientationPortrait",
+              "UIInterfaceOrientationLandscapeLeft",
+              "UIInterfaceOrientationLandscapeRight",
+          ]
+          pad = [
+              "UIInterfaceOrientationPortrait",
+              "UIInterfaceOrientationPortraitUpsideDown",
+              "UIInterfaceOrientationLandscapeLeft",
+              "UIInterfaceOrientationLandscapeRight",
+          ]
+          assert p["UISupportedInterfaceOrientations"] == phone, p["UISupportedInterfaceOrientations"]
+          assert p["UISupportedInterfaceOrientations~ipad"] == pad, p["UISupportedInterfaceOrientations~ipad"]
           assert "lycaconnect" in p["LSApplicationQueriesSchemes"]
           print("Info.plist assertions passed")
           PY
@@ -54,9 +66,24 @@ jobs:
           ! grep -q 'DEVELOPMENT_TEAM' "$pbx"
           ! grep -q 'PROVISIONING_PROFILE' "$pbx"
           grep -q 'PRODUCT_BUNDLE_IDENTIFIER = com.aroa73673.vipnumberfinder;' "$pbx"
-          grep -q 'TARGETED_DEVICE_FAMILY = 1;' "$pbx"
+          test "$(grep -c 'SWIFT_VERSION = 6.0;' "$pbx")" -ge 6
+          grep -q 'TARGETED_DEVICE_FAMILY = "1,2";' "$pbx"
           grep -q 'IPHONEOS_DEPLOYMENT_TARGET = 17.0;' "$pbx"
-          echo "Signing-safe configuration assertions passed."
+          echo "Signing-safe, Swift 6 and iPad assertions passed."
+
+          echo "--- zero-cost content audit ---"
+          if grep -RIn '£' VIPNumberFinder VIPNumberFinderTests --include='*.swift' --include='*.plist'; then
+            echo "ERROR: monetary symbol found in app or test sources"; exit 1
+          fi
+          if grep -RIniE '\bprice(s|d)?\b|pricing|checkout|basket' VIPNumberFinder VIPNumberFinderTests --include='*.swift' --include='*.plist'; then
+            echo "ERROR: commerce/price vocabulary found in app or test sources"; exit 1
+          fi
+          if grep -RIniE 'numbersmarket|goldnumbers4you|1pmobile|shopify' . --include='*.swift' --include='*.plist' --include='*.md'; then
+            echo "ERROR: paid marketplace provider references found"; exit 1
+          fi
+          grep -q 'Only Verified Free is listed' VIPNumberFinder/Features/Search/SearchView.swift
+          grep -q 'No verified-free numbers right now' VIPNumberFinder/Features/Search/SearchView.swift
+          echo "Zero-cost content assertions passed."
 
       - name: Pick an available iPhone simulator
         id: simulator

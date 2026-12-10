@@ -1,74 +1,76 @@
 # Signing guide — VIP Number Finder
 
-The project is deliberately prepared so you can sign it with **your own Apple ID** without editing code or sharing credentials. The repository contains no certificates, provisioning profiles, team IDs or tokens.
+This project is delivered **unsigned** so it can be signed with your own Apple developer account. No development team, provisioning profile or signing certificate is stored in the repository.
 
-- Bundle ID (app): `com.aroa73673.vipnumberfinder`
-- Bundle ID (tests): `com.aroa73673.vipnumberfinder.tests`
-- Bundle ID (UI tests): `com.aroa73673.vipnumberfinder.uitests`
-- Signing style: **Automatic** on every target
-- Entitlements: none (no App Groups, push, or capabilities)
-- Team: intentionally **not** pinned
+## Delivered artifact
 
-## Option A — Run on your iPhone from Xcode (recommended)
+- Xcode project: `VIPNumberFinder.xcodeproj`
+- Scheme: `VIPNumberFinder`
+- Bundle identifier: `com.aroa73673.vipnumberfinder`
+- Unsigned IPA: produced by CI as `VIPNumberFinder-unsigned.ipa`
+- Device family: iPhone and iPad (`1,2`)
+- Swift language mode: 6.0
+- Deployment target: iOS 17.0
 
-1. Install the latest Xcode from the Mac App Store and open `VIPNumberFinder/VIPNumberFinder.xcodeproj`.
-2. Select the project in the navigator, then the **VIPNumberFinder** target → **Signing & Capabilities**.
-3. Tick **Automatically manage signing**, choose your **Team** (a free Apple ID works), and confirm the bundle identifier.
-   - If `com.aroa73673.vipnumberfinder` is already taken, change it to something unique such as `com.yourname.vipnumberfinder`.
-   - Repeat for the two test targets so their bundle IDs stay unique (for example add `.tests`, `.uitests`).
-4. Connect your iPhone, enable **Developer Mode** (Settings → Privacy & Security → Developer Mode), and trust the Mac when prompted.
-5. Select your iPhone as the run destination and press **Run**.
-6. First launch on the phone: Settings → General → VPN & Device Management → trust your developer certificate.
+## Sign with Xcode
 
-Free Apple ID notes: the app expires after 7 days and must be re-signed; up to 3 apps can be sideloaded per device. A paid Apple Developer account extends this to 1 year and unlocks TestFlight/App Store distribution.
+1. Open `VIPNumberFinder/VIPNumberFinder.xcodeproj`.
+2. Select the **VIPNumberFinder** target, then **Signing & Capabilities**.
+3. Enable **Automatically manage signing**.
+4. Choose your Apple ID team.
+5. If the bundle identifier is already registered, replace `com.aroa73673.vipnumberfinder` with a unique identifier of your own. The test targets use related identifiers and must be updated consistently.
+6. Connect an iPhone or iPad running iOS 17 or later and run.
 
-## Option B — Sign the CI unsigned IPA
+The repository settings intentionally contain:
 
-The workflow artifact `VIPNumberFinder-unsigned-ipa` contains `VIPNumberFinder-unsigned.ipa` (unsigned). It **cannot** be installed as-is. Sign it using one of:
+- `CODE_SIGN_STYLE = Automatic`
+- no `DEVELOPMENT_TEAM`
+- no `CODE_SIGN_IDENTITY`
+- no `PROVISIONING_PROFILE`
+- no entitlements file
 
-- **Sideloadly / AltStore** with your Apple ID on Windows or macOS.
-- **Apple Configurator** or Xcode's **Devices and Simulators** window with a development-signed build.
-- Your own `codesign` + provisioning profile, if you have a paid developer account.
+CI asserts these properties before building.
 
-Verify what you downloaded:
+## Sign with a provisioning profile manually
 
-```bash
-shasum -a 256 VIPNumberFinder-unsigned.ipa
-unzip -l VIPNumberFinder-unsigned.ipa | head
-codesign -dv Payload/VIPNumberFinder.app 2>&1 || echo "unsigned (expected)"
-```
+If you prefer manual signing:
 
-## Option C — Archive and distribute with a paid account
+1. Create an App ID matching your bundle identifier.
+2. Create an iOS development or distribution provisioning profile.
+3. Set the signing certificate and profile in Xcode or `xcodebuild`.
+4. Build for the device and export an IPA or upload to App Store Connect.
 
-1. Select **Any iOS Device (arm64)** as the destination.
-2. Product → Archive.
-3. In Organizer choose **Distribute App** → Development or Ad Hoc (register devices) or App Store Connect.
-4. Xcode manages certificates and profiles automatically.
+Do not commit certificates, provisioning profiles or private keys.
 
-## Verify the signing configuration
+## Build and test locally
 
 ```bash
 cd VIPNumberFinder
-xcodebuild -showBuildSettings -project VIPNumberFinder.xcodeproj -scheme VIPNumberFinder \
-  | grep -E "CODE_SIGN_STYLE|PRODUCT_BUNDLE_IDENTIFIER|DEVELOPMENT_TEAM"
-grep -c "CODE_SIGN_STYLE = Automatic;" VIPNumberFinder.xcodeproj/project.pbxproj   # 6
-grep -n "CODE_SIGN_IDENTITY\|CODE_SIGN_ENTITLEMENTS\|DEVELOPMENT_TEAM" VIPNumberFinder.xcodeproj/project.pbxproj || echo "none — good"
+python3 tools/generate_xcodeproj.py
+xcodebuild -project VIPNumberFinder.xcodeproj -scheme VIPNumberFinder \
+  -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 ```
 
-The CI workflow repeats these assertions and builds the device app with `CODE_SIGNING_ALLOWED=NO`, confirming the project compiles without any signing identity.
+Unit tests:
 
-## Troubleshooting
+```bash
+xcodebuild test -project VIPNumberFinder.xcodeproj -scheme VIPNumberFinder \
+  -destination 'platform=iOS Simulator,name=iPhone 15 Pro Max' \
+  CODE_SIGNING_ALLOWED=NO -only-testing:VIPNumberFinderTests
+```
 
-| Symptom | Fix |
-|---|---|
-| "Failed to register bundle identifier" | Change the bundle ID to a unique value for your account. |
-| "No signing certificate" | Xcode → Settings → Accounts → select your Apple ID → Manage Certificates → create Apple Development. |
-| "Untrusted Developer" on iPhone | Settings → General → VPN & Device Management → trust the certificate. |
-| "Unable to install" | iPhone must be iOS 17+, arm64, unlocked with Developer Mode enabled. |
-| Free provisioning expired | Re-run from Xcode to renew the 7-day signature. |
+UI tests:
 
-## What is never included
+```bash
+xcodebuild test -project VIPNumberFinder.xcodeproj -scheme VIPNumberFinder \
+  -destination 'platform=iOS Simulator,name=iPhone 15 Pro Max' \
+  CODE_SIGNING_ALLOWED=NO -only-testing:VIPNumberFinderUITests
+```
 
-- No Apple ID password, app-specific password, API key or GitHub token.
-- No `.p12`, `.mobileprovision`, `ExportOptions.plist` or team identifier.
-- No entitlement that requires a paid account.
+## iPad layout
+
+`Info.plist` declares portrait, both landscape orientations and iPad upside-down support. Result and guide grids use adaptive columns, so the same binary responds to iPhone and iPad widths. No full-screen requirement is set.
+
+## Companion app
+
+The app declares `lycaconnect` in `LSApplicationQueriesSchemes` and opens the Lyca Connect URL scheme. Nothing in this project signs, modifies or redistributes Lyca Connect.

@@ -1,105 +1,162 @@
 import Foundation
 
-enum OfferKind: String, Codable, Hashable, Sendable {
-    case individualNumber
-    case providerProduct
+enum VerificationStatus: String, Codable, CaseIterable, Identifiable, Sendable {
+    case verifiedFree
+    case conditional
+    case unverified
+    case expired
+    case rejected
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .verifiedFree: return "Verified Free"
+        case .conditional: return "Conditional"
+        case .unverified: return "Unverified"
+        case .expired: return "Expired"
+        case .rejected: return "Rejected"
+        }
+    }
+
+    var explanation: String {
+        switch self {
+        case .verifiedFree: return "Total cost is confirmed as zero with current official evidence."
+        case .conditional: return "Free only when extra eligibility conditions are met."
+        case .unverified: return "Insufficient or conflicting evidence."
+        case .expired: return "Evidence is older than the freshness window."
+        case .rejected: return "Official terms require payment or another exclusion applies."
+        }
+    }
+
+    var isQualifying: Bool { self == .verifiedFree }
 }
 
-enum ESIMStatus: String, Codable, Hashable, Sendable {
-    case advertisedByProvider = "eSIM advertised by provider"
-    case checkWithProvider = "Check eSIM with provider"
-    case physicalSIMReported = "Physical SIM reported by provider"
-}
-
-struct NumberOffer: Identifiable, Codable, Hashable, Sendable {
+struct ProviderEvidence: Identifiable, Codable, Hashable, Sendable {
     let id: String
-    let sourceId: String
-    let sourceName: String
-    let kind: OfferKind
-    let number: String?
-    let title: String
-    let network: String?
-    let price: Double?
-    let priceDisplay: String
-    let isAvailable: Bool
-    let eSIMStatus: ESIMStatus
-    let voiceAndSMS: Bool
-    let portabilityNote: String
-    let listingURL: URL
-    let fetchedAt: Date
-    let patternTags: [String]
-    let sourceNote: String?
+    let provider: String
+    let network: String
+    let offerSummary: String
+    let status: VerificationStatus
+    let decisionReason: String
+    let evidenceQuote: String
+    let officialURLs: [URL]
+    let checkedOn: Date
+    let requiresPaymentToActivate: Bool
+    let requiresTopUpOrPlan: Bool
+    let requiresCardDetails: Bool
+    let trialOnly: Bool
+    let eligibilityRestricted: Bool
+    let publicOrSharedNumber: Bool
+    let voipOrTemporary: Bool
 
-    var displayTitle: String {
-        if let number { return NumberTools.displayUKMobile(number) }
-        return title
+    func isFresh(now: Date = Date()) -> Bool {
+        now.timeIntervalSince(checkedOn) <= ZeroCostEligibilityEngine.freshnessWindow
+    }
+
+    func withStatus(_ newStatus: VerificationStatus, reason: String? = nil) -> ProviderEvidence {
+        ProviderEvidence(
+            id: id,
+            provider: provider,
+            network: network,
+            offerSummary: offerSummary,
+            status: newStatus,
+            decisionReason: reason ?? decisionReason,
+            evidenceQuote: evidenceQuote,
+            officialURLs: officialURLs,
+            checkedOn: checkedOn,
+            requiresPaymentToActivate: requiresPaymentToActivate,
+            requiresTopUpOrPlan: requiresTopUpOrPlan,
+            requiresCardDetails: requiresCardDetails,
+            trialOnly: trialOnly,
+            eligibilityRestricted: eligibilityRestricted,
+            publicOrSharedNumber: publicOrSharedNumber,
+            voipOrTemporary: voipOrTemporary
+        )
+    }
+}
+
+struct ZeroCostOffer: Identifiable, Codable, Hashable, Sendable {
+    let id: String
+    let nationalNumber: String?
+    let provider: String
+    let network: String
+    let status: VerificationStatus
+    let totalCostIsZero: Bool
+    let requiresTopUpOrPlan: Bool
+    let requiresCardDetails: Bool
+    let trialOnly: Bool
+    let publicOrSharedNumber: Bool
+    let voipOrTemporary: Bool
+    let verifiedAt: Date
+    let evidenceURLs: [URL]
+    let notes: String
+
+    var displayNumber: String? {
+        nationalNumber.map(NumberTools.displayUKMobile)
     }
 
     var shareableNumber: String? {
-        guard let number else { return nil }
-        return NumberTools.e164UKMobile(number)
+        nationalNumber.flatMap(NumberTools.e164UKMobile)
     }
 }
 
-struct SearchFilters: Equatable, Sendable {
-    var availableOnly: Bool = true
-    var priceLimitEnabled: Bool = false
-    var maxPrice: Double = 2500
-    var eSIMAdvertisedOnly: Bool = false
-    var enabledSourceIds: Set<String> = []
+enum EligibilityDecision: Equatable, Sendable {
+    case qualified
+    case conditional(String)
+    case unverified(String)
+    case expired(String)
+    case rejected(String)
 
-    func matches(_ offer: NumberOffer) -> Bool {
-        if availableOnly && !offer.isAvailable { return false }
-        if eSIMAdvertisedOnly && offer.eSIMStatus != .advertisedByProvider { return false }
-        if priceLimitEnabled, let price = offer.price, price > maxPrice { return false }
-        if !enabledSourceIds.isEmpty && !enabledSourceIds.contains(offer.sourceId) { return false }
-        return true
+    var status: VerificationStatus {
+        switch self {
+        case .qualified: return .verifiedFree
+        case .conditional: return .conditional
+        case .unverified: return .unverified
+        case .expired: return .expired
+        case .rejected: return .rejected
+        }
+    }
+
+    var isQualified: Bool {
+        if case .qualified = self { return true }
+        return false
+    }
+
+    var reason: String? {
+        switch self {
+        case .qualified: return nil
+        case let .conditional(reason), let .unverified(reason), let .expired(reason), let .rejected(reason):
+            return reason
+        }
     }
 }
 
-enum OfferSort: String, CaseIterable, Identifiable, Sendable {
-    case priceLowHigh = "Price: low to high"
-    case priceHighLow = "Price: high to low"
-    case newest = "Newest fetch"
-
-    var id: String { rawValue }
-}
-
-struct SourceRun: Identifiable, Sendable {
-    var id: String { sourceId }
-    let sourceId: String
-    let sourceName: String
-    let offers: [NumberOffer]
-    let errorMessage: String?
-    let fetchedAt: Date
-    let duration: TimeInterval
-}
-
-struct ProviderRecord: Identifiable, Sendable {
+struct NumberPatternTemplate: Identifiable, Codable, Hashable, Sendable {
     let id: String
     let name: String
-    let tagline: String
-    let liveInApp: Bool
-    let website: URL
-    let inventoryURL: URL?
-    let networkNote: String
-    let esimNote: String
-    let portingNote: String
-    let evidenceNote: String
-    let verifiedOn: String
+    let maskedExample: String
+    let explanation: String
+    let keywords: [String]
+
+    static let exampleLabel = "Pattern example — not an available number."
 }
 
-struct SourceCheck: Identifiable, Sendable {
-    var id: String { url.absoluteString }
-    let url: URL
-    let statusCode: Int?
-    let reachable: Bool
-    let message: String
-    let checkedAt: Date
+struct DiscoveryReport: Sendable {
+    let query: String
+    let evidence: [ProviderEvidence]
+    let candidates: [ZeroCostOffer]
+    let generatedAt: Date
 }
 
-struct SavedOffer: Identifiable, Codable, Hashable, Sendable {
-    let offer: NumberOffer
+struct ProviderVerificationResult: Identifiable, Hashable, Sendable {
+    let id: String
+    let evidence: ProviderEvidence
+    let verifiedAt: Date
+}
+
+struct SavedNumber: Identifiable, Codable, Hashable, Sendable {
+    let offer: ZeroCostOffer
     let savedAt: Date
     var id: String { offer.id }
 }
@@ -108,4 +165,25 @@ struct SearchHistoryEntry: Identifiable, Codable, Hashable, Sendable {
     let query: String
     let searchedAt: Date
     var id: String { query }
+}
+
+struct LycaHandoffStep: Identifiable, Hashable, Sendable {
+    let id: Int
+    let title: String
+    let detail: String
+}
+
+struct GuideSection: Identifiable, Hashable, Sendable {
+    let id: String
+    let heading: String
+    let body: String
+}
+
+struct Guide: Identifiable, Hashable, Sendable {
+    let id: String
+    let title: String
+    let summary: String
+    let systemImage: String
+    let sections: [GuideSection]
+    let showsLycaHandoff: Bool
 }

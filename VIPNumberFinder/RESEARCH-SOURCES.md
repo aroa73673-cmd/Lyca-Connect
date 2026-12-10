@@ -1,94 +1,82 @@
-# Source register and verification notes
+# Research sources and zero-cost evidence register
 
-Verified on **10 December 2026** from the development environment. All endpoints are public, HTTPS and were exercised without accounts, payment or circumvention of access controls.
+Checked on **10 December 2026**. The app encodes these decisions in `ProviderEvidenceRepository.swift` and shows them in the Provider evidence screen.
 
-The app performs these queries **live at search time**. Nothing below is bundled as sample inventory, and observed examples are recorded only as evidence of the integration, not as a promise of current stock.
+## Method
 
-## Live inventory sources
+- Review official provider offer, activation, help and terms pages.
+- Record only evidence that can be linked to an official URL.
+- Apply the zero-cost rule: a free SIM is irrelevant if the number requires a top-up, plan, card, trial or eligibility condition to activate or keep.
+- Positive or conditional evidence expires after 30 days without a re-check.
+- Never treat an Ofcom allocation or a page's reachability as proof that a specific number is available.
 
-### 1. NumbersMarket — `numbersmarket.co.uk`
+## Evidence register
 
-- Platform: Shopify storefront.
-- Endpoint used: `GET https://numbersmarket.co.uk/search/suggest.json?q=<query>&resources[type]=product&resources[limit]=<n>`
-- Response: JSON product search results with `title`, `price`, `url`, `available`, `vendor`, `tags`.
-- App mapping: a title that normalises to a UK mobile (for example `07884177777`) becomes an individual number offer; other titles become product-level offers (number and availability confirmed with the provider).
-- eSIM status in app: **eSIM advertised by provider** (provider claim; confirm for the exact number at checkout).
-- Observed during verification: query `777` returned product `07884177777`, price `1595.00`, vendor `Vodafone`, available `true`, URL `/products/07884177777-vodafone-vip-gold-number`.
-- Notes: public storefront search endpoint. `/products.json` responded HTTP 429 during testing, so the app does not use bulk product enumeration. No scraping of customer or order data.
+### 1. giffgaff — Rejected
 
-### 2. GoldNumbers4You — `goldnumbers4you.co.uk`
+- Official sources: <https://www.giffgaff.com/activate>, <https://www.giffgaff.com/sim-only-deals>
+- Finding: activation asks the customer to choose a plan and pay before the SIM is activated.
+- Decision: a payment is required to use the number, so it cannot qualify.
 
-- Platform: Shopify storefront.
-- Endpoint used: same public suggest endpoint:
-  `GET https://goldnumbers4you.co.uk/search/suggest.json?q=<query>&resources[type]=product&resources[limit]=<n>`
-- App mapping: product-level listings (titles are package names, not single numbers) are shown with the published price and a clear "confirm exact number with provider" note. No number is invented or inferred.
-- eSIM status in app: **Physical SIM reported by provider** (listings describe physical SIM cards).
-- Portability: provider asks buyers to confirm PAC availability via chat; the app repeats that limitation.
-- Observed during verification: live products at prices such as `12.99`, `14.99`, `6.99`, available `true`. Exact numbers are disclosed on the product page, so the app links there.
+### 2. Vodafone — Rejected
 
-### 3. 1pMobile Gold Numbers — `www.1pmobile.com/gold-numbers`
+- Official sources: <https://www.vodafone.co.uk/sim-only/pay-as-you-go>, <https://www.vodafone.co.uk/help>
+- Finding: activation guidance requires a minimum top-up or a paid bundle.
+- Decision: the number is not usable without a payment.
 
-- Endpoint used: `POST https://www.1pmobile.com/gold-numbers` with form field `search=<three or more digits>`.
-- Response: HTML search results. Price tiers appear as headings such as `Gold+ numbers - &pound;100`; listings appear as basket links such as `basket?gn=1560053` containing the number split by `<br>`.
-- Parsed fields: UK mobile number, tier price, basket URL, pattern tags. Only valid `07` + 9-digit numbers are accepted.
-- eSIM status in app: **Check eSIM with provider** (1pMobile sells eSIMs, but Gold-number/eSIM compatibility is not assumed).
-- Observed during verification: query `777` returned `07962<br>848777` at `£100` with basket link `basket?gn=1560053`.
-- Notes: `robots.txt` permits crawling the gold-numbers path. The app performs one POST per user search and does not bulk crawl. Basket links open 1pMobile's official checkout page.
+### 3. EE — Rejected
 
-## Destination-network guidance (not an inventory source)
+- Official sources: <https://ee.co.uk/mobile/free-sim>, <https://ee.co.uk/help/mobile/getting-started/sim/set-up-my-new-sim>
+- Finding: the free Pay As You Go SIM requires a top-up to cover the chosen plan before the number can be used. A SIM with no top-up is limited to free service texts.
+- Decision: activation and use require payment.
 
-### Lyca Mobile
+### 4. O2 — Rejected
 
-The app does **not** claim Lyca sells VIP numbers. It links to Lyca's official guidance for porting and eSIM:
+- Official sources: <https://www.o2.co.uk/help/phones-and-devices/sims-and-numbers/activating-your-sim>, <https://www.o2.co.uk/shop/sim-cards/pay-as-you-go>
+- Finding: new Pay As You Go customers must top up to activate the SIM.
+- Decision: top-up is part of activation.
 
-- `https://www.lycamobile.co.uk/en/help/how-to-transfer-your-number`
-- `https://lycamobile.co.uk/en/help/transfer-your-number/`
-- `https://www.lycamobile.co.uk/en/esim`
-- `https://lycamobile.co.uk/esim/how-do-i-activate-my-esim/`
+### 5. Three — Rejected
 
-Automated GET requests to these Lyca pages can return HTTP 403 because of bot protection. The Evidence screen reports that as "blocked automated checks", not as a provider outage; links are meant to be opened in Safari. The companion Lyca Connect app declares the `lycaconnect` URL scheme, allowing a hand-off.
+- Official sources: <https://www.three.co.uk/pay-as-you-go/free-sim>, <https://www.three.co.uk/pay-as-you-go/sim-with-data-pack>
+- Finding: a free Pay As You Go SIM cannot be ordered on its own. The order requires a paid Data Pack.
+- Decision: a paid bundle is mandatory.
 
-### Ofcom
+### 6. Lyca Mobile — Rejected
 
-- `https://www.ofcom.org.uk/phones-and-broadband/switching-provider/switching-mobile-phone-provider` (HTTP 200 during verification)
-- Used for the PAC process: text `PAC` to `65075`; PAC valid for 30 days.
+- Official sources: <https://www.lycamobile.co.uk/en/how-to-order/how-can-i-order-sim-online>, <https://www.lycamobile.co.uk/en/termscondition>
+- Finding: a free SIM is included when a bundle plan is purchased. Services are prepaid and require credit. Free trial offers also require payment details and auto-renewal.
+- Decision: the number is tied to a plan or top-up. Trial conditions are excluded.
 
-## Provider links opened by the app
+### 7. Lebara — Rejected
 
-- NumbersMarket product URLs as returned by its storefront.
-- GoldNumbers4You product URLs as returned by its storefront.
-- 1pMobile `https://www.1pmobile.com/basket?gn=<id>` links as returned by its official search.
+- Official sources: <https://www.lebara.co.uk/en/free-sim.html>, <https://www.lebara.co.uk/en/terms-and-conditions.html>
+- Finding: the SIM is free, but the service is used with a plan or top-up. The terms require a positive credit balance to use the services.
+- Decision: payment is required to activate and keep service.
 
-## Data honesty rules implemented
+### 8. SMARTY — Rejected
 
-1. Every offer carries `sourceId`, `sourceName`, `listingURL` and `fetchedAt`; there is no bundled offer array.
-2. Source failure is surfaced per source; failed sources contribute zero offers. No cached or sample fallback is used in the UI.
-3. Availability is exactly the provider's flag. If the provider omits it, the app shows "Availability unconfirmed" rather than assuming availability.
-4. eSIM and portability are attributed provider claims, never tests performed by the app.
-5. Price is the provider's published listing price. The app does not add fees, estimates or "from" reinterpretations.
-6. Search history and saved offers are device-local; there is no telemetry and no account.
+- Official sources: <https://smarty.co.uk/free-sim>, <https://smarty.co.uk/all-plans>
+- Finding: the SIM itself is free with a paid rolling monthly plan. The customer pays for the plan.
+- Decision: the SIM is not a standalone zero-cost number.
 
-## Rate and compliance posture
+### 9. National Databank — Conditional
 
-- One request per source per user-initiated search, plus a 5-minute in-memory cache in the app.
-- No authentication, no cookies, no CAPTCHA bypass, no headless-browser scraping.
-- Only public search-result pages/endpoints are used.
-- Provider terms and `robots.txt` should be re-checked before any distribution beyond personal use.
+- Official source: <https://www.goodthingsfoundation.org/find-support/mobile-sim-card-guidance>
+- Finding: free data SIMs are available to eligible low-income households through participating Digital Inclusion Hubs.
+- Decision: eligibility is restricted and distribution is not a general provider offer. Recorded as **Conditional**, never listed in results.
 
-## Delivery-time re-verification (10 December 2026, ~13:15 UTC)
+## What was intentionally excluded
 
-A fresh search was executed immediately before final delivery:
+- Paid number marketplaces and gold-number sellers.
+- Public SMS receive sites, shared inboxes and VoIP aliases.
+- Trial-only products, temporary numbers and recycled numbers.
+- Any provider claim without an official link.
+- Any price list. This app displays no monetary offers at all.
 
-- NumbersMarket suggest for `777` returned HTTP 200 with `07884177777` (£1,595, Vodafone, available) and `07851977777` (£795, O2, available) among the results.
-- GoldNumbers4You suggest returned HTTP 200 with live products at `£12.99` and `£14.99`, available.
-- 1pMobile POST search for `777` returned HTTP 200 with 12 basket-linked numbers: three in the `Gold+ numbers - £100` tier (first: `07962 848777`, `basket?gn=1560053`) and nine in the `Gold numbers - £50` tier.
-- The 1pMobile page now begins with a generic intro heading containing "from £10". The parser was hardened to set tier prices only from headings containing "Gold", so intro copy can never be mistaken for a listing price. A regression test (`testGenericHeadingDoesNotSetTierPrice`) covers this.
+## Known limitations
 
-These observations document integration health at delivery; they are not inventory guarantees.
-
-## Maintenance checklist
-
-- Re-run the in-app Evidence checks and one live search per source after provider redesigns.
-- Re-verify the 1pMobile HTML selectors (`h2` price tiers, `basket?gn=` links) whenever parsing yields zero results.
-- Re-verify Shopify suggest keys if product JSON changes.
-- Keep `ProviderRegistry.verifiedOn` and this document in sync.
+- There is no public, authorised API that returns live zero-cost number availability.
+- Some official pages use bot protection; research relies on publicly readable terms and help pages, not bypassing protection.
+- Terms can change after the check date. The 30-day freshness rule forces re-verification.
+- The evidence quotes in the app are short summaries, not complete reproductions of provider terms.

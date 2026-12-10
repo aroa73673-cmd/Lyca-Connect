@@ -1,64 +1,88 @@
 # VIP Number Finder
 
-A standalone iPhone app that finds UK VIP and gold mobile numbers by searching **live public inventories** from legitimate UK providers. It is an independent research and discovery tool: no invented numbers, no static sample inventory, and no payments inside the app.
+A native Swift 6 / SwiftUI iPhone and iPad app for zero-cost UK mobile number discovery. The app only lists numbers that pass every zero-cost verification check with current official evidence.
 
-Built additively alongside the Lyca Connect project; it shares no code or configuration with it.
+## Zero-cost policy
 
-## What the app does
+A qualifying number must be:
 
-- Searches NumbersMarket, GoldNumbers4You and 1pMobile's official Gold Numbers page at search time.
-- Shows only fields the provider publishes: number (or product title), price, network, availability flag, listing URL.
-- Filters by availability, maximum price, advertised eSIM support and source; sorts by price or fetch time.
-- Offer details: price, provider, network, eSIM claim, voice/SMS expectation, fetch timestamp, live source link, copy/share, save.
-- Saved numbers and recent searches persist locally (UserDefaults); no account, no upload.
-- Guides for safe buying, PAC porting to Lyca, eSIM activation, SMS/voice verification, and source methodology.
-- Evidence screen with the provider register, official-link reachability checks and explicit "not claimed" limits.
+- **Verified Free** — activation and keeping the number are confirmed at zero total cost.
+- **Payment-free** — no top-up, paid plan, card requirement or minimum spend.
+- **Permanent** — not a trial, public/shared inbox, temporary, recycled or VoIP number.
+- **Fresh** — supporting evidence is no older than 30 days.
+- **Evidence-backed** — at least one official provider URL supports the decision.
 
-## Requirements
+The eligibility engine enforces these rules in the data layer. The interface cannot promote an offer the engine rejected.
 
-- Xcode 16 or newer (CI uses the newest installed Xcode on `macos-15-intel`).
-- iOS 17.0+ iPhone (arm64). The app is iPhone-only, portrait-only.
-- No entitlements, no App Groups, no third-party SDKs, no package dependencies.
+## Verification states
 
-## Run
+| State | Meaning | Enters results |
+|---|---|---|
+| Verified Free | All checks pass with current official evidence | Yes |
+| Conditional | Free only when eligibility conditions are met | No |
+| Unverified | Evidence incomplete or conflicting | No |
+| Expired | Evidence older than the 30-day window | No |
+| Rejected | Payment or another exclusion applies | No |
 
-```bash
-open VIPNumberFinder/VIPNumberFinder.xcodeproj
-```
+## Current research outcome
 
-Select the **VIPNumberFinder** scheme and an iPhone simulator or a connected iPhone. For device installs, choose your team under **Signing & Capabilities** (automatic signing is already configured). See `SIGNING_GUIDE.md`.
+As of **10 December 2026**, no UK provider in the evidence register supplies a permanent mobile number that is completely free to activate and keep. Free SIM offers from giffgaff, Vodafone, EE, O2, Three, Lyca Mobile, Lebara and SMARTY all require a plan, top-up, card or trial condition before the number can be used. The National Databank scheme is recorded as **Conditional** because eligibility is restricted.
 
-## Test
+The Search screen therefore shows an honest empty state rather than inventing inventory. Ofcom numbering allocations are never treated as proof that an individual number is available.
 
-```bash
-cd VIPNumberFinder
-xcodebuild test -project VIPNumberFinder.xcodeproj -scheme VIPNumberFinder \
-  -destination 'platform=iOS Simulator,name=iPhone 16 Pro' \
-  CODE_SIGN_IDENTITY="-" CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO
-```
-
-The GitHub Actions workflow `.github/workflows/vip-finder.yml` runs build, unit tests, UI tests, asserts signing-safe configuration, builds an unsigned device `.app`, packages an unsigned IPA and uploads it as an artifact.
-
-## Project layout
+## Architecture
 
 ```
 VIPNumberFinder/
-  App/            App entry point and tabs
-  Core/           Models, number utilities, networking, live sources, search service, persistence
-  DesignSystem/   Theme and reusable components
-  Features/       Search, Details, Saved, Guides, Evidence, Settings
-  Resources/      Asset catalog (app icon, launch logo, colors)
-  Info.plist
-  VIPNumberFinderTests/
-  VIPNumberFinderUITests/
+  App/                  SwiftUI app entry and tab navigation
+  Core/
+    Models.swift        Verification states, evidence, offers, guides
+    NumberTools.swift   UK mobile normalisation and masking
+    Persistence/        SavedNumberStore, SearchHistoryStore
+    Services/
+      ZeroCostEligibilityEngine.swift
+      NumberPatternEngine.swift
+      ProviderEvidenceRepository.swift
+      ProviderVerificationService.swift
+      NumberDiscoveryService.swift
+      NumberOfferRepository.swift
+      LycaHandoffCoordinator.swift
+  DesignSystem/         Navy/cyan/purple/gold theme and components
+  Features/             Search, Details, Saved, Guides, Evidence, More
 ```
 
-Live sources are isolated behind the `NumberSource` protocol (`Core/Sources/`). All network traffic is HTTPS with a 20-second request timeout. Prices and availability remain the provider's responsibility and are confirmed on the provider's checkout page.
+- **Swift 6**, SwiftUI, MVVM, async/await.
+- **iPhone and iPad** (`TARGETED_DEVICE_FAMILY = "1,2"`) with adaptive grids and full iPad orientations.
+- No third-party dependencies, no tracking, no account.
+- Only the declared `lycaconnect` URL scheme is queried for the companion app handoff.
 
-## Honesty boundaries
+## Lyca Connect handoff
 
-- The app does not test SMS, voice or portability, does not install eSIMs, does not transfer numbers and does not guarantee stock, price or delivery.
-- If a source is blocked (HTTP 403/429) or fails, the app shows the error and shows no results for that source; it never substitutes cached, sample or invented data.
-- Automated link checks can be blocked by bot protection; that is reported as blocked, not as a provider outage.
+The app can open Lyca Connect, but it never submits a port or activates an eSIM. The guide explains PAC collection (text `PAC` to `65075`, valid for 30 days) and warns that porting normally replaces the existing number on the Lyca line.
 
-See `RESEARCH-SOURCES.md` for the source register and verification notes.
+## Build and test
+
+The project is generated from `tools/generate_xcodeproj.py`:
+
+```bash
+cd VIPNumberFinder
+python3 tools/generate_xcodeproj.py
+```
+
+CI (`.github/workflows/vip-finder.yml`) runs on macOS with Xcode 26.3:
+
+1. Static checks for Swift 6, iPad configuration, no monetary symbols, no commerce vocabulary and no paid marketplace references.
+2. Release simulator build.
+3. Unit tests.
+4. UI tests with one simulator reset retry.
+5. Unsigned device build.
+6. Unsigned IPA packaging and artifact upload.
+
+Local compilation was not available in the delivery environment; all build and test evidence comes from the GitHub Actions run recorded in `FINAL-REPORT.md`.
+
+## Limitations
+
+- No public provider API exposes real-time zero-cost number availability. Research is evidence-based and re-checked within the freshness window.
+- Provider terms can change; the official links in the evidence register remain the source of truth.
+- The app does not bypass bot protection, scrape paid inventory or generate telephone numbers.
+- Pattern examples are masked templates, never invented availability.

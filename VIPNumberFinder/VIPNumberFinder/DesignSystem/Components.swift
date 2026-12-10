@@ -77,6 +77,34 @@ struct VNFBadge: View {
     }
 }
 
+struct VNFStatusBadge: View {
+    let status: VerificationStatus
+
+    private var tone: VNFBadgeTone {
+        switch status {
+        case .verifiedFree: return .live
+        case .conditional: return .warn
+        case .unverified: return .source
+        case .expired: return .neutral
+        case .rejected: return .danger
+        }
+    }
+
+    private var icon: String {
+        switch status {
+        case .verifiedFree: return "checkmark.seal.fill"
+        case .conditional: return "questionmark.circle.fill"
+        case .unverified: return "exclamationmark.triangle.fill"
+        case .expired: return "clock.badge.exclamationmark"
+        case .rejected: return "xmark.octagon.fill"
+        }
+    }
+
+    var body: some View {
+        VNFBadge(text: status.title, tone: tone, systemImage: icon)
+    }
+}
+
 struct VNFPrimaryButton: View {
     let title: String
     var systemImage: String? = nil
@@ -139,6 +167,8 @@ struct VNFEmptyState: View {
             Text(title)
                 .font(VNFTheme.heading(17))
                 .foregroundStyle(VNFTheme.textPrimary)
+                .multilineTextAlignment(.center)
+                .accessibilityIdentifier("emptyStateTitle")
             Text(message)
                 .font(VNFTheme.body(13))
                 .foregroundStyle(VNFTheme.textSecondary)
@@ -147,7 +177,21 @@ struct VNFEmptyState: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 26)
         .padding(.horizontal, 16)
-        .accessibilityElement(children: .combine)
+    }
+}
+
+struct VNFCheckRow: View {
+    let passed: Bool
+    let text: String
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 8) {
+            Image(systemName: passed ? "checkmark.circle.fill" : "xmark.circle.fill")
+                .foregroundStyle(passed ? VNFTheme.green : VNFTheme.red)
+            Text(text)
+                .font(VNFTheme.body(13))
+                .foregroundStyle(VNFTheme.textSecondary)
+        }
     }
 }
 
@@ -155,30 +199,5 @@ struct VNFStatusDot: View {
     let color: Color
     var body: some View {
         Circle().fill(color).frame(width: 8, height: 8)
-    }
-}
-
-struct VNFPriceText: View {
-    let price: Double?
-    let display: String
-
-    var body: some View {
-        Text(price.map { "£" + Self.formatted($0) } ?? display)
-            .font(.system(size: 18, weight: .heavy, design: .rounded))
-            .foregroundStyle(VNFTheme.gold)
-            .monospacedDigit()
-    }
-
-    static func formatted(_ value: Double) -> String {
-        if value >= 1000 {
-            let f = NumberFormatter()
-            f.numberStyle = .decimal
-            f.maximumFractionDigits = 0
-            return f.string(from: NSNumber(value: value)) ?? String(Int(value))
-        }
-        if value == value.rounded() {
-            return String(Int(value))
-        }
-        return String(format: "%.2f", value)
     }
 }

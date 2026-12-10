@@ -396,7 +396,7 @@ project_common = {
     "LOCALIZATION_PREFERS_STRING_CATALOGS": "YES",
     "MTL_FAST_MATH": "YES",
     "SDKROOT": "iphoneos",
-    "SWIFT_VERSION": "5.0",
+    "SWIFT_VERSION": "6.0",
 }
 
 def emit_config(cid, name, settings):
@@ -449,8 +449,8 @@ app_settings = {
     "SUPPORTED_PLATFORMS": '"iphoneos iphonesimulator"',
     "SUPPORTS_MACCATALYST": "NO",
     "SWIFT_EMIT_LOC_STRINGS": "YES",
-    "SWIFT_VERSION": "5.0",
-    "TARGETED_DEVICE_FAMILY": "1",
+    "SWIFT_VERSION": "6.0",
+    "TARGETED_DEVICE_FAMILY": '"1,2"',
 }
 emit_config(CONFIG_APP_DEBUG, "Debug", app_settings)
 emit_config(CONFIG_APP_RELEASE, "Release", app_settings)
@@ -464,8 +464,8 @@ tests_settings = {
     "MARKETING_VERSION": "1.0.0",
     "PRODUCT_BUNDLE_IDENTIFIER": "com.aroa73673.vipnumberfinder.tests",
     "PRODUCT_NAME": '"$(TARGET_NAME)"',
-    "SWIFT_VERSION": "5.0",
-    "TARGETED_DEVICE_FAMILY": "1",
+    "SWIFT_VERSION": "6.0",
+    "TARGETED_DEVICE_FAMILY": '"1,2"',
     "TEST_HOST": f'"$(BUILT_PRODUCTS_DIR)/{APP}.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/{APP}"',
 }
 emit_config(CONFIG_TESTS_DEBUG, "Debug", tests_settings)
@@ -479,8 +479,8 @@ ui_settings = {
     "MARKETING_VERSION": "1.0.0",
     "PRODUCT_BUNDLE_IDENTIFIER": "com.aroa73673.vipnumberfinder.uitests",
     "PRODUCT_NAME": '"$(TARGET_NAME)"',
-    "SWIFT_VERSION": "5.0",
-    "TARGETED_DEVICE_FAMILY": "1",
+    "SWIFT_VERSION": "6.0",
+    "TARGETED_DEVICE_FAMILY": '"1,2"',
     "TEST_TARGET_NAME": APP,
 }
 emit_config(CONFIG_UITESTS_DEBUG, "Debug", ui_settings)
